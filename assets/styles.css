@@ -178,6 +178,7 @@ figure { margin: 0; }
 .case-hero__media {
   position: absolute;
   inset: 0;
+  z-index: 0;
   overflow: hidden;
 }
 
@@ -185,8 +186,18 @@ figure { margin: 0; }
 .case-hero__media::after {
   position: absolute;
   inset: 0;
+  z-index: 3;
   content: "";
   background: linear-gradient(180deg, rgba(0,0,0,.04) 25%, rgba(0,0,0,.62) 100%);
+}
+
+/* The opening frame rotates, so the labels can land on the brightest image in
+   the set at any point in the cycle. The top scrim keeps them readable over a
+   white ceiling, which the near-transparent default above does not. */
+.home-hero__media::after {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.26) 14%, rgba(0,0,0,.04) 30%),
+    linear-gradient(180deg, rgba(0,0,0,.04) 25%, rgba(0,0,0,.62) 100%);
 }
 
 .home-hero__media img,
@@ -194,11 +205,33 @@ figure { margin: 0; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.case-hero__media img {
   transform: scale(1.035);
   animation: hero-in 1.6s var(--ease) both;
 }
 
 @keyframes hero-in { to { transform: scale(1); } }
+
+/* Home hero: the opening frame rotates through the studio's work. The incoming
+   slide is stacked above the outgoing one, which only begins fading once the
+   new frame has fully covered it — so the dark hero background never shows
+   through mid-swap. */
+.home-hero__slide {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1200ms var(--ease);
+  transition-delay: 1200ms;
+}
+
+.home-hero__slide.is-active {
+  z-index: 2;
+  opacity: 1;
+  transition-delay: 0ms;
+}
 
 .home-hero__top,
 .home-hero__bottom {
@@ -217,7 +250,7 @@ figure { margin: 0; }
 .home-hero__intro { max-width: 290px; margin: 0 0 9px auto; font-size: 13px; }
 
 .home-hero .eyebrow,
-.home-hero .micro { color: rgba(255,255,255,.72); }
+.home-hero .micro { color: rgba(255,255,255,.9); }
 
 .section { padding: clamp(90px, 12vw, 180px) var(--gutter); }
 .section--compact { padding-top: clamp(65px, 8vw, 110px); padding-bottom: clamp(65px, 8vw, 110px); }
@@ -641,6 +674,6 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
   .js [data-reveal], .js .teaser, .js .project-row, .js .gallery-item, .js .render-card { opacity: 1; transform: none; }
 }

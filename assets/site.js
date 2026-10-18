@@ -80,6 +80,77 @@
     reveals.forEach((node) => node.classList.add('is-visible'));
   }
 
+  // Home hero: rotate the opening frame through the studio's work, in the order
+  // the images were supplied. Only the first frame ships in the initial payload;
+  // the rest are swapped in from data-src once the page has settled, so the
+  // first paint never waits on six full-bleed photographs.
+  const heroMedia = doc.querySelector('[data-hero-slides]');
+  const heroSlides = heroMedia ? Array.from(heroMedia.querySelectorAll('.home-hero__slide')) : [];
+  if (heroSlides.length > 1) {
+    const HERO_INTERVAL = 7000;
+    let heroIndex = 0;
+    let heroTimer = null;
+
+    const showHeroSlide = (next) => {
+      heroSlides.forEach((slide, i) => {
+        const active = i === next;
+        slide.classList.toggle('is-active', active);
+        // Keep exactly one described image in the accessibility tree. Without
+        // JS only the first frame is visible, so the others ship with empty alt.
+        slide.alt = active ? (slide.dataset.alt || '') : '';
+      });
+      heroIndex = next;
+    };
+
+    const stopHero = () => {
+      if (heroTimer === null) return;
+      window.clearInterval(heroTimer);
+      heroTimer = null;
+    };
+
+    const startHero = () => {
+      if (heroTimer !== null || reducedMotion) return;
+      heroTimer = window.setInterval(() => {
+        const next = (heroIndex + 1) % heroSlides.length;
+        // Wait for the frame to be decoded rather than fading in a blank slide.
+        if (!heroSlides[next].complete) return;
+        showHeroSlide(next);
+      }, HERO_INTERVAL);
+    };
+
+    const primeHero = () => {
+      heroSlides.forEach((slide) => {
+        if (!slide.hasAttribute('src') && slide.dataset.src) slide.src = slide.dataset.src;
+      });
+      startHero();
+    };
+    if (doc.readyState === 'complete') window.setTimeout(primeHero, 1200);
+    else window.addEventListener('load', () => window.setTimeout(primeHero, 1200), { once: true });
+
+    // Never animate what nobody is looking at.
+    doc.addEventListener('visibilitychange', () => {
+      if (doc.hidden) stopHero();
+      else startHero();
+    });
+
+    const heroSection = heroMedia.closest('.home-hero');
+    if (heroSection) {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) startHero();
+            else stopHero();
+          });
+        }, { threshold: 0.2 }).observe(heroSection);
+      }
+      // Hover/focus holds the frame so a visitor can actually study it.
+      heroSection.addEventListener('mouseenter', stopHero);
+      heroSection.addEventListener('mouseleave', startHero);
+      heroSection.addEventListener('focusin', stopHero);
+      heroSection.addEventListener('focusout', startHero);
+    }
+  }
+
   const progress = doc.querySelector('.project-progress');
   if (progress) {
     const updateProgress = () => {
