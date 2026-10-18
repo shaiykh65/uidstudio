@@ -8,6 +8,7 @@ backup-before-sites-import-*/
 
 # Proje kaynak gorselleri (ham/duzenlenmis dosyalar): sitede kullanilan
 # WebP kopyalari assets/images icinde tutulur, kaynak klasorler yayina girmez.
+Datça House/
 Manisa Mobilya Showroom/
 
 # POW projesinin kaynak gorselleri (sitede kullanilan WebP kopyalari assets/images icinde)
