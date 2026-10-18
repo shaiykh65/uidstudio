@@ -284,10 +284,17 @@ figure { margin: 0; }
   gap: clamp(24px, 4vw, 72px) clamp(16px, 2vw, 30px);
 }
 
+/* Frames are never cropped, so a teaser's column reach is set from the
+   photograph's aspect ratio: a wide frame takes more of the page, an upright
+   one a narrow column. Two frames of the same ratio in one row therefore land
+   at the same height, and --drop lowers the second of a pair to keep the
+   stepped rhythm the grid had when the frames were cropped to a fixed box. */
 .teaser { grid-column: span 6; }
-.teaser--wide { grid-column: span 7; }
-.teaser--narrow { grid-column: span 5; padding-top: clamp(50px, 8vw, 130px); }
-.teaser--full { grid-column: 2 / -2; margin-top: clamp(30px, 6vw, 90px); }
+.teaser--span-4 { grid-column: span 4; }
+.teaser--span-5 { grid-column: span 5; }
+.teaser--span-7 { grid-column: span 7; }
+.teaser--span-8 { grid-column: span 8; }
+.teaser--drop { padding-top: clamp(50px, 8vw, 130px); }
 
 .teaser__media,
 .project-row__media,
@@ -298,17 +305,18 @@ figure { margin: 0; }
   background: var(--paper-deep);
 }
 
-.teaser__media { aspect-ratio: 4 / 3; }
-.teaser--narrow .teaser__media { aspect-ratio: 4 / 5; }
-.teaser--full .teaser__media { aspect-ratio: 16 / 8; }
-
+/* The photograph always keeps its own aspect ratio: the frame takes the height
+   the picture needs instead of cropping it to a fixed box, which is also why no
+   frame carries an aspect-ratio any more. The width/height attributes on every
+   <img> give the browser the ratio up front, so the space is still reserved
+   before the file arrives and nothing shifts while loading. */
 .teaser img,
 .project-row__media img,
 .gallery-item img,
 .studio-portrait img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   transition: transform 1s var(--ease), filter 800ms var(--ease);
 }
 
@@ -372,7 +380,10 @@ figure { margin: 0; }
 .project-row__number { align-self: start; color: var(--muted); font-size: 10px; letter-spacing: .14em; }
 .project-row__copy h2 { max-width: 520px; margin: 14px 0 22px; font-size: clamp(36px, 5vw, 74px); font-weight: 520; line-height: .94; letter-spacing: -.055em; }
 .project-row__copy p { max-width: 390px; margin: 0 0 32px; color: var(--muted); }
-.project-row__media { aspect-ratio: 4 / 3; }
+/* An upright frame would tower over the copy beside it, so the one upright image
+   in the work list takes a narrower column and keeps the page's right edge. */
+.project-row__media { align-self: center; }
+.project-row__media--upright { max-width: 62%; justify-self: end; }
 
 .archive-note {
   display: grid;
@@ -432,19 +443,23 @@ figure { margin: 0; }
   gap: clamp(16px, 2vw, 32px);
 }
 
-.gallery-item { grid-column: span 6; aspect-ratio: 4 / 3; }
-.gallery-item--wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
-.gallery-item--portrait { grid-column: span 5; aspect-ratio: 4 / 5; }
-.gallery-item--offset { grid-column: 7 / -1; margin-top: clamp(50px, 9vw, 150px); }
-.gallery-item--tall { aspect-ratio: 3 / 4; }
-/* Two portraits side by side: paired light studies of the same view. */
-.gallery-item--pair { grid-column: span 6; aspect-ratio: 4 / 5; }
-/* Closing strip: three portrait frames filling one row, for detail shots. */
-.gallery-item--third { grid-column: span 4; aspect-ratio: 3 / 4; }
-/* Closing pair: two upright frames side by side, with the two-column
-   breathing space the offset rows use. */
-.gallery-item--upright { grid-column: span 5; aspect-ratio: 5 / 8; }
-.gallery-item--upright-right { grid-column: 8 / -1; }
+/* Column reach, chosen per photograph from its aspect ratio — the frame height
+   follows the picture, so this is what sets how far each image reaches across
+   the page. A panorama takes the full width, a 16:9 landscape nine or eight
+   columns, a 4:3 landscape six, an upright four or three. --drop lowers the
+   second frame of a staggered pair without moving the first. */
+.gallery-item { grid-column: span 6; }
+.gallery-item--span-3 { grid-column: span 3; }
+.gallery-item--span-4 { grid-column: span 4; }
+.gallery-item--span-5 { grid-column: span 5; }
+.gallery-item--span-7 { grid-column: span 7; }
+.gallery-item--span-8 { grid-column: span 8; }
+.gallery-item--span-9 { grid-column: span 9; }
+.gallery-item--wide { grid-column: 1 / -1; }
+/* Right-hand frame of a closing pair: five columns against the right edge, with
+   the two columns of breathing space the staggered rows use. */
+.gallery-item--right { grid-column: 8 / -1; }
+.gallery-item--drop { margin-top: clamp(50px, 9vw, 150px); }
 .gallery-item button { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; }
 
 .gallery-item::after {
@@ -499,7 +514,6 @@ figure { margin: 0; }
   align-items: start;
 }
 
-.studio-portrait { aspect-ratio: 2 / 3; }
 .studio-copy { position: sticky; top: 38px; }
 .studio-copy > p { max-width: 590px; color: var(--muted); }
 .studio-lead { margin-bottom: 40px; }
@@ -669,8 +683,7 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .display { font-size: clamp(54px, 19vw, 92px); }
   .display--page, .display--case { font-size: clamp(52px, 17vw, 84px); }
   .project-teasers { display: block; }
-  .teaser, .teaser--narrow, .teaser--full { margin-bottom: 52px; padding-top: 0; }
-  .teaser--narrow .teaser__media { aspect-ratio: 4 / 3; }
+  .teaser, .teaser--span-4, .teaser--span-5, .teaser--span-7, .teaser--span-8 { margin-bottom: 52px; padding-top: 0; }
   .statement { min-height: 70vh; grid-template-columns: 1fr; gap: 70px; }
   .statement__text { font-size: clamp(36px, 12vw, 60px); }
   .project-row { display: block; min-height: auto; }
@@ -678,8 +691,12 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .project-row__copy { margin-bottom: 40px; }
   .case-hero { min-height: 82svh; }
   .case-facts { grid-template-columns: 1fr 1fr; padding-top: 18px; padding-bottom: 18px; }
-  .gallery-item, .gallery-item--portrait, .gallery-item--offset, .gallery-item--wide { grid-column: 1 / -1; margin-top: 0; aspect-ratio: 4 / 3; }
-  .gallery-item--tall { aspect-ratio: 4 / 5; }
+  /* One photograph per row on phones: every span collapses to the full width
+     and the staggered pairs lose their drop. */
+  .gallery-item,
+  .gallery-item--wide,
+  .gallery-item[class*="gallery-item--span-"],
+  .gallery-item[class*="gallery-item--drop"] { grid-column: 1 / -1; margin-top: 0; }
   .render-grid { columns: 1; }
   .capabilities { grid-template-columns: 1fr; }
   .capability:nth-child(odd), .capability:nth-child(even) { padding-right: 0; padding-left: 0; border-right: 0; }
