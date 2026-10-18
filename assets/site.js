@@ -169,37 +169,69 @@
     lightbox.setAttribute('role', 'dialog');
     lightbox.setAttribute('aria-modal', 'true');
     lightbox.setAttribute('aria-label', 'Image preview');
-    lightbox.innerHTML = '<button class="lightbox__close" type="button" aria-label="Close image">×</button><img alt=""><div class="lightbox__caption"></div>';
+    // Paging only makes sense when the page holds more than one frame.
+    const pager = zoomTargets.length > 1
+      ? '<button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous image">‹</button>'
+        + '<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next image">›</button>'
+      : '';
+    lightbox.innerHTML = '<button class="lightbox__close" type="button" aria-label="Close image">×</button>' + pager + '<img alt=""><div class="lightbox__caption"></div>';
     body.appendChild(lightbox);
 
     const image = lightbox.querySelector('img');
     const caption = lightbox.querySelector('.lightbox__caption');
     const close = lightbox.querySelector('.lightbox__close');
+    const prev = lightbox.querySelector('.lightbox__nav--prev');
+    const next = lightbox.querySelector('.lightbox__nav--next');
+    // DOM order is the gallery order, so stepping walks the project in the
+    // order the images were laid out (name-sorted folders included).
+    const targets = Array.from(zoomTargets);
+    let current = 0;
+
+    const isOpen = () => lightbox.classList.contains('is-open');
+
+    // Read the frame off the page on every change, so a lazy-loaded image opens
+    // at the size it was actually fetched at.
+    const show = (index) => {
+      const target = targets[index];
+      const source = target.querySelector('img') || target.closest('.gallery-item, .render-card')?.querySelector('img');
+      if (!source) return;
+      current = index;
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt;
+      caption.textContent = source.dataset.caption || source.alt;
+    };
+
+    // Wraps around, so the last frame steps forward into the first.
+    const step = (delta) => {
+      if (!isOpen() || targets.length < 2) return;
+      show((current + delta + targets.length) % targets.length);
+    };
 
     const closeLightbox = () => {
       lightbox.classList.remove('is-open');
       body.style.overflow = '';
     };
 
-    zoomTargets.forEach((target) => {
+    targets.forEach((target, index) => {
       target.addEventListener('click', () => {
-        const source = target.querySelector('img') || target.closest('.gallery-item, .render-card')?.querySelector('img');
-        if (!source) return;
-        image.src = source.currentSrc || source.src;
-        image.alt = source.alt;
-        caption.textContent = source.dataset.caption || source.alt;
+        show(index);
         lightbox.classList.add('is-open');
         body.style.overflow = 'hidden';
         close.focus();
       });
     });
 
+    if (prev) prev.addEventListener('click', () => step(-1));
+    if (next) next.addEventListener('click', () => step(1));
     close.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', (event) => {
       if (event.target === lightbox) closeLightbox();
     });
     doc.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+      if (!isOpen()) return;
+      if (event.key === 'Escape') { closeLightbox(); return; }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); return; }
+      if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
     });
   }
 

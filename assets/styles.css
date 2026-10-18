@@ -630,6 +630,12 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 .lightbox.is-open img { transform: scale(1); }
 .lightbox__close { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: none; color: #fff; font-size: 20px; }
 .lightbox__caption { position: absolute; bottom: 14px; color: rgba(255,255,255,.64); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+/* Paging arrows. Absolutely positioned, so they sit above the photograph
+   whatever the frame's size; they only shrink a little on phones. */
+.lightbox__nav { position: absolute; z-index: 1; top: 50%; width: 54px; height: 54px; padding: 0; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(13,13,12,.5); color: #fff; font-size: 24px; line-height: 1; transform: translateY(-50%); transition: border-color 220ms ease, background 220ms ease; }
+.lightbox__nav:hover, .lightbox__nav:focus-visible { border-color: rgba(255,255,255,.8); background: rgba(13,13,12,.9); }
+.lightbox__nav--prev { left: clamp(8px, 2vw, 26px); }
+.lightbox__nav--next { right: clamp(8px, 2vw, 26px); }
 
 .project-progress { position: fixed; z-index: 300; top: 0; left: 0; width: var(--progress, 0%); height: 2px; background: currentColor; }
 
