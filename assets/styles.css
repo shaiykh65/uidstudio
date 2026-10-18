@@ -313,7 +313,8 @@ figure { margin: 0; }
 }
 
 .teaser:hover img,
-.project-row:hover img { transform: scale(1.025); }
+.project-row:hover img,
+.gallery-item:hover img { transform: scale(1.025); }
 
 .teaser__caption {
   display: grid;
@@ -436,6 +437,8 @@ figure { margin: 0; }
 .gallery-item--portrait { grid-column: span 5; aspect-ratio: 4 / 5; }
 .gallery-item--offset { grid-column: 7 / -1; margin-top: clamp(50px, 9vw, 150px); }
 .gallery-item--tall { aspect-ratio: 3 / 4; }
+/* Closing strip: four portrait frames filling one row, for detail shots. */
+.gallery-item--quarter { grid-column: span 3; aspect-ratio: 3 / 4; }
 .gallery-item button { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; }
 
 .gallery-item::after {
@@ -644,6 +647,8 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .studio-copy { position: static; }
   .render-grid { columns: 2; }
   .contact-stage { align-items: start; }
+  /* Four detail frames get too narrow beside each other below this width. */
+  .gallery-item--quarter { grid-column: span 6; aspect-ratio: 4 / 5; }
 }
 
 @media (max-width: 640px) {
