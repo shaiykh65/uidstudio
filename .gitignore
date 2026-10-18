@@ -6,6 +6,10 @@
 # Eski yedek kopya
 backup-before-sites-import-*/
 
+# Proje kaynak gorselleri (ham/duzenlenmis dosyalar): sitede kullanilan
+# WebP kopyalari assets/images icinde tutulur, kaynak klasorler yayina girmez.
+Manisa Mobilya Showroom/
+
 # --- Isletim sistemi / editor ---------------------------------------------
 Thumbs.db
 desktop.ini
