@@ -87,7 +87,7 @@
   const heroMedia = doc.querySelector('[data-hero-slides]');
   const heroSlides = heroMedia ? Array.from(heroMedia.querySelectorAll('.home-hero__slide')) : [];
   if (heroSlides.length > 1) {
-    const HERO_INTERVAL = 7000;
+    const HERO_INTERVAL = 3000;
     let heroIndex = 0;
     let heroTimer = null;
 
