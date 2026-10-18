@@ -10,6 +10,9 @@ backup-before-sites-import-*/
 # WebP kopyalari assets/images icinde tutulur, kaynak klasorler yayina girmez.
 Manisa Mobilya Showroom/
 
+# POW projesinin kaynak gorselleri (gecici calisma klasoru)
+Yeni klasör/
+
 # --- Isletim sistemi / editor ---------------------------------------------
 Thumbs.db
 desktop.ini
