@@ -34,9 +34,15 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Every project page carries its own plain, pastel ground — a tint taken from
+   the materials of that project, so the work reads as a set of chapters while
+   the page stays quiet behind the photographs. POW keeps the red it has. */
 body[data-page="pow"] { --paper: #d94a39; --paper-deep: #a92820; --line: rgba(20, 10, 8, .22); }
-body[data-page="datca"] { --paper: #e8e2d7; --paper-deep: #c9bca8; }
-body[data-page="manisa"] { --paper: #e8e6df; --paper-deep: #b8ad9f; }
+body[data-page="iiff"] { --paper: #eae7d9; --paper-deep: #d2ccb7; }
+body[data-page="mobiliyum"] { --paper: #e5e9ec; --paper-deep: #c6d1d8; }
+body[data-page="manisa"] { --paper: #e6eae2; --paper-deep: #c9d1c1; }
+body[data-page="datca"] { --paper: #ece2d3; --paper-deep: #d6c4a8; }
+body[data-page="renders"] { --paper: #ebe4e0; --paper-deep: #d3c5bf; }
 
 ::selection { background: var(--ink); color: var(--paper); }
 
@@ -440,6 +446,10 @@ figure { margin: 0; }
   display: grid;
   padding: 0 var(--gutter) clamp(90px, 12vw, 170px);
   grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* Frames keep their own height and sit at the top of the row: an item never
+     stretches to match a taller neighbour, which would leave an empty band of
+     page colour under the photograph. */
+  align-items: start;
   gap: clamp(16px, 2vw, 32px);
 }
 
