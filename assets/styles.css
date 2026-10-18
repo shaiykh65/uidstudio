@@ -323,7 +323,7 @@ figure { margin: 0; }
   border-top: 1px solid var(--line);
 }
 
-.teaser__caption h3 { margin: 0; font-size: clamp(19px, 2vw, 31px); font-weight: 560; letter-spacing: -.035em; }
+.teaser__caption h3 { margin: 0; font-size: clamp(19px, 2vw, 31px); font-weight: 400; letter-spacing: -.035em; }
 .teaser__caption span { color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
 
 .statement {
