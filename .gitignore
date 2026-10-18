@@ -1,0 +1,13 @@
+# --- Yayina girmemesi gerekenler -----------------------------------------
+# .source-latest/dist, sitenin DUZELTME ONCESI eski bir kopyasidir
+# (eski split-text hatalari + kaldirilmis telefon numarasi hala icinde).
+.source-latest/
+
+# Eski yedek kopya
+backup-before-sites-import-*/
+
+# --- Isletim sistemi / editor ---------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
