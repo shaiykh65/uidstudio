@@ -10,7 +10,8 @@ backup-before-sites-import-*/
 # WebP kopyalari assets/images icinde tutulur, kaynak klasorler yayina girmez.
 Manisa Mobilya Showroom/
 
-# POW projesinin kaynak gorselleri (gecici calisma klasoru)
+# POW projesinin kaynak gorselleri (sitede kullanilan WebP kopyalari assets/images icinde)
+POW Collectible Store/
 Yeni klasör/
 
 # --- Isletim sistemi / editor ---------------------------------------------

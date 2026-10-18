@@ -441,6 +441,10 @@ figure { margin: 0; }
 .gallery-item--pair { grid-column: span 6; aspect-ratio: 4 / 5; }
 /* Closing strip: three portrait frames filling one row, for detail shots. */
 .gallery-item--third { grid-column: span 4; aspect-ratio: 3 / 4; }
+/* Closing pair: two upright frames side by side, with the two-column
+   breathing space the offset rows use. */
+.gallery-item--upright { grid-column: span 5; aspect-ratio: 5 / 8; }
+.gallery-item--upright-right { grid-column: 8 / -1; }
 .gallery-item button { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; }
 
 .gallery-item::after {
