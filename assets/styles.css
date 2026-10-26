@@ -109,20 +109,22 @@ figure { margin: 0; }
   text-transform: uppercase;
 }
 
-/* The mark is the logo on its own: no ring, just a plus drawn by two hairlines
-   at twice the size it used to sit inside the circle. On hover it turns a
-   quarter and doubles, so the two arms sweep across the header like a cross
-   being drawn — the gesture is the identity, the size change is the reward. */
+/* The mark is the logo on its own: no ring, just a plus drawn by two hairlines,
+   sized at one em so it is exactly as tall as the wordmark beside it. On hover
+   it turns and grows to four times that size — the arms sweep across the
+   header like a cross being drawn. The 135deg turn keeps the grown mark inside
+   the header band, and the slight overshoot in the curve gives it a pulse. */
 .brand__mark {
   position: relative;
-  width: 32px;
-  height: 32px;
-  transition: transform 720ms var(--ease);
+  top: -1px;
+  width: 1em;
+  height: 1em;
+  transition: transform 820ms cubic-bezier(.22, 1.14, .3, 1);
   transform-origin: 50% 50%;
 }
 
 .brand:hover .brand__mark,
-.brand:focus-visible .brand__mark { transform: rotate(135deg) scale(2); }
+.brand:focus-visible .brand__mark { transform: rotate(135deg) scale(4); }
 
 .brand__mark::before,
 .brand__mark::after {
@@ -131,8 +133,8 @@ figure { margin: 0; }
   background: currentColor;
 }
 
-.brand__mark::before { top: 0; bottom: 0; left: 50%; width: 1.5px; margin-left: -.75px; }
-.brand__mark::after { top: 50%; right: 0; left: 0; height: 1.5px; margin-top: -.75px; }
+.brand__mark::before { top: 0; bottom: 0; left: 50%; width: 1px; margin-left: -.5px; }
+.brand__mark::after { top: 50%; right: 0; left: 0; height: 1px; margin-top: -.5px; }
 
 .site-nav { display: flex; gap: clamp(18px, 3vw, 42px); align-items: center; }
 
