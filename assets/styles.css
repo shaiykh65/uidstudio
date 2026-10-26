@@ -102,23 +102,27 @@ figure { margin: 0; }
   display: inline-flex;
   width: fit-content;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
   font-size: 12px;
   font-weight: 720;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
 
+/* The mark is the logo on its own: no ring, just a plus drawn by two hairlines
+   at twice the size it used to sit inside the circle. On hover it turns a
+   quarter and doubles, so the two arms sweep across the header like a cross
+   being drawn — the gesture is the identity, the size change is the reward. */
 .brand__mark {
   position: relative;
-  width: 18px;
-  height: 18px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  transition: transform 700ms var(--ease);
+  width: 32px;
+  height: 32px;
+  transition: transform 720ms var(--ease);
+  transform-origin: 50% 50%;
 }
 
-.brand:hover .brand__mark { transform: rotate(135deg); }
+.brand:hover .brand__mark,
+.brand:focus-visible .brand__mark { transform: rotate(135deg) scale(2); }
 
 .brand__mark::before,
 .brand__mark::after {
@@ -127,8 +131,8 @@ figure { margin: 0; }
   background: currentColor;
 }
 
-.brand__mark::before { top: 3px; bottom: 3px; left: 50%; width: 1px; }
-.brand__mark::after { top: 50%; right: 3px; left: 3px; height: 1px; }
+.brand__mark::before { top: 0; bottom: 0; left: 50%; width: 1.5px; margin-left: -.75px; }
+.brand__mark::after { top: 50%; right: 0; left: 0; height: 1.5px; margin-top: -.75px; }
 
 .site-nav { display: flex; gap: clamp(18px, 3vw, 42px); align-items: center; }
 
@@ -523,21 +527,43 @@ figure { margin: 0; }
 }
 .gallery-item button { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; }
 
+/* The hover affordance on a photograph: a small, perfectly round badge with a
+   hairline plus. The arms are drawn as gradients rather than as a glyph so they
+   stay exactly equal in length and weight at any size, and the badge lifts a
+   little as it fades in. */
 .gallery-item::after {
   position: absolute;
-  right: 12px;
-  bottom: 10px;
-  padding: 5px 8px;
-  content: "+";
+  z-index: 2;
+  right: clamp(10px, 1.1vw, 16px);
+  bottom: clamp(10px, 1.1vw, 16px);
+  width: 30px;
+  height: 30px;
+  content: "";
   border-radius: 50%;
-  background: rgba(245,244,240,.9);
-  color: #111;
-  font-size: 13px;
+  background-color: rgba(248, 246, 241, .94);
+  background-image: linear-gradient(#141210, #141210), linear-gradient(#141210, #141210);
+  background-size: 11px 1px, 1px 11px;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  box-shadow: 0 1px 3px rgba(20, 18, 16, .16);
   opacity: 0;
-  transition: opacity 240ms ease;
+  transform: translateY(6px) scale(.86);
+  transition: opacity 240ms var(--ease), transform 420ms var(--ease);
 }
 
-.gallery-item:hover::after { opacity: 1; }
+.gallery-item:hover::after,
+.gallery-item:focus-within::after { opacity: 1; transform: translateY(0) scale(1); }
+
+/* On a white drawing sheet the light badge disappears, so the pair inverts. */
+.case-drawings .gallery-item::after {
+  background-color: #141210;
+  background-image: linear-gradient(#f8f6f1, #f8f6f1), linear-gradient(#f8f6f1, #f8f6f1);
+  box-shadow: none;
+}
+
+@media (hover: none) {
+  .gallery-item::after { display: none; }
+}
 
 .credit-note { grid-column: 1 / -1; margin: 8px 0 0; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
 
