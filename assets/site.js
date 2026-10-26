@@ -36,12 +36,46 @@
   const toggle = doc.querySelector('.menu-toggle');
   const nav = doc.querySelector('.site-nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const nextOpen = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(nextOpen));
-      nav.classList.toggle('is-open', nextOpen);
-      body.style.overflow = nextOpen ? 'hidden' : '';
-    });
+    const root = doc.documentElement;
+    const desktop = window.matchMedia('(min-width: 901px)');
+    const menuBehind = [doc.querySelector('main'), doc.querySelector('.site-footer')].filter(Boolean);
+    if (!nav.id) nav.id = 'site-nav';
+    toggle.setAttribute('aria-controls', nav.id);
+
+    // One place decides whether the sheet is open: the button state, the panel
+    // class, the scroll lock on the document and the focus all move together.
+    // Focus is handed to the menu on open (preventScroll, so the page does not
+    // jump under the fixed panel) and back to the button on close.
+    const setMenu = (open, moveFocus) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      nav.classList.toggle('is-open', open);
+      root.classList.toggle('is-menu-open', open);
+      // While the sheet covers the page, the content behind it must not take a
+      // tab stop or be read out; the header stays live so the button still works.
+      menuBehind.forEach((node) => { if (open) node.setAttribute('inert', ''); else node.removeAttribute('inert'); });
+      if (!moveFocus) return;
+      if (open) {
+        const target = nav.querySelector('a[aria-current="page"]') || nav.querySelector('a');
+        if (target) target.focus({ preventScroll: true });
+      } else {
+        toggle.focus({ preventScroll: true });
+      }
+    };
+
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-label', isOpen() ? 'Close menu' : 'Open menu');
+
+    toggle.addEventListener('click', () => setMenu(!isOpen(), true));
+    nav.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false, false); });
+    doc.addEventListener('keydown', (event) => { if (event.key === 'Escape' && isOpen()) setMenu(false, true); });
+
+    // A window that grows past the phone breakpoint brings the inline nav back,
+    // so the sheet has to let go of the scroll lock as well.
+    const closeOnDesktop = () => { if (desktop.matches && isOpen()) setMenu(false, false); };
+    if (desktop.addEventListener) desktop.addEventListener('change', closeOnDesktop);
+    else if (desktop.addListener) desktop.addListener(closeOnDesktop);
+    window.addEventListener('resize', closeOnDesktop, { passive: true });
   }
 
   doc.querySelectorAll('[data-year]').forEach((node) => {

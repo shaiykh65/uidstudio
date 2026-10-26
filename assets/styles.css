@@ -1,9 +1,9 @@
 :root {
   --ink: #141412;
-  --paper: #efeee9;
-  --paper-deep: #d8d5cd;
-  --muted: #716f68;
-  --line: rgba(20, 20, 18, .18);
+  --paper: #dcd9cd;
+  --paper-deep: #cbc6b0;
+  --muted: #595645;
+  --line: rgba(20, 20, 18, .20);
   --red: #d83b2c;
   --header-h: 72px;
   --gutter: clamp(18px, 3.4vw, 58px);
@@ -19,7 +19,14 @@ html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: var(--ink) var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
+
+/* The phone menu is a full-screen sheet, so the page behind it must not scroll
+   while it is open — on iOS the lock has to sit on the document, not the body. */
+html.is-menu-open,
+html.is-menu-open body { overflow: hidden; }
 
 body {
   min-width: 320px;
@@ -36,21 +43,21 @@ body {
 
 /* Every project page carries its own pastel ground: the hue of that project's
    material — the wine red of POW, the linen of the fair stand, the four RAL
-   tones, the sand of Datça, the blush of the renders — lifted to a common
-   lightness band (85–90%) and softened to a low chroma. The eight pages read
-   as chapters of one book, and the photographs sit on quiet paper instead of
-   on a heavy colour block.
-   The ink is a near-black of the same hue (13–14.6:1), the secondary tone is
+   tones, the sand of Datça, the blush of the renders — held in one lightness
+   band and lifted to a low chroma, then deepened by a tenth so the hue reads
+   clearly rather than washing out. The eight pages read as chapters of one
+   book, and the photographs sit on quiet, definite paper.
+   The ink is a near-black of the same hue (10–13:1), the secondary tone is
    tuned to hold ~5:1 on its own ground, and the frame placeholder keeps a
    slightly deeper tint of the page. */
-body[data-page="pow"] { --paper: #f4dfe6; --paper-deep: #e6c6d2; --ink: #1a1416; --muted: #6a535b; --line: rgba(26, 20, 22, .18); }
-body[data-page="iiff"] { --paper: #eceadf; --paper-deep: #e0dbc2; --ink: #1a1914; --muted: #64604f; --line: rgba(26, 25, 20, .18); }
-body[data-page="mobiliyum"] { --paper: #e3d7ce; --paper-deep: #d8c2b1; --ink: #1a1614; --muted: #61554c; --line: rgba(26, 22, 20, .18); }
-body[data-page="manisa"] { --paper: #ebe6e0; --paper-deep: #ded2c4; --ink: #1a1714; --muted: #6a5f53; --line: rgba(26, 23, 20, .18); }
-body[data-page="wave"] { --paper: #d7dfea; --paper-deep: #bacade; --ink: #14161a; --muted: #515a67; --line: rgba(20, 22, 26, .18); }
-body[data-page="masaa"] { --paper: #e2dfda; --paper-deep: #d1ccc1; --ink: #1a1814; --muted: #615a4c; --line: rgba(26, 24, 20, .18); }
-body[data-page="datca"] { --paper: #e7dccb; --paper-deep: #d9c9af; --ink: #1a1814; --muted: #61594c; --line: rgba(26, 24, 20, .18); }
-body[data-page="renders"] { --paper: #e5dfdc; --paper-deep: #d6c9c2; --ink: #1a1614; --muted: #675951; --line: rgba(26, 22, 20, .18); }
+body[data-page="pow"] { --paper: #eabaca; --paper-deep: #e591ad; --ink: #1a1416; --muted: #5c474e; --line: rgba(26, 20, 22, .20); }
+body[data-page="iiff"] { --paper: #dcd8c1; --paper-deep: #cfc8a1; --ink: #1a1914; --muted: #595645; --line: rgba(26, 25, 20, .20); }
+body[data-page="mobiliyum"] { --paper: #d5c0b1; --paper-deep: #c9a88f; --ink: #1a1614; --muted: #51463e; --line: rgba(26, 22, 20, .20); }
+body[data-page="manisa"] { --paper: #dad0c3; --paper-deep: #cbb9a4; --ink: #1a1714; --muted: #595045; --line: rgba(26, 23, 20, .20); }
+body[data-page="wave"] { --paper: #b8c7dc; --paper-deep: #95aed1; --ink: #14161a; --muted: #434b56; --line: rgba(20, 22, 26, .20); }
+body[data-page="masaa"] { --paper: #cfcac0; --paper-deep: #bdb4a5; --ink: #1a1814; --muted: #544c40; --line: rgba(26, 24, 20, .20); }
+body[data-page="datca"] { --paper: #dbc8ab; --paper-deep: #d3b586; --ink: #1a1814; --muted: #544c40; --line: rgba(26, 24, 20, .20); }
+body[data-page="renders"] { --paper: #d3c7c1; --paper-deep: #c1aea5; --ink: #1a1614; --muted: #564943; --line: rgba(26, 22, 20, .20); }
 
 /* POW keeps its copy a touch heavier than the other chapters, since the store
    was written about rather than captioned. */
@@ -90,7 +97,21 @@ figure { margin: 0; }
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   border-bottom: 1px solid var(--line);
+}
+
+/* The frosted band is painted by a pseudo-element rather than by the header
+   itself: an element carrying a backdrop-filter becomes the containing block of
+   its position: fixed descendants, which used to trap the phone menu inside the
+   64px header instead of letting it cover the screen. Kept as a solid ground
+   first, so browsers without color-mix still get an opaque bar. */
+.site-header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: var(--paper);
   background: color-mix(in srgb, var(--paper) 91%, transparent);
+  -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
 
@@ -204,6 +225,7 @@ figure { margin: 0; }
 
 .home-hero {
   position: relative;
+  min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
   overflow: hidden;
   background: #241f1a;
@@ -439,6 +461,7 @@ figure { margin: 0; }
 
 .case-hero {
   position: relative;
+  min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
   overflow: hidden;
   background: #211d19;
@@ -616,6 +639,7 @@ figure { margin: 0; }
 
 .contact-stage {
   display: grid;
+  min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
   padding: clamp(60px, 8vw, 120px) var(--gutter);
   grid-template-columns: 1.2fr .8fr;
@@ -740,15 +764,62 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 .project-progress { position: fixed; z-index: 300; top: 0; left: 0; width: var(--progress, 0%); height: 2px; background: currentColor; }
 
 @media (max-width: 900px) {
-  .site-header { grid-template-columns: 1fr auto; }
+  /* The phone header stays put, so the menu is always one tap away. */
+  .site-header { position: sticky; top: 0; grid-template-columns: 1fr auto; }
+  /* Anchored jumps (the skip link) must clear the sticky band. */
+  html { scroll-padding-top: var(--header-h); }
   .header-note { display: none; }
-  .menu-toggle { display: block; width: 44px; height: 44px; padding: 0; }
-  .menu-toggle span { display: block; width: 20px; height: 1px; margin: 5px auto; background: currentColor; transition: transform 300ms var(--ease), opacity 300ms; }
-  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
-  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
-  .site-nav { position: fixed; z-index: 190; inset: var(--header-h) 0 0; display: grid; padding: 10vh var(--gutter); place-content: start; gap: 22px; background: var(--paper); opacity: 0; pointer-events: none; transform: translateY(-12px); transition: opacity 300ms ease, transform 400ms var(--ease); }
-  .site-nav a { font-size: clamp(38px, 10vw, 72px); font-weight: 520; letter-spacing: -.05em; text-transform: none; }
-  .site-nav.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .menu-toggle { display: grid; width: 44px; height: 44px; padding: 0; place-content: center; -webkit-tap-highlight-color: transparent; }
+  .menu-toggle span { display: block; width: 22px; height: 1px; margin: 4px auto; background: currentColor; transition: transform 300ms var(--ease), opacity 300ms; }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+  /* A full-screen sheet below the header band. It is openly a sheet of paper:
+     opaque, full height, and it scrolls on its own if every link cannot fit,
+     so no link ever sits on a photograph without a ground behind it. */
+  .site-nav {
+    position: fixed;
+    z-index: 190;
+    inset: var(--header-h) 0 0;
+    display: grid;
+    padding: clamp(8px, 2vh, 28px) var(--gutter) calc(30px + env(safe-area-inset-bottom, 0px));
+    align-content: start;
+    gap: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    background: var(--paper);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 280ms ease, transform 380ms var(--ease), visibility 0s linear 380ms;
+  }
+
+  .site-nav.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    transition: opacity 280ms ease, transform 380ms var(--ease), visibility 0s;
+  }
+
+  .site-nav a {
+    display: flex;
+    min-height: clamp(56px, 10vh, 74px);
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(28px, min(10.5vw, 7vh), 52px);
+    font-weight: 520;
+    letter-spacing: -.05em;
+    text-transform: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .site-nav a:first-child { border-top: 1px solid var(--line); }
+  .site-nav a::after { display: none; }
+  .site-nav a[aria-current="page"] { color: var(--muted); }
+
   .section-head, .page-hero, .case-intro, .studio-grid, .contact-stage { grid-template-columns: 1fr; }
   .section-head { gap: 34px; }
   .page-hero { min-height: auto; gap: 52px; }
@@ -773,11 +844,16 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .teaser, .teaser--span-4, .teaser--span-5, .teaser--span-7, .teaser--span-8 { margin-bottom: 52px; padding-top: 0; }
   .statement { min-height: 70vh; grid-template-columns: 1fr; gap: 70px; }
   .statement__text { font-size: clamp(36px, 12vw, 60px); }
-  .project-row { display: block; min-height: auto; }
-  .project-row__number { display: block; margin-bottom: 35px; }
-  .project-row__copy { margin-bottom: 40px; }
-  .case-hero { min-height: 82svh; }
+  /* On a phone the cover leads the row: the work index reads as pictures first,
+     with the number, title and note acting as the caption underneath. */
+  .project-row { display: flex; min-height: auto; flex-direction: column; gap: 0; }
+  .project-row__media { order: 1; width: 100%; max-width: none; align-self: stretch; }
+  .project-row__number { order: 2; margin: 20px 0 0; }
+  .project-row__copy { order: 3; margin-bottom: 40px; }
+  .project-row__copy h2 { margin: 12px 0 16px; }
+  .case-hero { min-height: 82vh; min-height: 82svh; }
   .case-facts { grid-template-columns: 1fr 1fr; padding-top: 18px; padding-bottom: 18px; }
+  .fact { padding-right: 12px; }
   /* One photograph per row on phones: the justified rows unwind into a single
      column so every picture keeps the full width and its own height. */
   .gallery-row { flex-direction: column; gap: clamp(14px, 3vw, 20px); }
@@ -785,10 +861,30 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .case-drawings__head { grid-template-columns: 1fr; gap: 10px; }
   .case-drawings__grid { flex-direction: column; gap: clamp(14px, 3vw, 20px); }
   .case-drawings__grid > .gallery-item { flex: 0 0 auto; width: 100%; }
+  .next-project { min-height: 34vh; }
   .capabilities { grid-template-columns: 1fr; }
   .capability:nth-child(odd), .capability:nth-child(even) { padding-right: 0; padding-left: 0; border-right: 0; }
+  .contact-links { margin-top: 46px; }
   .site-footer { grid-template-columns: 1fr auto; }
   .site-footer__middle { display: none; }
+  .site-footer { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  /* The viewer fits the phone: a smaller frame, arrows still a comfortable
+     44px, and a caption that wraps inside the safe area instead of running off. */
+  .lightbox { padding: 10px 8px calc(30px + env(safe-area-inset-bottom, 0px)); }
+  .lightbox img { max-width: 96vw; max-height: 76vh; max-height: 76svh; }
+  .lightbox__close { top: 10px; right: 12px; }
+  .lightbox__nav { width: 46px; height: 46px; font-size: 20px; }
+  .lightbox__caption { right: var(--gutter); left: var(--gutter); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+}
+
+@media (max-width: 400px) {
+  /* A 320px phone is the narrowest thing the layout has to answer to; letting
+     the body drop its floor here means a classic scrollbar can never push the
+     page 10px sideways. */
+  body { min-width: 0; }
+  .site-footer { grid-template-columns: 1fr; gap: 10px; }
+  .site-footer__right { justify-self: start; }
+  .case-facts { gap: 18px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
