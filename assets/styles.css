@@ -49,8 +49,9 @@ body {
    book, and the photographs sit on quiet, definite paper.
    The ink is a near-black of the same hue (10–13:1), the secondary tone is
    tuned to hold ~5:1 on its own ground, and the frame placeholder keeps a
-   slightly deeper tint of the page. */
-body[data-page="pow"] { --paper: #eabaca; --paper-deep: #e591ad; --ink: #1a1416; --muted: #5c474e; --line: rgba(26, 20, 22, .20); }
+   slightly deeper tint of the page. POW is the one dark chapter: its rose is
+   taken twice as deep, so it carries a warm white ink instead (6.4:1). */
+body[data-page="pow"] { --paper: #a13156; --paper-deep: #8a2446; --ink: #fdf7f9; --muted: #e5d2d8; --line: rgba(253, 247, 249, .26); }
 body[data-page="iiff"] { --paper: #dcd8c1; --paper-deep: #cfc8a1; --ink: #1a1914; --muted: #595645; --line: rgba(26, 25, 20, .20); }
 body[data-page="mobiliyum"] { --paper: #d5c0b1; --paper-deep: #c9a88f; --ink: #1a1614; --muted: #51463e; --line: rgba(26, 22, 20, .20); }
 body[data-page="manisa"] { --paper: #dad0c3; --paper-deep: #cbb9a4; --ink: #1a1714; --muted: #595045; --line: rgba(26, 23, 20, .20); }
