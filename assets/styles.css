@@ -486,6 +486,36 @@ figure { margin: 0; }
 }
 
 .gallery-row > .gallery-item { flex: var(--r, 1) 1 0%; min-width: 0; }
+
+/* Technical drawings follow the same justified rhythm as the photography, but
+   sit on white sheets so the linework reads as a drawing rather than a picture.
+   The heading is a single rule above the set, like a caption line in a drawing
+   set. */
+.case-drawings { padding: 0 var(--gutter) clamp(80px, 11vw, 150px); }
+
+.case-drawings__head {
+  display: grid;
+  margin-bottom: clamp(18px, 2.4vw, 32px);
+  padding: clamp(22px, 3vw, 34px) 0;
+  grid-template-columns: minmax(140px, .8fr) minmax(0, 2fr);
+  gap: clamp(16px, 3vw, 40px);
+  border-top: 1px solid var(--line);
+}
+
+.case-drawings__head .eyebrow { margin: 0; }
+.case-drawings__head p:last-child { max-width: 560px; margin: 0; color: var(--muted); }
+
+.case-drawings__grid {
+  display: flex;
+  gap: clamp(16px, 2vw, 32px);
+  align-items: flex-start;
+}
+
+.case-drawings__grid > .gallery-item {
+  flex: var(--r, 1) 1 0%;
+  min-width: 0;
+  background: #fff;
+}
 .gallery-item button { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; }
 
 .gallery-item::after {
@@ -683,6 +713,8 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .project-row__media { grid-column: 2; }
   .archive-note { grid-template-columns: 1fr; gap: 40px; }
   .case-facts { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .case-drawings__grid { flex-direction: column; gap: clamp(14px, 2vw, 22px); }
+  .case-drawings__grid > .gallery-item { flex: 0 0 auto; }
   .studio-copy { position: static; }
   .contact-stage { align-items: start; }
 }
@@ -707,6 +739,9 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
      column so every picture keeps the full width and its own height. */
   .gallery-row { flex-direction: column; gap: clamp(14px, 3vw, 20px); }
   .gallery-row > .gallery-item { flex: 0 0 auto; }
+  .case-drawings__head { grid-template-columns: 1fr; gap: 10px; }
+  .case-drawings__grid { flex-direction: column; gap: clamp(14px, 3vw, 20px); }
+  .case-drawings__grid > .gallery-item { flex: 0 0 auto; }
   .capabilities { grid-template-columns: 1fr; }
   .capability:nth-child(odd), .capability:nth-child(even) { padding-right: 0; padding-left: 0; border-right: 0; }
   .site-footer { grid-template-columns: 1fr auto; }
