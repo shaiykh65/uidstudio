@@ -37,12 +37,27 @@ body {
 /* Every project page carries its own plain, pastel ground — a tint taken from
    the materials of that project, so the work reads as a set of chapters while
    the page stays quiet behind the photographs. POW keeps the red it has. */
-body[data-page="pow"] { --paper: #d94a39; --paper-deep: #a92820; --line: rgba(20, 10, 8, .22); }
+body[data-page="pow"] { --paper: #d94a39; --paper-deep: #a92820; --line: rgba(20, 10, 8, .34); --ink: #120503; --muted: #1b0805; }
 body[data-page="iiff"] { --paper: #eae7d9; --paper-deep: #d2ccb7; }
 body[data-page="mobiliyum"] { --paper: #e5e9ec; --paper-deep: #c6d1d8; }
 body[data-page="manisa"] { --paper: #e6eae2; --paper-deep: #c9d1c1; }
 body[data-page="datca"] { --paper: #ece2d3; --paper-deep: #d6c4a8; }
 body[data-page="renders"] { --paper: #ebe4e0; --paper-deep: #d3c5bf; }
+body[data-page="wave"] { --paper: #e3e7ee; --paper-deep: #c1cad8; }
+body[data-page="masaa"] { --paper: #eae7e1; --paper-deep: #d2cbc1; }
+
+/* POW's ground is a saturated red, where grey secondary type almost vanishes.
+   The red stays exactly as it is; the page gains a darker ink, a stronger
+   secondary tone, a little more weight and slightly larger copy so captions,
+   facts and the design note all hold their own against the colour. */
+body[data-page="pow"] .case-intro__body { color: var(--ink); font-size: 16px; line-height: 1.55; }
+body[data-page="pow"] .case-intro__body strong { color: #000; }
+body[data-page="pow"] .fact dt,
+body[data-page="pow"] .micro,
+body[data-page="pow"] .eyebrow { font-weight: 650; }
+body[data-page="pow"] .fact dd { font-size: 13px; }
+body[data-page="pow"] .case-facts { border-color: rgba(20, 10, 8, .38); }
+body[data-page="pow"] .case-hero__copy .eyebrow { color: rgba(255, 255, 255, .92); }
 
 ::selection { background: var(--ink); color: var(--paper); }
 
@@ -451,33 +466,26 @@ figure { margin: 0; }
 .case-intro__body strong { color: var(--ink); font-weight: 580; }
 
 .case-gallery {
-  display: grid;
+  display: flex;
   padding: 0 var(--gutter) clamp(90px, 12vw, 170px);
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  /* Frames keep their own height and sit at the top of the row: an item never
-     stretches to match a taller neighbour, which would leave an empty band of
-     page colour under the photograph. */
-  align-items: start;
+  flex-direction: column;
   gap: clamp(16px, 2vw, 32px);
 }
 
-/* Column reach, chosen per photograph from its aspect ratio — the frame height
-   follows the picture, so this is what sets how far each image reaches across
-   the page. A panorama takes the full width, a 16:9 landscape nine or eight
-   columns, a 4:3 landscape six, an upright four or three. --drop lowers the
-   second frame of a staggered pair without moving the first. */
-.gallery-item { grid-column: span 6; }
-.gallery-item--span-3 { grid-column: span 3; }
-.gallery-item--span-4 { grid-column: span 4; }
-.gallery-item--span-5 { grid-column: span 5; }
-.gallery-item--span-7 { grid-column: span 7; }
-.gallery-item--span-8 { grid-column: span 8; }
-.gallery-item--span-9 { grid-column: span 9; }
-.gallery-item--wide { grid-column: 1 / -1; }
-/* Right-hand frame of a closing pair: five columns against the right edge, with
-   the two columns of breathing space the staggered rows use. */
-.gallery-item--right { grid-column: 8 / -1; }
-.gallery-item--drop { margin-top: clamp(50px, 9vw, 150px); }
+/* Photographs are laid out as justified rows. Each frame carries its own aspect
+   ratio in --r and grows in proportion to it, so a row always closes exactly on
+   the twelve-column measure and every picture in that row settles on the same
+   height. A panorama, a 16:9 landscape and an upright can therefore share a row
+   without any of them being cropped, stretched or padded with empty space. The
+   server-side pass that groups the frames reads their width and height
+   attributes, so the rhythm follows the pictures themselves. */
+.gallery-row {
+  display: flex;
+  gap: clamp(16px, 2vw, 32px);
+  align-items: flex-start;
+}
+
+.gallery-row > .gallery-item { flex: var(--r, 1) 1 0%; min-width: 0; }
 .gallery-item button { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; }
 
 .gallery-item::after {
@@ -695,12 +703,10 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .project-row__copy { margin-bottom: 40px; }
   .case-hero { min-height: 82svh; }
   .case-facts { grid-template-columns: 1fr 1fr; padding-top: 18px; padding-bottom: 18px; }
-  /* One photograph per row on phones: every span collapses to the full width
-     and the staggered pairs lose their drop. */
-  .gallery-item,
-  .gallery-item--wide,
-  .gallery-item[class*="gallery-item--span-"],
-  .gallery-item[class*="gallery-item--drop"] { grid-column: 1 / -1; margin-top: 0; }
+  /* One photograph per row on phones: the justified rows unwind into a single
+     column so every picture keeps the full width and its own height. */
+  .gallery-row { flex-direction: column; gap: clamp(14px, 3vw, 20px); }
+  .gallery-row > .gallery-item { flex: 0 0 auto; }
   .capabilities { grid-template-columns: 1fr; }
   .capability:nth-child(odd), .capability:nth-child(even) { padding-right: 0; padding-left: 0; border-right: 0; }
   .site-footer { grid-template-columns: 1fr auto; }
