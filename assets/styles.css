@@ -172,6 +172,14 @@ figure { margin: 0; }
 .text-link::after { content: "↗"; transition: transform 350ms var(--ease); }
 .text-link:hover::after { transform: translate(4px, -4px); }
 
+/* Touch targets: the type stays small, but each of these links carries an
+   invisible padded box so it is still comfortable to hit with a thumb. */
+.brand, .text-link, .site-footer__right { position: relative; }
+.brand::after, .text-link::before, .site-footer__right::after { position: absolute; content: ""; }
+.brand::after { inset: -13px -6px; }
+.text-link::before { inset: -8px -6px; }
+.site-footer__right::after { inset: -14px -6px; }
+
 .home-hero {
   position: relative;
   min-height: calc(100svh - var(--header-h));
@@ -505,17 +513,6 @@ figure { margin: 0; }
 .next-project__arrow { font-size: clamp(42px, 7vw, 100px); transition: transform 500ms var(--ease); }
 .next-project:hover .next-project__arrow { transform: translate(10px, -10px); }
 
-.render-grid {
-  columns: 3;
-  column-gap: clamp(12px, 1.5vw, 24px);
-  padding: 0 var(--gutter) clamp(90px, 12vw, 180px);
-}
-
-.render-card { position: relative; margin: 0 0 clamp(12px, 1.5vw, 24px); break-inside: avoid; overflow: hidden; background: var(--paper-deep); }
-.render-card img { width: 100%; height: auto; transition: transform 1s var(--ease); }
-.render-card:hover img { transform: scale(1.018); }
-.render-card button { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; }
-
 .studio-grid {
   display: grid;
   padding: clamp(70px, 10vw, 150px) var(--gutter);
@@ -557,7 +554,7 @@ figure { margin: 0; }
 .field label { color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
 .field input,
 .field select,
-.field textarea { width: 100%; padding: 8px 0 11px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; outline: 0; background: transparent; }
+.field textarea { width: 100%; min-height: 44px; padding: 8px 0 11px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; outline: 0; background: transparent; font-size: 16px; }
 .field textarea { min-height: 90px; resize: vertical; }
 .field input:focus,
 .field select:focus,
@@ -602,8 +599,7 @@ body.is-leaving .transition-screen span { transform: translateY(0); }
 .js [data-reveal],
 .js .teaser,
 .js .project-row,
-.js .gallery-item,
-.js .render-card {
+.js .gallery-item {
   opacity: 0;
   transform: translateY(26px);
   transition: opacity 900ms var(--ease), transform 900ms var(--ease);
@@ -612,8 +608,7 @@ body.is-leaving .transition-screen span { transform: translateY(0); }
 .js [data-reveal].is-visible,
 .js .teaser.is-visible,
 .js .project-row.is-visible,
-.js .gallery-item.is-visible,
-.js .render-card.is-visible { opacity: 1; transform: translateY(0); }
+.js .gallery-item.is-visible { opacity: 1; transform: translateY(0); }
 
 /* Word mask: overflow:hidden clips the vertical slide-in, so the box gets
    breathing room for the two things a tight display setting overflows by —
@@ -666,7 +661,7 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 @media (max-width: 900px) {
   .site-header { grid-template-columns: 1fr auto; }
   .header-note { display: none; }
-  .menu-toggle { display: block; width: 42px; height: 42px; padding: 0; }
+  .menu-toggle { display: block; width: 44px; height: 44px; padding: 0; }
   .menu-toggle span { display: block; width: 20px; height: 1px; margin: 5px auto; background: currentColor; transition: transform 300ms var(--ease), opacity 300ms; }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
@@ -681,7 +676,6 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .archive-note { grid-template-columns: 1fr; gap: 40px; }
   .case-facts { grid-template-columns: repeat(2, 1fr); gap: 22px; }
   .studio-copy { position: static; }
-  .render-grid { columns: 2; }
   .contact-stage { align-items: start; }
 }
 
@@ -707,7 +701,6 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .gallery-item--wide,
   .gallery-item[class*="gallery-item--span-"],
   .gallery-item[class*="gallery-item--drop"] { grid-column: 1 / -1; margin-top: 0; }
-  .render-grid { columns: 1; }
   .capabilities { grid-template-columns: 1fr; }
   .capability:nth-child(odd), .capability:nth-child(even) { padding-right: 0; padding-left: 0; border-right: 0; }
   .site-footer { grid-template-columns: 1fr auto; }
@@ -717,5 +710,5 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
-  .js [data-reveal], .js .teaser, .js .project-row, .js .gallery-item, .js .render-card { opacity: 1; transform: none; }
+  .js [data-reveal], .js .teaser, .js .project-row, .js .gallery-item { opacity: 1; transform: none; }
 }
