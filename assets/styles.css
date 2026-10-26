@@ -525,8 +525,16 @@ figure { margin: 0; }
 .case-drawings__grid > .gallery-item {
   flex: var(--r, 1) 1 0%;
   min-width: 0;
-  background: #fff;
+  isolation: isolate;
+  background: var(--ink);
 }
+
+/* The sheet takes the page's own type colour rather than pure white, and the
+   PDF render is multiplied over it: the paper of the drawing lands exactly on
+   that tone while the line work stays black. The lightbox builds its own <img>,
+   so the preview still shows the sheet as it was rendered. */
+.case-drawings__grid .gallery-item img { mix-blend-mode: multiply; }
+
 .gallery-item button { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; }
 
 /* The hover affordance on a photograph: a small, perfectly round badge with a
