@@ -36,8 +36,9 @@ body {
 
 /* Every project page carries its own plain, pastel ground — a tint taken from
    the materials of that project, so the work reads as a set of chapters while
-   the page stays quiet behind the photographs. POW keeps the red it has. */
-body[data-page="pow"] { --paper: #d94a39; --paper-deep: #a92820; --line: rgba(20, 10, 8, .34); --ink: #120503; --muted: #1b0805; }
+   the page stays quiet behind the photographs. POW takes the pink of its own
+   display lighting. */
+body[data-page="pow"] { --paper: #fa8fb6; --paper-deep: #e2728f; --line: rgba(20, 10, 8, .26); --ink: #120503; --muted: #5a2436; }
 body[data-page="iiff"] { --paper: #eae7d9; --paper-deep: #d2ccb7; }
 /* Four grounds are taken straight from RAL. 5023 distant blue (Wave) and 8025
    pale brown (Saloni Mobiliyum) are deep enough to need a light ink; 1019 grey
@@ -51,17 +52,15 @@ body[data-page="masaa"] { --paper: #8f8370; --paper-deep: #7a6f5e; --ink: #14120
 body[data-page="datca"] { --paper: #ece2d3; --paper-deep: #d6c4a8; }
 body[data-page="renders"] { --paper: #ebe4e0; --paper-deep: #d3c5bf; }
 
-/* POW's ground is a saturated red, where grey secondary type almost vanishes.
-   The red stays exactly as it is; the page gains a darker ink, a stronger
-   secondary tone, a little more weight and slightly larger copy so captions,
-   facts and the design note all hold their own against the colour. */
+/* POW's ground is the rose pink of its display lighting. The near-black ink
+   carries the copy at 9:1 and the plum secondary holds 5.5:1 against it, while
+   a touch more weight and slightly larger copy keep the captions, facts and
+   the design note comfortable on the light ground. */
 body[data-page="pow"] .case-intro__body { color: var(--ink); font-size: 16px; line-height: 1.55; }
-body[data-page="pow"] .case-intro__body strong { color: #000; }
 body[data-page="pow"] .fact dt,
 body[data-page="pow"] .micro,
 body[data-page="pow"] .eyebrow { font-weight: 650; }
 body[data-page="pow"] .fact dd { font-size: 13px; }
-body[data-page="pow"] .case-facts { border-color: rgba(20, 10, 8, .38); }
 body[data-page="pow"] .case-hero__copy .eyebrow { color: rgba(255, 255, 255, .92); }
 
 ::selection { background: var(--ink); color: var(--paper); }
