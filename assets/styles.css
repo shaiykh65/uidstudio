@@ -39,8 +39,12 @@ body {
    the page stays quiet behind the photographs. POW keeps the red it has. */
 body[data-page="pow"] { --paper: #d94a39; --paper-deep: #a92820; --line: rgba(20, 10, 8, .34); --ink: #120503; --muted: #1b0805; }
 body[data-page="iiff"] { --paper: #eae7d9; --paper-deep: #d2ccb7; }
-body[data-page="mobiliyum"] { --paper: #e5e9ec; --paper-deep: #c6d1d8; }
-body[data-page="manisa"] { --paper: #e6eae2; --paper-deep: #c9d1c1; }
+/* These two grounds are taken straight from RAL: 8025 pale brown for Saloni
+   Mobiliyum and 1019 grey beige for Manisa. The brown is deep enough to need a
+   light ink, the grey beige keeps the dark one, so each page carries its own
+   polarity while the frame placeholders keep the same tint as the page. */
+body[data-page="mobiliyum"] { --paper: #755c49; --paper-deep: #634c3c; --ink: #f7f1ea; --muted: #e9dfd5; --line: rgba(247, 241, 234, .26); }
+body[data-page="manisa"] { --paper: #a48f7a; --paper-deep: #8f7b68; --ink: #1a1410; --muted: #33281f; --line: rgba(26, 20, 16, .30); }
 body[data-page="datca"] { --paper: #ece2d3; --paper-deep: #d6c4a8; }
 body[data-page="renders"] { --paper: #ebe4e0; --paper-deep: #d3c5bf; }
 body[data-page="wave"] { --paper: #e3e7ee; --paper-deep: #c1cad8; }
