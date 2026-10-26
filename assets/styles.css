@@ -524,6 +524,14 @@ figure { margin: 0; }
 
 .gallery-row > .gallery-item { flex: var(--r, 1) 1 0%; min-width: 0; }
 
+/* The Wave set opens with the line study on its own plate: the sketch and the
+   plan beneath it sit at three quarters of the measure, so the drawing arrives
+   as a plate rather than as a full-bleed photograph, and the pair still shares
+   one height. The photographs that follow keep the full measure. */
+@media (min-width: 901px) {
+  .gallery-row--lead { max-width: 76%; }
+}
+
 /* Technical drawings follow the same justified rhythm as the photography, but
    sit on white sheets so the linework reads as a drawing rather than a picture.
    The heading is a single rule above the set, like a caption line in a drawing
