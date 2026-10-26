@@ -34,34 +34,31 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Every project page carries its own plain, pastel ground — a tint taken from
-   the materials of that project, so the work reads as a set of chapters while
-   the page stays quiet behind the photographs. POW takes the raspberry of its
-   own display lighting. */
-body[data-page="pow"] { --paper: #c8094f; --paper-deep: #a8073f; --line: rgba(255, 255, 255, .26); --ink: #ffffff; --muted: #fcdde6; }
-body[data-page="iiff"] { --paper: #eae7d9; --paper-deep: #d2ccb7; }
-/* Four grounds are taken straight from RAL. 5023 distant blue (Wave) and 8025
-   pale brown (Saloni Mobiliyum) are deep enough to need a light ink; 1019 grey
-   beige (Manisa) and 1035 pearl beige (Masaa) stay light enough to keep the
-   dark one. Each pair's secondary tone is tuned to hold 4.5:1 against its own
-   ground, and the frame placeholders keep the same tint as the page. */
-body[data-page="mobiliyum"] { --paper: #755c49; --paper-deep: #634c3c; --ink: #f7f1ea; --muted: #e9dfd5; --line: rgba(247, 241, 234, .26); }
-body[data-page="manisa"] { --paper: #a48f7a; --paper-deep: #8f7b68; --ink: #1a1410; --muted: #33281f; --line: rgba(26, 20, 16, .30); }
-body[data-page="wave"] { --paper: #49678d; --paper-deep: #3b5271; --ink: #f4f7fb; --muted: #e4eaf2; --line: rgba(244, 247, 251, .26); }
-body[data-page="masaa"] { --paper: #8f8370; --paper-deep: #7a6f5e; --ink: #14120e; --muted: #221c15; --line: rgba(20, 18, 14, .30); }
-body[data-page="datca"] { --paper: #ece2d3; --paper-deep: #d6c4a8; }
-body[data-page="renders"] { --paper: #ebe4e0; --paper-deep: #d3c5bf; }
+/* Every project page carries its own pastel ground: the hue of that project's
+   material — the wine red of POW, the linen of the fair stand, the four RAL
+   tones, the sand of Datça, the blush of the renders — lifted to a common
+   lightness band (85–90%) and softened to a low chroma. The eight pages read
+   as chapters of one book, and the photographs sit on quiet paper instead of
+   on a heavy colour block.
+   The ink is a near-black of the same hue (13–14.6:1), the secondary tone is
+   tuned to hold ~5:1 on its own ground, and the frame placeholder keeps a
+   slightly deeper tint of the page. */
+body[data-page="pow"] { --paper: #f4dfe6; --paper-deep: #e6c6d2; --ink: #1a1416; --muted: #6a535b; --line: rgba(26, 20, 22, .18); }
+body[data-page="iiff"] { --paper: #eceadf; --paper-deep: #e0dbc2; --ink: #1a1914; --muted: #64604f; --line: rgba(26, 25, 20, .18); }
+body[data-page="mobiliyum"] { --paper: #e3d7ce; --paper-deep: #d8c2b1; --ink: #1a1614; --muted: #61554c; --line: rgba(26, 22, 20, .18); }
+body[data-page="manisa"] { --paper: #ebe6e0; --paper-deep: #ded2c4; --ink: #1a1714; --muted: #6a5f53; --line: rgba(26, 23, 20, .18); }
+body[data-page="wave"] { --paper: #d7dfea; --paper-deep: #bacade; --ink: #14161a; --muted: #515a67; --line: rgba(20, 22, 26, .18); }
+body[data-page="masaa"] { --paper: #e2dfda; --paper-deep: #d1ccc1; --ink: #1a1814; --muted: #615a4c; --line: rgba(26, 24, 20, .18); }
+body[data-page="datca"] { --paper: #e7dccb; --paper-deep: #d9c9af; --ink: #1a1814; --muted: #61594c; --line: rgba(26, 24, 20, .18); }
+body[data-page="renders"] { --paper: #e5dfdc; --paper-deep: #d6c9c2; --ink: #1a1614; --muted: #675951; --line: rgba(26, 22, 20, .18); }
 
-/* POW's ground is the raspberry of its display lighting. The white ink carries
-   the copy at 5.8:1 and the pale rose secondary holds 4.6:1 against it, so the
-   captions, facts and design note keep their contrast on the saturated ground
-   while the hue carries the hierarchy. */
+/* POW keeps its copy a touch heavier than the other chapters, since the store
+   was written about rather than captioned. */
 body[data-page="pow"] .case-intro__body { color: var(--ink); font-size: 16px; line-height: 1.55; }
 body[data-page="pow"] .fact dt,
 body[data-page="pow"] .micro,
 body[data-page="pow"] .eyebrow { font-weight: 650; }
 body[data-page="pow"] .fact dd { font-size: 13px; }
-body[data-page="pow"] .case-hero__copy .eyebrow { color: rgba(255, 255, 255, .92); }
 
 ::selection { background: var(--ink); color: var(--paper); }
 
@@ -363,6 +360,12 @@ figure { margin: 0; }
 .project-row:hover img,
 .gallery-item:hover img { transform: scale(1.025); }
 
+/* The Wave concept sketch is drawn in white lines on a transparent field, so on
+   the pastel ground its strokes would disappear. Inverting the image turns them
+   black without touching the transparency, which leaves a pencil drawing on the
+   page and keeps the lightbox showing the original as it was drawn. */
+.gallery-item--sketch img { filter: invert(1); }
+
 .teaser__caption {
   display: grid;
   padding-top: 13px;
@@ -525,13 +528,13 @@ figure { margin: 0; }
   flex: var(--r, 1) 1 0%;
   min-width: 0;
   isolation: isolate;
-  background: var(--ink);
+  background: #fff;
 }
 
-/* The sheet takes the page's own type colour rather than pure white, and the
-   PDF render is multiplied over it: the paper of the drawing lands exactly on
-   that tone while the line work stays black. The lightbox builds its own <img>,
-   so the preview still shows the sheet as it was rendered. */
+/* On the pastel grounds the drawing reads as its own sheet of paper: a clean
+   white card, with the PDF render multiplied over it so the line work stays
+   crisp and the paper tone is exact. The lightbox builds its own <img>, so the
+   preview still shows the sheet as it was rendered. */
 .case-drawings__grid .gallery-item img { mix-blend-mode: multiply; }
 
 .gallery-item button { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; }
