@@ -47,18 +47,21 @@ body {
    band and lifted to a low chroma, then deepened by a tenth so the hue reads
    clearly rather than washing out. The eight pages read as chapters of one
    book, and the photographs sit on quiet, definite paper.
-   The ink is a near-black of the same hue (10–13:1), the secondary tone is
+   The ink is a near-black of the same hue (8.7–13:1), the secondary tone is
    tuned to hold ~5:1 on its own ground, and the frame placeholder keeps a
-   slightly deeper tint of the page. POW is the one dark chapter: its rose is
-   taken twice as deep, so it carries a warm white ink instead (6.4:1). */
+   slightly deeper tint of the page. Four chapters are taken darker than the
+   rest: POW's rose and Manisa's umber at roughly half their lightness, the
+   renders' taupe at a little over half, and the fair stand's linen a fifth
+   down — the first three carry a warm white ink (6.0–6.2:1) and a tinted
+   secondary tone, the linen keeps its dark ink. */
 body[data-page="pow"] { --paper: #a13156; --paper-deep: #8a2446; --ink: #fdf7f9; --muted: #e5d2d8; --line: rgba(253, 247, 249, .26); }
-body[data-page="iiff"] { --paper: #dcd8c1; --paper-deep: #cfc8a1; --ink: #1a1914; --muted: #595645; --line: rgba(26, 25, 20, .20); }
+body[data-page="iiff"] { --paper: #beb78c; --paper-deep: #b2a86a; --ink: #1a1914; --muted: #424033; --line: rgba(26, 25, 20, .20); }
 body[data-page="mobiliyum"] { --paper: #d5c0b1; --paper-deep: #c9a88f; --ink: #1a1614; --muted: #51463e; --line: rgba(26, 22, 20, .20); }
-body[data-page="manisa"] { --paper: #dad0c3; --paper-deep: #cbb9a4; --ink: #1a1714; --muted: #595045; --line: rgba(26, 23, 20, .20); }
+body[data-page="manisa"] { --paper: #6d5a40; --paper-deep: #594731; --ink: #fdf7f9; --muted: #e6dfd6; --line: rgba(253, 247, 249, .26); }
 body[data-page="wave"] { --paper: #b8c7dc; --paper-deep: #95aed1; --ink: #14161a; --muted: #434b56; --line: rgba(20, 22, 26, .20); }
 body[data-page="masaa"] { --paper: #cfcac0; --paper-deep: #bdb4a5; --ink: #1a1814; --muted: #544c40; --line: rgba(26, 24, 20, .20); }
 body[data-page="datca"] { --paper: #dbc8ab; --paper-deep: #d3b586; --ink: #1a1814; --muted: #544c40; --line: rgba(26, 24, 20, .20); }
-body[data-page="renders"] { --paper: #d3c7c1; --paper-deep: #c1aea5; --ink: #1a1614; --muted: #564943; --line: rgba(26, 22, 20, .20); }
+body[data-page="renders"] { --paper: #745a4e; --paper-deep: #60493e; --ink: #fdf7f9; --muted: #e8e1de; --line: rgba(253, 247, 249, .26); }
 
 /* POW keeps its copy a touch heavier than the other chapters, since the store
    was written about rather than captioned. */
@@ -771,6 +774,79 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 .lightbox__nav--next { right: clamp(8px, 2vw, 26px); }
 
 .project-progress { position: fixed; z-index: 300; top: 0; left: 0; width: var(--progress, 0%); height: 2px; background: currentColor; }
+
+/* A note from the studio. It only appears once a project has actually been
+   opened up — the gallery has been on screen for a few seconds — and it is set
+   in the inverse of the page: dark paper on the light chapters, warm paper on
+   the dark ones, so it always separates from the ground without a shadow doing
+   all the work. Small, dismissible, and once per session. */
+.studio-note {
+  position: fixed;
+  z-index: 400;
+  left: clamp(14px, 2.2vw, 30px);
+  bottom: clamp(14px, 2.2vw, 30px);
+  width: min(348px, calc(100vw - 28px));
+  padding: 22px 46px 24px 22px;
+  background: var(--ink);
+  color: var(--paper);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, .55);
+  transition: opacity 520ms var(--ease), transform 640ms var(--ease), visibility 0s linear 640ms;
+}
+
+.studio-note.is-shown { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.studio-note__eyebrow { margin: 0 0 10px; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; opacity: .62; }
+.studio-note__text { margin: 0; font-size: 13.5px; line-height: 1.62; letter-spacing: -.004em; }
+.studio-note__text strong { font-weight: 500; }
+
+.studio-note__link {
+  display: inline-flex;
+  margin-top: 16px;
+  padding-bottom: 4px;
+  align-items: baseline;
+  gap: 8px;
+  border-bottom: 1px solid currentColor;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.studio-note__link span { transition: transform 260ms var(--ease); }
+.studio-note__link:hover span, .studio-note__link:focus-visible span { transform: translate(2px, -2px); }
+
+.studio-note__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 17px;
+  line-height: 1;
+  opacity: .45;
+}
+
+.studio-note__close:hover, .studio-note__close:focus-visible { opacity: 1; }
+
+/* The menu sheet owns the screen while it is open; the note steps aside. */
+html.is-menu-open .studio-note { opacity: 0; visibility: hidden; pointer-events: none; }
+
+@media (max-width: 900px) {
+  .studio-note {
+    right: clamp(14px, 3vw, 30px);
+    bottom: calc(clamp(14px, 3vw, 30px) + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    padding: 18px 44px 20px 18px;
+  }
+
+  .studio-note__text { font-size: 13px; }
+}
 
 @media (max-width: 900px) {
   /* The phone header stays put, so the menu is always one tap away. */

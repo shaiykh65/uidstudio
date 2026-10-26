@@ -269,6 +269,81 @@
     });
   }
 
+  // A note from the studio. It is offered only to a visitor who has actually
+  // opened a project up — the gallery has been on screen for a few seconds —
+  // and it asks, in the studio's own voice, whether they are planning something
+  // similar. It shows once per session, can be dismissed, and sits behind the
+  // preview so it never interrupts a photograph.
+  const caseGallery = doc.querySelector('.case-gallery');
+  if (caseGallery) {
+    const NOTE_KEY = 'uid-studio-note';
+    const noteSeen = () => {
+      try { return window.sessionStorage.getItem(NOTE_KEY) === '1'; } catch { return true; }
+    };
+    const remember = () => {
+      try { window.sessionStorage.setItem(NOTE_KEY, '1'); } catch { /* storage blocked */ }
+    };
+
+    if (!noteSeen()) {
+      const titleNode = doc.querySelector('#case-title');
+      const project = titleNode ? (titleNode.getAttribute('aria-label') || titleNode.textContent).trim() : '';
+
+      const note = doc.createElement('aside');
+      note.className = 'studio-note';
+      note.setAttribute('role', 'status');
+      note.setAttribute('aria-live', 'polite');
+      note.innerHTML = '<p class="studio-note__eyebrow">A note from the studio</p>'
+        + '<p class="studio-note__text"></p>'
+        + '<a class="studio-note__link" href="contact.html">Start a conversation <span aria-hidden="true">↗</span></a>'
+        + '<button class="studio-note__close" type="button" aria-label="Dismiss note">×</button>';
+
+      const copy = note.querySelector('.studio-note__text');
+      copy.append("You've been looking closely at ");
+      if (project) {
+        const name = doc.createElement('strong');
+        name.textContent = project;
+        copy.append(name);
+      } else {
+        copy.append('this project');
+      }
+      copy.append(". If you're planning something in this spirit, I'd like to hear about it — the message comes straight to me.");
+
+      const hide = () => {
+        remember();
+        note.classList.remove('is-shown');
+        window.setTimeout(() => note.remove(), 700);
+      };
+
+      note.querySelector('.studio-note__close').addEventListener('click', hide);
+      note.querySelector('.studio-note__link').addEventListener('click', remember);
+
+      const show = () => {
+        // The menu sheet covers the page, so wait for it to be closed.
+        if (doc.documentElement.classList.contains('is-menu-open')) {
+          window.setTimeout(show, 3000);
+          return;
+        }
+        remember();
+        body.appendChild(note);
+        requestAnimationFrame(() => requestAnimationFrame(() => note.classList.add('is-shown')));
+        window.setTimeout(() => note.classList.remove('is-shown'), 13000);
+      };
+
+      // "Started looking properly" means the gallery has come up the page and
+      // stayed there; someone who leaves from the intro never sees the note.
+      const arm = () => {
+        if (caseGallery.getBoundingClientRect().top > window.innerHeight * 0.72) return;
+        window.removeEventListener('scroll', arm);
+        window.removeEventListener('resize', arm);
+        window.setTimeout(show, 3000);
+      };
+
+      window.addEventListener('scroll', arm, { passive: true });
+      window.addEventListener('resize', arm, { passive: true });
+      arm();
+    }
+  }
+
   const form = doc.querySelector('[data-inquiry]');
   if (form) {
     const INQUIRY_EMAIL = 'umutidil@icloud.com';
