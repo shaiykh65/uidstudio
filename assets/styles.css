@@ -714,7 +714,7 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .archive-note { grid-template-columns: 1fr; gap: 40px; }
   .case-facts { grid-template-columns: repeat(2, 1fr); gap: 22px; }
   .case-drawings__grid { flex-direction: column; gap: clamp(14px, 2vw, 22px); }
-  .case-drawings__grid > .gallery-item { flex: 0 0 auto; }
+  .case-drawings__grid > .gallery-item { width: 100%; flex: 0 0 auto; }
   .studio-copy { position: static; }
   .contact-stage { align-items: start; }
 }
