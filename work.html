@@ -12,7 +12,7 @@
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="UID Studio home"><span class="brand__mark" aria-hidden="true"></span><span>UID Studio</span></a>
     <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="index.html" data-nav="home">Overview</a><a href="work.html" data-nav="work">Work</a><a href="studio.html" data-nav="studio">Studio</a><a href="contact.html" data-nav="contact">Contact</a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="index.html" data-nav="home">Overview</a><a href="work.html" data-nav="work">Work</a><a href="studio.html" data-nav="studio">Studio</a><a href="process.html" data-nav="process">Process</a><a href="contact.html" data-nav="contact">Contact</a></nav>
     <span class="header-note">Project index · 01—08</span>
   </header>
 
@@ -22,43 +22,68 @@
       <div class="page-hero__aside" data-reveal><p>An edited body of work moving between exhibition, collectible retail, large-scale showroom, coastal residential design, workplace furniture and image-making.</p><div class="page-hero__meta"><span>Concept → Site</span><span>Scroll ↓</span></div></div>
     </section>
 
+    <section class="work-index" data-project-index aria-label="Filter and order the project index">
+      <div class="index-group">
+        <p class="index-group__label" id="index-type-label">Type</p>
+        <div class="index-group__list" role="group" aria-labelledby="index-type-label">
+          <button class="index-chip" type="button" data-filter="all" aria-pressed="true">All (<span class="index-chip__count">8</span>)</button>
+          <button class="index-chip" type="button" data-filter="retail" aria-pressed="false">Retail (<span class="index-chip__count">3</span>)</button>
+          <button class="index-chip" type="button" data-filter="exhibition" aria-pressed="false">Exhibition (<span class="index-chip__count">1</span>)</button>
+          <button class="index-chip" type="button" data-filter="workplace" aria-pressed="false">Workplace (<span class="index-chip__count">2</span>)</button>
+          <button class="index-chip" type="button" data-filter="residential" aria-pressed="false">Residential (<span class="index-chip__count">1</span>)</button>
+          <button class="index-chip" type="button" data-filter="cgi" aria-pressed="false">CGI (<span class="index-chip__count">1</span>)</button>
+        </div>
+      </div>
+      <div class="index-group index-group--order">
+        <p class="index-group__label" id="index-order-label">Order</p>
+        <div class="index-group__list" role="group" aria-labelledby="index-order-label">
+          <button class="index-chip" type="button" data-sort="default" aria-pressed="true">Default</button>
+          <button class="index-chip" type="button" data-sort="newest" aria-pressed="false">Newest</button>
+          <button class="index-chip" type="button" data-sort="oldest" aria-pressed="false">Oldest</button>
+          <button class="index-chip" type="button" data-sort="az" aria-pressed="false">A – Z</button>
+          <button class="index-chip" type="button" data-sort="za" aria-pressed="false">Z – A</button>
+        </div>
+      </div>
+      <p class="index-status" role="status" aria-live="polite" data-index-status>All projects · Default order</p>
+    </section>
+
     <section class="work-list" aria-label="Project index">
-      <article class="project-row">
+      <article class="project-row" data-type="exhibition" data-release="2025">
         <span class="project-row__number">01 / 08</span>
         <div class="project-row__copy"><span class="micro">Exhibition · Istanbul · 2025</span><h2>IIFF 2025 · Saloni</h2><p>A semi-transparent exhibition environment shaped by quiet luxury, layered textiles and a calm visitor sequence.</p><a class="text-link" href="project-iiff.html">View project</a></div>
         <a class="project-row__media" href="project-iiff.html"><img src="assets/images/portfolio-p161.webp" width="1754" height="1169" alt="Main lounge of the Saloni stand with the modular bouclé sofa, backlit library wall and a stone console" loading="lazy"></a>
       </article>
-      <article class="project-row">
+      <article class="project-row" data-type="retail" data-release="2026">
         <span class="project-row__number">02 / 08</span>
         <div class="project-row__copy"><span class="micro">Retail · Istanbul · 2026</span><h2>POW Collectible Store</h2><p>A controlled shift from stainless-steel neutrality to a red, symmetrical collector’s room.</p><a class="text-link" href="project-pow.html">View project</a></div>
         <a class="project-row__media" href="project-pow.html"><img src="assets/images/portfolio-p79.webp" width="1754" height="987" alt="Red VIP room with a circular ceiling light above a round central display table" loading="lazy"></a>
       </article>
-      <article class="project-row">
+      <article class="project-row" data-type="retail" data-release="2024">
         <span class="project-row__number">03 / 08</span>
         <div class="project-row__copy"><span class="micro">Showroom · Bursa · 2024</span><h2>Saloni Mobiliyum</h2><p>A renewed flagship showroom with an open gallery, modular library and carefully styled furniture settings.</p><a class="text-link" href="project-mobiliyum.html">View project</a></div>
         <a class="project-row__media" href="project-mobiliyum.html"><img src="assets/images/portfolio-p89.webp" width="1754" height="1169" alt="Saloni Mobiliyum showroom entrance lounge" loading="lazy"></a>
       </article>
-      <article class="project-row">
+      <article class="project-row" data-type="residential" data-release="2023">
         <span class="project-row__number">04 / 08</span>
         <div class="project-row__copy"><span class="micro">Residential · Datça · 2023</span><h2>Datça House</h2><p>Local texture, ash timber, woven fibres and soft Mediterranean light brought into a warm, restrained interior.</p><a class="text-link" href="project-datca.html">View project</a></div>
         <a class="project-row__media" href="project-datca.html"><img src="assets/images/portfolio-p106.webp" width="1672" height="941" alt="Datça House living and dining hall with timber beams and woven pendants" loading="lazy"></a>
       </article>
-      <article class="project-row">
+      <article class="project-row" data-type="retail" data-release="2025">
         <span class="project-row__number">05 / 08</span>
         <div class="project-row__copy"><span class="micro">Showroom · Manisa · 2025</span><h2>Manisa Furniture Showroom</h2><p>A repeatable dealer concept defined by local stone, controlled lighting and a composed arrival sequence.</p><a class="text-link" href="project-manisa.html">View project</a></div>
         <a class="project-row__media" href="project-manisa.html"><img src="assets/images/portfolio-p60.webp" width="1754" height="1228" alt="Manisa showroom lounge with a backlit planting niche and a curved modular sofa" loading="lazy"></a>
       </article>
-      <article class="project-row">
+      <article class="project-row" data-type="workplace" data-release="2026">
         <span class="project-row__number">06 / 08</span>
         <div class="project-row__copy"><span class="micro">Furniture · Istanbul · 2026</span><h2>Wave Workstation</h2><p>A workplace system drawn as one continuous line: an oak surface on wire legs, carrying the work of a day without a single hard corner.</p><a class="text-link" href="project-wave-ws.html">View project</a></div>
         <a class="project-row__media" href="project-wave-ws.html"><img src="assets/images/portfolio-p143.webp" width="1754" height="988" alt="Two people working at Wave Workstation desks, one seated and one walking with a laptop" loading="lazy"></a>
       </article>
-      <article class="project-row">
+      <article class="project-row" data-type="workplace" data-release="2026">
         <span class="project-row__number">07 / 08</span>
         <div class="project-row__copy"><span class="micro">Workstation · Istanbul · 2026</span><h2>Masaa Workstation</h2><p>A private workstation condensed into one piece of furniture, with an oak drawer block, a perforated steel screen and a white writing panel.</p><a class="text-link" href="project-masaa.html">View project</a></div>
         <a class="project-row__media" href="project-masaa.html"><img src="assets/images/portfolio-p151.webp" width="1754" height="877" alt="Two people beside the Masaa Workstation, one seated at the desk and one standing" loading="lazy"></a>
       </article>
-      <article class="project-row">
+      <article class="project-row" data-type="cgi" data-release="2026">
         <span class="project-row__number">08 / 08</span>
         <div class="project-row__copy"><span class="micro">CGI · Editorial selection · 2026</span><h2>Selected Renders</h2><p>A focused visual study of warm timber, dark stone, fabric, daylight and restrained domestic atmosphere.</p><a class="text-link" href="selected-renders.html">Open gallery</a></div>
         <a class="project-row__media" href="selected-renders.html"><img src="assets/images/portfolio-p114.webp" width="1754" height="987" alt="Daylit living room CGI with a curved sofa, timber joinery and a wall of glass" loading="lazy"></a>

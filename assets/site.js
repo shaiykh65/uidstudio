@@ -344,6 +344,108 @@
     }
   }
 
+  // The project index. Categories are counted from the rows themselves, so the
+  // numbers in the bar can never drift from what is on the page, and both the
+  // type and the order are mirrored in the address, so a view can be shared.
+  const indexBar = doc.querySelector('[data-project-index]');
+  const workList = doc.querySelector('.work-list');
+  if (indexBar && workList) {
+    const rows = Array.from(workList.querySelectorAll('.project-row'));
+    const typeChips = Array.from(indexBar.querySelectorAll('[data-filter]'));
+    const sortChips = Array.from(indexBar.querySelectorAll('[data-sort]'));
+    const status = indexBar.querySelector('[data-index-status]');
+    const TYPE_WORDS = { all: 'All projects', retail: 'Retail', exhibition: 'Exhibition', workplace: 'Workplace', residential: 'Residential', cgi: 'CGI' };
+    const ORDER_WORDS = { default: 'Default order', newest: 'Newest first', oldest: 'Oldest first', az: 'A – Z', za: 'Z – A' };
+    const curated = new Map(rows.map((row, i) => [row, i]));
+    const nameOf = (row) => {
+      const heading = row.querySelector('h2');
+      return heading ? heading.textContent.trim() : '';
+    };
+    const yearOf = (row) => Number(row.dataset.release) || 0;
+    let type = 'all';
+    let sort = 'default';
+
+    typeChips.forEach((chip) => {
+      const value = chip.dataset.filter;
+      const count = value === 'all' ? rows.length : rows.filter((row) => row.dataset.type === value).length;
+      const slot = chip.querySelector('.index-chip__count');
+      if (slot) slot.textContent = String(count);
+      if (!count) chip.disabled = true;
+    });
+
+    const apply = () => {
+      const visible = rows.filter((row) => type === 'all' || row.dataset.type === type);
+      const ordered = visible.slice();
+      if (sort === 'newest') ordered.sort((a, b) => yearOf(b) - yearOf(a) || curated.get(a) - curated.get(b));
+      else if (sort === 'oldest') ordered.sort((a, b) => yearOf(a) - yearOf(b) || curated.get(a) - curated.get(b));
+      else if (sort === 'az') ordered.sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'en', { sensitivity: 'base' }));
+      else if (sort === 'za') ordered.sort((a, b) => nameOf(b).localeCompare(nameOf(a), 'en', { sensitivity: 'base' }));
+
+      rows.forEach((row) => { row.hidden = true; });
+      ordered.forEach((row, i) => {
+        row.hidden = false;
+        const number = row.querySelector('.project-row__number');
+        if (number) number.textContent = `${String(i + 1).padStart(2, '0')} / ${String(ordered.length).padStart(2, '0')}`;
+        workList.appendChild(row);
+      });
+
+      typeChips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.filter === type)));
+      sortChips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.sort === sort)));
+
+      if (status) {
+        status.textContent = `${ordered.length} ${ordered.length === 1 ? 'project' : 'projects'} · ${TYPE_WORDS[type]} · ${ORDER_WORDS[sort]}`;
+      }
+
+      // Keep the address shareable without adding history entries.
+      try {
+        const url = new URL(window.location.href);
+        if (type === 'all') url.searchParams.delete('type');
+        else url.searchParams.set('type', type);
+        if (sort === 'default') url.searchParams.delete('order');
+        else url.searchParams.set('order', sort);
+        const query = url.searchParams.toString();
+        window.history.replaceState({}, '', url.pathname + (query ? `?${query}` : '') + url.hash);
+      } catch { /* history unavailable */ }
+    };
+
+    // A short fade covers the re-order, so rows do not jump under the cursor.
+    const render = (animate) => {
+      if (!animate) { apply(); return; }
+      workList.classList.add('is-shuffling');
+      window.setTimeout(() => {
+        apply();
+        workList.classList.remove('is-shuffling');
+      }, 190);
+    };
+
+    typeChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        if (chip.dataset.filter === type) return;
+        type = chip.dataset.filter;
+        render(true);
+      });
+    });
+
+    sortChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        if (chip.dataset.sort === sort) return;
+        sort = chip.dataset.sort;
+        render(true);
+      });
+    });
+
+    // Restore a shared view before the first paint of the list.
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const wantedType = params.get('type');
+      const wantedSort = params.get('order');
+      if (wantedType && wantedType !== 'all' && TYPE_WORDS[wantedType]) type = wantedType;
+      if (wantedSort && wantedSort !== 'default' && ORDER_WORDS[wantedSort]) sort = wantedSort;
+    } catch { /* no query string */ }
+
+    apply();
+  }
+
   const form = doc.querySelector('[data-inquiry]');
   if (form) {
     const INQUIRY_EMAIL = 'umutidil@icloud.com';
