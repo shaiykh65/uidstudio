@@ -28,6 +28,18 @@
   // loop), snap the headline to its final position so it can never stay hidden.
   window.setTimeout(() => body.classList.add('is-settled'), 4000);
 
+  // A document restored from the back/forward cache still carries whatever
+  // state it had when it was left: the leaving class would keep the opaque
+  // transition panels over it, and an open preview would keep the page locked.
+  // Clear both, or the site comes back from Back as a blank screen.
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    body.classList.remove('is-leaving');
+    body.classList.add('is-ready', 'is-settled');
+    body.style.overflow = '';
+    doc.querySelectorAll('[inert]').forEach((node) => { node.inert = false; });
+  });
+
   const currentSection = body.dataset.section || body.dataset.page;
   doc.querySelectorAll('.site-nav a').forEach((link) => {
     if (link.dataset.nav === currentSection) link.setAttribute('aria-current', 'page');
@@ -142,20 +154,30 @@
       heroTimer = null;
     };
 
+    // Only the frame on screen and the one after it are fetched up front; from
+    // then on each interval pulls in the one that follows. Priming all eight at
+    // once spent close to a megabyte of mobile data on frames the visitor might
+    // never reach.
+    const loadHeroSlide = (index) => {
+      const slide = heroSlides[index];
+      if (slide && !slide.hasAttribute('src') && slide.dataset.src) slide.src = slide.dataset.src;
+    };
+
     const startHero = () => {
       if (heroTimer !== null || reducedMotion) return;
       heroTimer = window.setInterval(() => {
         const next = (heroIndex + 1) % heroSlides.length;
+        loadHeroSlide(next);
         // Wait for the frame to be decoded rather than fading in a blank slide.
         if (!heroSlides[next].complete) return;
         showHeroSlide(next);
+        loadHeroSlide((next + 1) % heroSlides.length);
       }, HERO_INTERVAL);
     };
 
     const primeHero = () => {
-      heroSlides.forEach((slide) => {
-        if (!slide.hasAttribute('src') && slide.dataset.src) slide.src = slide.dataset.src;
-      });
+      loadHeroSlide(heroIndex);
+      loadHeroSlide((heroIndex + 1) % heroSlides.length);
       startHero();
     };
     if (doc.readyState === 'complete') window.setTimeout(primeHero, 1200);
@@ -241,24 +263,73 @@
       show((current + delta + targets.length) % targets.length);
     };
 
+    // The preview covers the page, so everything behind it leaves the tab order
+    // (inert) while it is open, and focus returns to the thumbnail it was opened
+    // from. Without this, Tab walked the page underneath a dialog that claims
+    // aria-modal, and closing dropped focus on the body.
+    let lastFocus = null;
+    let held = [];
+
+    const holdBackground = () => {
+      held = Array.from(body.children).filter((node) => node !== lightbox && node.tagName !== 'SCRIPT');
+      held.forEach((node) => { node.inert = true; });
+    };
+
+    const releaseBackground = () => {
+      held.forEach((node) => { node.inert = false; });
+      held = [];
+    };
+
     const closeLightbox = () => {
       lightbox.classList.remove('is-open');
       body.style.overflow = '';
+      releaseBackground();
+      if (lastFocus && doc.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+      lastFocus = null;
+    };
+
+    const openLightbox = (index, trigger) => {
+      lastFocus = trigger || null;
+      show(index);
+      lightbox.classList.add('is-open');
+      body.style.overflow = 'hidden';
+      holdBackground();
+      // The dialog is still visibility:hidden in this frame, so focus has to
+      // wait for the next one, when it can actually take it.
+      window.requestAnimationFrame(() => close.focus({ preventScroll: true }));
     };
 
     targets.forEach((target, index) => {
-      target.addEventListener('click', () => {
-        show(index);
-        lightbox.classList.add('is-open');
-        body.style.overflow = 'hidden';
-        close.focus();
-      });
+      target.addEventListener('click', () => openLightbox(index, target));
     });
 
     if (prev) prev.addEventListener('click', () => step(-1));
     if (next) next.addEventListener('click', () => step(1));
     close.addEventListener('click', closeLightbox);
+
+    // Swiping pages the preview, the way a phone expects. The flag stops a swiped
+    // gesture from also being read as a tap on the backdrop.
+    let touchOrigin = null;
+    let didSwipe = false;
+    lightbox.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse') return;
+      touchOrigin = { x: event.clientX, y: event.clientY };
+      didSwipe = false;
+    });
+    lightbox.addEventListener('pointerup', (event) => {
+      if (!touchOrigin) return;
+      const dx = event.clientX - touchOrigin.x;
+      const dy = event.clientY - touchOrigin.y;
+      touchOrigin = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+        didSwipe = true;
+        step(dx < 0 ? 1 : -1);
+      }
+    });
+    lightbox.addEventListener('pointercancel', () => { touchOrigin = null; });
+
     lightbox.addEventListener('click', (event) => {
+      if (didSwipe) { didSwipe = false; return; }
       if (event.target === lightbox) closeLightbox();
     });
     doc.addEventListener('keydown', (event) => {
@@ -318,8 +389,9 @@
       note.querySelector('.studio-note__link').addEventListener('click', remember);
 
       const show = () => {
-        // The menu sheet covers the page, so wait for it to be closed.
-        if (doc.documentElement.classList.contains('is-menu-open')) {
+        // The menu sheet covers the page and the preview sits above everything,
+        // so wait until neither is in the way.
+        if (doc.documentElement.classList.contains('is-menu-open') || doc.querySelector('.lightbox.is-open')) {
           window.setTimeout(show, 3000);
           return;
         }
