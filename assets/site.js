@@ -38,6 +38,18 @@
     body.classList.add('is-ready', 'is-settled');
     body.style.overflow = '';
     doc.querySelectorAll('[inert]').forEach((node) => { node.inert = false; });
+    // Panels that were open when the page was left are put away too, so the
+    // state on return always matches an unlocked page.
+    doc.querySelectorAll('.lightbox.is-open').forEach((node) => node.classList.remove('is-open'));
+    if (doc.documentElement.classList.contains('is-menu-open')) {
+      doc.documentElement.classList.remove('is-menu-open');
+      doc.querySelectorAll('.site-nav.is-open').forEach((node) => node.classList.remove('is-open'));
+      const menuToggle = doc.querySelector('.menu-toggle');
+      if (menuToggle) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open menu');
+      }
+    }
   });
 
   const currentSection = body.dataset.section || body.dataset.page;
