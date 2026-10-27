@@ -369,7 +369,7 @@
         + '<button class="studio-note__close" type="button" aria-label="Dismiss note">×</button>';
 
       const copy = note.querySelector('.studio-note__text');
-      copy.append("You've been looking closely at ");
+      copy.append("You’ve been looking closely at ");
       if (project) {
         const name = doc.createElement('strong');
         name.textContent = project;
@@ -377,7 +377,7 @@
       } else {
         copy.append('this project');
       }
-      copy.append(". If you're planning something in this spirit, I'd like to hear about it — the message comes straight to me.");
+      copy.append(". If you’re planning something in this spirit, I’d like to hear about it — the message comes straight to me.");
 
       const hide = () => {
         remember();
