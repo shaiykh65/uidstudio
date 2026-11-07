@@ -36,32 +36,20 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  font-size: 15px;
-  line-height: 1.45;
+  font-size: 16px;
+  line-height: 1.55;
   text-rendering: optimizeLegibility;
 }
 
-/* Every project page carries its own pastel ground: the hue of that project's
-   material — the wine red of POW, the linen of the fair stand, the four RAL
-   tones, the sand of Datça, the blush of the renders — held in one lightness
-   band and lifted to a low chroma, then deepened by a tenth so the hue reads
-   clearly rather than washing out. The eight pages read as chapters of one
-   book, and the photographs sit on quiet, definite paper.
-   The ink is a near-black of the same hue (8.7–13:1), the secondary tone is
-   tuned to hold ~5:1 on its own ground, and the frame placeholder keeps a
-   slightly deeper tint of the page. Four chapters are taken darker than the
-   rest: POW's rose and Manisa's umber at roughly half their lightness, the
-   renders' taupe at a little over half, and the fair stand's linen a fifth
-   down — the first three carry a warm white ink (6.0–6.2:1) and a tinted
-   secondary tone, the linen keeps its dark ink. */
-body[data-page="pow"] { --paper: #491d21; --paper-deep: #3a1519; --ink: #fdf7f9; --muted: #e7d3d4; --line: rgba(253, 247, 249, .26); }
-body[data-page="iiff"] { --paper: #beb78c; --paper-deep: #b2a86a; --ink: #1a1914; --muted: #424033; --line: rgba(26, 25, 20, .20); }
-body[data-page="mobiliyum"] { --paper: #d5c0b1; --paper-deep: #c9a88f; --ink: #1a1614; --muted: #51463e; --line: rgba(26, 22, 20, .20); }
-body[data-page="manisa"] { --paper: #6d5a40; --paper-deep: #594731; --ink: #fdf7f9; --muted: #e6dfd6; --line: rgba(253, 247, 249, .26); }
-body[data-page="wave"] { --paper: #b8c7dc; --paper-deep: #95aed1; --ink: #14161a; --muted: #434b56; --line: rgba(20, 22, 26, .20); }
-body[data-page="masaa"] { --paper: #cfcac0; --paper-deep: #bdb4a5; --ink: #1a1814; --muted: #544c40; --line: rgba(26, 24, 20, .20); }
-body[data-page="datca"] { --paper: #dbc8ab; --paper-deep: #d3b586; --ink: #1a1814; --muted: #544c40; --line: rgba(26, 24, 20, .20); }
-body[data-page="renders"] { --paper: #745a4e; --paper-deep: #60493e; --ink: #fdf7f9; --muted: #e8e1de; --line: rgba(253, 247, 249, .26); }
+/* Project grounds: client-selected colours with contrasting text and captions. */
+body[data-page="pow"] { --paper: #905D5D; --paper-deep: #7c4f4f; --ink: #fff9f5; --muted: #f6eeea; --line: rgba(255,249,245,.28); }
+body[data-page="iiff"] { --paper: #beb78c; --paper-deep: #b2a86a; --ink: #1a1914; --muted: #424033; --line: rgba(26,25,20,.20); }
+body[data-page="mobiliyum"] { --paper: #d5c0b1; --paper-deep: #c9a88f; --ink: #1a1614; --muted: #51463e; --line: rgba(26,22,20,.20); }
+body[data-page="manisa"] { --paper: #B0A999; --paper-deep: #9b9485; --ink: #201e1a; --muted: #403c33; --line: rgba(32,30,26,.25); }
+body[data-page="wave"] { --paper: #435770; --paper-deep: #35465c; --ink: #f7f9fc; --muted: #dce5f0; --line: rgba(247,249,252,.27); }
+body[data-page="masaa"] { --paper: #cfcac0; --paper-deep: #bdb4a5; --ink: #1a1814; --muted: #544c40; --line: rgba(26,24,20,.20); }
+body[data-page="datca"] { --paper: #836953; --paper-deep: #705944; --ink: #fff9f3; --muted: #fbf3eb; --line: rgba(255,249,243,.27); }
+body[data-page="renders"] { --paper: #745a4e; --paper-deep: #60493e; --ink: #fdf7f9; --muted: #e8e1de; --line: rgba(253,247,249,.26); }
 
 /* POW keeps its copy a touch heavier than the other chapters, since the store
    was written about rather than captioned. */
@@ -369,8 +357,12 @@ figure { margin: 0; }
 
 .home-hero__top { top: 28px; }
 .home-hero__bottom { bottom: clamp(28px, 5vw, 70px); align-items: flex-end; }
-.home-hero__bottom .display { max-width: 1050px; }
-.home-hero__intro { max-width: 290px; margin: 0 0 9px auto; font-size: 13px; }
+.home-hero__bottom .display { max-width: 850px; font-size: clamp(68px, 9.3vw, 150px); }
+.home-hero__summary { flex: 0 1 360px; min-width: 280px; }
+.home-hero__intro { max-width: 360px; margin: 0; font-size: 16px; line-height: 1.55; }
+.home-hero__actions { display: flex; flex-wrap: wrap; gap: 18px 26px; margin-top: 22px; }
+.home-hero__actions .text-link { font-size: 11px; letter-spacing: .06em; }
+.home-hero__actions .text-link:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 
 .home-hero .eyebrow,
 .home-hero .micro { color: rgba(255,255,255,.9); }
@@ -489,6 +481,11 @@ figure { margin: 0; }
   align-items: end;
   border-bottom: 1px solid var(--line);
 }
+
+.work-page-hero { min-height: 0; padding-top: clamp(38px, 5vw, 70px); padding-bottom: clamp(32px, 4vw, 56px); grid-template-columns: 1fr 1fr; gap: 6vw; }
+.work-page-hero .display { font-size: clamp(46px, 6.3vw, 88px); line-height: 1; }
+.work-page-hero .page-hero__aside { max-width: 540px; }
+.work-page-hero .page-hero__aside p { margin-bottom: 18px; }
 
 .page-hero__aside { max-width: 420px; color: var(--muted); }
 .page-hero__aside p { margin: 0 0 36px; }
@@ -615,17 +612,28 @@ figure { margin: 0; }
 .case-facts--five { grid-template-columns: repeat(5, 1fr); }
 
 .fact { display: grid; gap: 6px; padding-right: 24px; }
-.fact dt { color: var(--muted); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
-.fact dd { margin: 0; font-size: 12px; }
+.fact dt { color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.fact dd { margin: 0; font-size: 14px; }
 
 .case-intro {
   display: grid;
-  padding: clamp(90px, 13vw, 200px) var(--gutter);
+  padding: clamp(60px, 8vw, 120px) var(--gutter);
   grid-template-columns: 1.2fr .8fr;
   gap: 10vw;
 }
 
-.case-intro__body { max-width: 540px; padding-top: 18px; color: var(--muted); }
+.case-intro__lead { font-size: clamp(34px, 4.5vw, 68px); line-height: 1.03; }
+.case-intro__body { max-width: 580px; padding-top: 18px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.case-copy-label { display: block; margin-bottom: 8px; color: var(--ink); font-size: 11px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+.case-context { font-size: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+.case-media-note { margin: 0; padding: 0 var(--gutter) 26px; color: var(--muted); font-size: 13px; }
+.gallery-note { max-width: 680px; margin: 18px 0; padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.gallery-item figcaption { position: relative; z-index: 3; margin: 0; padding: 12px 0 4px; background: var(--paper); color: var(--muted); font-size: 12px; line-height: 1.5; }
+.project-contact { display: grid; grid-template-columns: 1fr auto; gap: 24px 60px; align-items: end; padding: clamp(36px, 5vw, 70px) var(--gutter); border-top: 1px solid var(--line); }
+.project-contact .eyebrow { margin-bottom: 16px; }
+.project-contact h2 { margin: 0 0 12px; max-width: 680px; font-size: clamp(30px, 3.5vw, 48px); line-height: 1.1; letter-spacing: -.04em; font-weight: 520; }
+.project-contact p { max-width: 620px; margin: 0; color: var(--muted); }
+.project-contact .text-link { justify-self: start; white-space: nowrap; }
 .case-intro__body p { margin: 0 0 24px; }
 .case-intro__body strong { color: var(--ink); font-weight: 580; }
 
@@ -703,7 +711,7 @@ figure { margin: 0; }
   position: absolute;
   z-index: 2;
   right: clamp(10px, 1.1vw, 16px);
-  bottom: clamp(10px, 1.1vw, 16px);
+  top: clamp(10px, 1.1vw, 16px);
   width: 30px;
   height: 30px;
   content: "";
@@ -800,7 +808,7 @@ figure { margin: 0; }
   align-items: end;
 }
 
-.contact-copy h1 { max-width: 850px; margin: 22px 0 32px; font-size: clamp(62px, 9vw, 148px); font-weight: 520; line-height: .86; letter-spacing: -.07em; }
+.contact-copy h1 { max-width: 850px; margin: 22px 0 32px; font-size: clamp(48px, 6.8vw, 104px); font-weight: 520; line-height: .98; letter-spacing: -.055em; }
 .contact-copy > p { max-width: 470px; color: var(--muted); }
 .contact-links { display: grid; margin-top: 70px; }
 .contact-links a { display: flex; padding: 17px 0; justify-content: space-between; border-top: 1px solid var(--line); }
@@ -846,7 +854,7 @@ figure { margin: 0; }
 .inquiry { display: grid; gap: 26px; }
 .inquiry__head { display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .field { display: grid; gap: 7px; }
-.field label { color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+.field label { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .field input,
 .field select,
 .field textarea { width: 100%; min-height: 44px; padding: 8px 0 11px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; outline: 0; background: transparent; font-size: 16px; }
@@ -855,7 +863,15 @@ figure { margin: 0; }
 .field select:focus,
 .field textarea:focus { border-color: var(--ink); }
 .inquiry__submit { display: flex; padding: 17px 0; justify-content: space-between; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: transparent; font-weight: 650; text-transform: uppercase; }
-.form-status { min-height: 24px; margin: 0; color: var(--muted); font-size: 12px; }
+.form-status { min-height: 24px; margin: 0; color: var(--muted); font-size: 14px; }
+.form-honeypot { display: none; }
+.inquiry__submit:disabled { cursor: wait; opacity: .65; }
+.inquiry__alternative { margin: -8px 0 0; font-size: 14px; color: var(--muted); }
+.inquiry__alternative a { text-decoration: underline; text-underline-offset: 3px; }
+.inquiry__head { gap: 16px; flex-wrap: wrap; }
+.thank-you { min-height: 65vh; }
+.thank-you .display { font-size: clamp(48px, 8vw, 110px); }
+.thank-you .text-link { margin-top: 20px; }
 
 .site-footer {
   display: grid;
@@ -958,77 +974,8 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 
 .project-progress { position: fixed; z-index: 300; top: 0; left: 0; width: var(--progress, 0%); height: 2px; background: currentColor; }
 
-/* A note from the studio. It only appears once a project has actually been
-   opened up — the gallery has been on screen for a few seconds — and it is set
-   in the inverse of the page: dark paper on the light chapters, warm paper on
-   the dark ones, so it always separates from the ground without a shadow doing
-   all the work. Small, dismissible, and once per session. */
-.studio-note {
-  position: fixed;
-  z-index: 400;
-  left: clamp(14px, 2.2vw, 30px);
-  bottom: clamp(14px, 2.2vw, 30px);
-  width: min(348px, calc(100vw - 28px));
-  padding: 22px 46px 24px 22px;
-  background: var(--ink);
-  color: var(--paper);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(16px);
-  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, .55);
-  transition: opacity 520ms var(--ease), transform 640ms var(--ease), visibility 0s linear 640ms;
-}
-
-.studio-note.is-shown { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.studio-note__eyebrow { margin: 0 0 10px; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; opacity: .62; }
-.studio-note__text { margin: 0; font-size: 13.5px; line-height: 1.62; letter-spacing: -.004em; }
-.studio-note__text strong { font-weight: 500; }
-
-.studio-note__link {
-  display: inline-flex;
-  margin-top: 16px;
-  padding-bottom: 4px;
-  align-items: baseline;
-  gap: 8px;
-  border-bottom: 1px solid currentColor;
-  font-size: 10px;
-  letter-spacing: .14em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.studio-note__link span { transition: transform 260ms var(--ease); }
-.studio-note__link:hover span, .studio-note__link:focus-visible span { transform: translate(2px, -2px); }
-
-.studio-note__close {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-size: 17px;
-  line-height: 1;
-  opacity: .45;
-}
-
-.studio-note__close:hover, .studio-note__close:focus-visible { opacity: 1; }
-
-/* The menu sheet owns the screen while it is open; the note steps aside. */
-html.is-menu-open .studio-note { opacity: 0; visibility: hidden; pointer-events: none; }
-
-@media (max-width: 900px) {
-  .studio-note {
-    right: clamp(14px, 3vw, 30px);
-    bottom: calc(clamp(14px, 3vw, 30px) + env(safe-area-inset-bottom, 0px));
-    width: auto;
-    padding: 18px 44px 20px 18px;
-  }
-
-  .studio-note__text { font-size: 13px; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .header-note { display: none; }
 }
 
 @media (max-width: 900px) {
@@ -1094,9 +1041,12 @@ html.is-menu-open .studio-note { opacity: 0; visibility: hidden; pointer-events:
   .site-nav a::after { display: none; }
   .site-nav a[aria-current="page"] { color: var(--muted); }
 
-  .section-head, .page-hero, .case-intro, .studio-grid, .contact-stage { grid-template-columns: 1fr; }
+  .section-head, .page-hero, .case-intro, .studio-grid, .contact-stage, .project-contact { grid-template-columns: 1fr; }
   .section-head { gap: 34px; }
-  .page-hero { min-height: auto; gap: 52px; }
+  .page-hero { min-height: auto; gap: 36px; }
+  .work-page-hero { gap: 24px; }
+  .work-page-hero .page-hero__meta { display: none; }
+  .header-note { max-width: 230px; }
   .project-row { grid-template-columns: 50px 1fr; }
   .project-row__media { grid-column: 2; }
   /* The filter bar stacks on a phone and each group scrolls sideways, so the
@@ -1122,7 +1072,10 @@ html.is-menu-open .studio-note { opacity: 0; visibility: hidden; pointer-events:
   :root { --header-h: 64px; }
   .home-hero__top { top: 20px; }
   .home-hero__bottom { display: block; }
-  .home-hero__intro { max-width: 260px; margin: 22px 0 0; }
+  .home-hero__summary { min-width: 0; margin-top: 26px; }
+  .home-hero__intro { max-width: 340px; font-size: 15px; }
+  .home-hero__actions { margin-top: 18px; }
+  .home-hero__bottom .display { font-size: clamp(52px, 16vw, 92px); }
   .display { font-size: clamp(54px, 19vw, 92px); }
   .display--page, .display--case { font-size: clamp(52px, 17vw, 84px); }
   .project-teasers { display: block; }

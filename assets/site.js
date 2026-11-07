@@ -21,25 +21,13 @@
       prevImage: 'Previous image',
       nextImage: 'Next image',
       closeImage: 'Close image',
-      noteEyebrow: 'A note from the studio',
-      notePrefix: 'You’ve been looking closely at ',
-      noteSuffix: '. If you’re planning something in this spirit, I’d like to hear about it — the message comes straight to me.',
-      noteAlone: 'You’ve been looking closely at this project. If you’re planning something in this spirit, I’d like to hear about it — the message comes straight to me.',
-      noteLink: 'Start a conversation',
-      noteClose: 'Dismiss note',
       types: { all: 'All projects', retail: 'Retail', exhibition: 'Exhibition', workplace: 'Workplace', residential: 'Residential', cgi: 'CGI' },
       orders: { default: 'Default order', newest: 'Newest first', oldest: 'Oldest first', az: 'A – Z', za: 'Z – A' },
       countOne: 'project',
       countMany: 'projects',
       sortLocale: 'en',
-      inquiryTitle: 'UID Studio — Project Inquiry',
-      fieldName: 'Name',
-      fieldType: 'Project type',
-      fieldTimeline: 'Timeline',
-      fieldBrief: 'Brief',
-      mailSubject: 'Project inquiry',
-      statusCopied: (email) => `Opening your mail app — the inquiry is also copied to your clipboard (${email}).`,
-      statusPlain: (email) => `Opening your mail app. If nothing happens, email ${email} with the details above.`
+      sending: 'Sending…',
+      sendError: 'Your message could not be sent. Please try again or use the email link below.'
     },
     tr: {
       menuOpen: 'Menüyü aç',
@@ -48,25 +36,13 @@
       prevImage: 'Önceki görsel',
       nextImage: 'Sonraki görsel',
       closeImage: 'Görseli kapat',
-      noteEyebrow: 'Stüdyodan bir not',
-      notePrefix: '',
-      noteSuffix: ' projesini yakından inceliyorsunuz. Benzer bir proje düşünüyorsanız sizden dinlemek isterim. Mesajınız doğrudan bana ulaşır.',
-      noteAlone: 'Bu projeyi yakından inceliyorsunuz. Benzer bir proje düşünüyorsanız sizden dinlemek isterim. Mesajınız doğrudan bana ulaşır.',
-      noteLink: 'İletişime geç',
-      noteClose: 'Notu kapat',
       types: { all: 'Tüm projeler', retail: 'Mağaza ve showroom', exhibition: 'Fuar ve sergileme', workplace: 'Çalışma alanı', residential: 'Konut', cgi: '3B görselleştirme' },
       orders: { default: 'Varsayılan sıralama', newest: 'Yeniden eskiye', oldest: 'Eskiden yeniye', az: 'A – Z', za: 'Z – A' },
       countOne: 'proje',
       countMany: 'proje',
       sortLocale: 'tr',
-      inquiryTitle: 'UID Studio — Proje Talebi',
-      fieldName: 'Ad',
-      fieldType: 'Proje türü',
-      fieldTimeline: 'Zaman planı',
-      fieldBrief: 'Kısa proje özeti',
-      mailSubject: 'Proje talebi',
-      statusCopied: (email) => `E-posta uygulamanız açılıyor. Proje talebiniz panoya da kopyalandı. Alıcı: ${email}.`,
-      statusPlain: (email) => `E-posta uygulamanız açılıyor. Uygulama açılmazsa yukarıdaki bilgileri ${email} adresine gönderebilirsiniz.`
+      sending: 'Gönderiliyor…',
+      sendError: 'Mesajınız gönderilemedi. Yeniden deneyebilir veya aşağıdaki e-posta bağlantısını kullanabilirsiniz.'
     }
   };
   const T = UI[LANG];
@@ -426,81 +402,6 @@
     });
   }
 
-  // A note from the studio. It is offered only to a visitor who has actually
-  // opened a project up — the gallery has been on screen for a few seconds —
-  // and it asks, in the studio's own voice, whether they are planning something
-  // similar. It shows once per session, can be dismissed, and sits behind the
-  // preview so it never interrupts a photograph.
-  const caseGallery = doc.querySelector('.case-gallery');
-  if (caseGallery) {
-    const NOTE_KEY = 'uid-studio-note';
-    const noteSeen = () => {
-      try { return window.sessionStorage.getItem(NOTE_KEY) === '1'; } catch { return true; }
-    };
-    const remember = () => {
-      try { window.sessionStorage.setItem(NOTE_KEY, '1'); } catch { /* storage blocked */ }
-    };
-
-    if (!noteSeen()) {
-      const titleNode = doc.querySelector('#case-title');
-      const project = titleNode ? (titleNode.getAttribute('aria-label') || titleNode.textContent).trim() : '';
-
-      const note = doc.createElement('aside');
-      note.className = 'studio-note';
-      note.setAttribute('role', 'status');
-      note.setAttribute('aria-live', 'polite');
-      note.innerHTML = `<p class="studio-note__eyebrow">${T.noteEyebrow}</p>`
-        + '<p class="studio-note__text"></p>'
-        + `<a class="studio-note__link" href="contact.html">${T.noteLink} <span aria-hidden="true">↗</span></a>`
-        + `<button class="studio-note__close" type="button" aria-label="${T.noteClose}">×</button>`;
-
-      const copy = note.querySelector('.studio-note__text');
-      if (project) {
-        copy.append(T.notePrefix);
-        const name = doc.createElement('strong');
-        name.textContent = project;
-        copy.append(name, T.noteSuffix);
-      } else {
-        copy.append(T.noteAlone);
-      }
-
-      const hide = () => {
-        remember();
-        note.classList.remove('is-shown');
-        window.setTimeout(() => note.remove(), 700);
-      };
-
-      note.querySelector('.studio-note__close').addEventListener('click', hide);
-      note.querySelector('.studio-note__link').addEventListener('click', remember);
-
-      const show = () => {
-        // The menu sheet covers the page and the preview sits above everything,
-        // so wait until neither is in the way.
-        if (doc.documentElement.classList.contains('is-menu-open') || doc.querySelector('.lightbox.is-open')) {
-          window.setTimeout(show, 3000);
-          return;
-        }
-        remember();
-        body.appendChild(note);
-        requestAnimationFrame(() => requestAnimationFrame(() => note.classList.add('is-shown')));
-        window.setTimeout(() => note.classList.remove('is-shown'), 13000);
-      };
-
-      // "Started looking properly" means the gallery has come up the page and
-      // stayed there; someone who leaves from the intro never sees the note.
-      const arm = () => {
-        if (caseGallery.getBoundingClientRect().top > window.innerHeight * 0.72) return;
-        window.removeEventListener('scroll', arm);
-        window.removeEventListener('resize', arm);
-        window.setTimeout(show, 3000);
-      };
-
-      window.addEventListener('scroll', arm, { passive: true });
-      window.addEventListener('resize', arm, { passive: true });
-      arm();
-    }
-  }
-
   // The project index. Categories are counted from the rows themselves, so the
   // numbers in the bar can never drift from what is on the page, and both the
   // type and the order are mirrored in the address, so a view can be shared.
@@ -603,48 +504,42 @@
     apply();
   }
 
+  // Static HTML remains a normal Netlify Forms POST without JavaScript.
+  // Enhancement keeps the visitor's input intact if the request fails.
   const form = doc.querySelector('[data-inquiry]');
   if (form) {
-    const INQUIRY_EMAIL = 'umutidil@icloud.com';
+    const submit = form.querySelector('[type="submit"]');
+    const label = submit.querySelector('span');
+    const idleLabel = label.textContent;
+    const status = form.querySelector('.form-status');
+    let sending = false;
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const data = new FormData(form);
-      const name = data.get('name') || '—';
-      // The chosen option's visible label, in the language of the page; its
-      // value stays a technical key that never changes between languages.
-      const typeField = form.querySelector('select[name="type"]');
-      const typeChoice = typeField && typeField.selectedIndex > -1 ? typeField.options[typeField.selectedIndex].textContent.trim() : '';
-      const summary = [
-        T.inquiryTitle,
-        `${T.fieldName}: ${name}`,
-        `${T.fieldType}: ${typeChoice || '—'}`,
-        `${T.fieldTimeline}: ${data.get('timeline') || '—'}`,
-        `${T.fieldBrief}: ${data.get('brief') || '—'}`
-      ].join('\n');
-      // A mailto body wants CRLF line breaks (RFC 6068) or some clients run the
-      // lines together; the clipboard copy keeps plain \n.
-      const mailBody = summary.replace(/\n/g, '\r\n');
-      const status = form.querySelector('.form-status');
-
-      // This is a static site, so mailto: is the only way to actually send
-      // anything — hand the inquiry to the visitor's mail app pre-filled.
-      // Triggered before any await so it stays inside the user-activation window.
-      const mailto = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(`${T.mailSubject} — ${name}`)}&body=${encodeURIComponent(mailBody)}`;
-      const launcher = doc.createElement('a');
-      launcher.href = mailto;
-      launcher.setAttribute('aria-hidden', 'true');
-      launcher.style.cssText = 'position:fixed;left:-9999px;width:1px;height:1px;';
-      body.appendChild(launcher);
-      launcher.click();
-      launcher.remove();
-
-      // Also copy, so visitors on webmail (no mail app installed) can paste the
-      // inquiry anywhere. Clipboard access needs a secure context (https/localhost).
+      if (sending) return;
+      sending = true;
+      submit.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      label.textContent = T.sending;
+      status.textContent = T.sending;
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
       try {
-        await navigator.clipboard.writeText(summary);
-        status.textContent = T.statusCopied(INQUIRY_EMAIL);
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString(),
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error('Form request failed');
+        window.location.assign(form.action);
       } catch {
-        status.textContent = T.statusPlain(INQUIRY_EMAIL);
+        status.textContent = T.sendError;
+      } finally {
+        window.clearTimeout(timeout);
+        sending = false;
+        submit.disabled = false;
+        form.removeAttribute('aria-busy');
+        label.textContent = idleLabel;
       }
     });
   }

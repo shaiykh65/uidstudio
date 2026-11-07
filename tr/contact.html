@@ -11,11 +11,11 @@
 <body data-page="contact" data-section="contact">
   <a class="skip-link" href="#main">İçeriğe geç</a>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="UID Studio ana sayfa"><span class="brand__mark" aria-hidden="true"></span><span>UID Studio</span></a>
+    <a class="brand" href="index.html" aria-label="UID Studio ana sayfa"><span class="brand__mark" aria-hidden="true"></span><span lang="en">UID Studio</span></a>
     <button class="menu-toggle" type="button" aria-label="Menüyü aç veya kapat" aria-expanded="false"><span></span><span></span></button>
     <nav class="site-nav" aria-label="Ana menü"><a href="index.html" data-nav="home">Ana sayfa</a><a href="work.html" data-nav="work">Projeler</a><a href="studio.html" data-nav="studio">Stüdyo</a><a href="process.html" data-nav="process">Süreç</a><a href="contact.html" data-nav="contact">İletişim</a></nav>
     <div class="header-tail">
-      <span class="header-note">Uygun projeler ve iş birlikleri için iletişime geçebilirsiniz</span>
+      <span class="header-note">Yeni projeler ve iş birlikleri</span>
       <div class="lang">
         <div class="lang-switch" role="group" aria-label="Dil seçimi">
           <span class="lang-switch__item is-current" lang="tr" aria-current="page">Türkçe</span><span class="lang-switch__sep" aria-hidden="true">/</span><a class="lang-switch__item" href="../contact.html" lang="en" hreflang="en">English</a>
@@ -25,14 +25,19 @@
   </header>
   <main id="main">
     <section class="contact-stage" aria-labelledby="contact-title">
-      <div class="contact-copy"><p class="eyebrow">Yeni projeler · İş birlikleri</p><h1 id="contact-title" data-split>Bir sonraki projeyi birlikte şekillendirelim.</h1><p>İç mimarlık, mağaza ve showroom konseptleri, mimari görselleştirme ve uygun uluslararası iş birlikleri için.</p><div class="contact-links"><a href="mailto:umutidil@icloud.com"><span>E-posta</span><span>umutidil@icloud.com ↗</span></a><a href="work.html"><span>Portfolyo</span><span>Seçili projeleri incele ↗</span></a></div></div>
-      <form class="inquiry" data-inquiry>
-        <div class="inquiry__head"><span class="micro">Proje talebi</span><span class="micro">E-posta uygulamanızı açar</span></div>
+      <div class="contact-copy"><p class="eyebrow">Yeni projeler · İş birlikleri</p><h1 id="contact-title" data-split>Projenizi konuşalım.</h1><p>Mekânın konumunu, ihtiyacınızı ve hedeflediğiniz tarihi paylaşın. İç mimarlık ve 3B görselleştirme projeleri için doğrudan bana yazabilirsiniz.</p><div class="contact-links"><a href="mailto:umutidil@icloud.com"><span>E-posta</span><span>umutidil@icloud.com ↗</span></a><a href="work.html"><span>Portfolyo</span><span>Seçili projeleri incele ↗</span></a></div></div>
+      <form class="inquiry" name="contact-tr" method="POST" action="/tr/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" data-inquiry>
+        <input type="hidden" name="form-name" value="contact-tr">
+        <input type="hidden" name="language" value="tr">
+        <p class="form-honeypot" aria-hidden="true"><label>Bu alanı boş bırakın<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="inquiry__head"><span class="micro">Proje talebi</span><span class="micro">Yanıt e-posta ile</span></div>
         <div class="field"><label for="name">Adınız</label><input id="name" name="name" autocomplete="name" placeholder="Adınız / stüdyo adı" required></div>
-        <div class="field"><label for="type">Proje türü</label><select id="type" name="type" required><option value="">Bir seçenek seçin</option><option value="retail">Mağaza / showroom</option><option value="residential">Konut iç mekânı</option><option value="exhibition">Fuar / geçici mekân</option><option value="cgi">3B görselleştirme / görsel yönlendirme</option><option value="other">Diğer iş birlikleri</option></select></div>
+        <div class="field"><label for="email">E-posta adresiniz</label><input id="email" name="email" type="email" autocomplete="email" placeholder="E-posta adresi" required></div>
+        <div class="field"><label for="type">Proje türü</label><select id="type" name="type"><option value="">Bir seçenek seçin</option><option value="retail">Mağaza / showroom</option><option value="residential">Konut iç mekânı</option><option value="exhibition">Fuar / geçici mekân</option><option value="cgi">3B görselleştirme / görsel yönlendirme</option><option value="other">Diğer iş birlikleri</option></select></div>
         <div class="field"><label for="timeline">Hedeflenen tarih</label><input id="timeline" name="timeline" placeholder="Ay / yıl"></div>
         <div class="field"><label for="brief">Projenizi kısaca anlatın</label><textarea id="brief" name="brief" placeholder="Konum, ölçek, beklentiler…" required></textarea></div>
-        <button class="inquiry__submit" type="submit"><span>E-posta taslağını aç</span><span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p>
+        <button class="inquiry__submit" type="submit"><span>Proje talebini gönder</span><span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p>
+        <p class="inquiry__alternative">Doğrudan yazmak isterseniz: <a href="mailto:umutidil@icloud.com">umutidil@icloud.com</a></p>
       </form>
     </section>
 
@@ -60,5 +65,5 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer"><span>UID Studio © <span data-year></span></span><span class="site-footer__middle">İstanbul · Avrupa</span><a class="site-footer__right" href="work.html">Seçili projeler ↗</a></footer>
+  <footer class="site-footer"><span><span lang="en">UID Studio</span> © <span data-year></span></span><span class="site-footer__middle">İstanbul · Avrupa</span><a class="site-footer__right" href="work.html">Seçili projeler ↗</a></footer>
 </body></html>

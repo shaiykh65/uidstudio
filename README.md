@@ -35,8 +35,8 @@ image or a stylesheet is stored once.
 - The link points at the counterpart page; with JavaScript on, `site.js` appends
   the current `?query` and `#hash`, so a filtered work index arrives filtered in
   the other language.
-- Strings that only exist in JavaScript (menu label, lightbox labels, the studio
-  note, the index counter and the form summary) come from the `UI` dictionary in
+- Strings that only exist in JavaScript (menu label, lightbox labels, the
+  index counter and form request feedback) come from the `UI` dictionary in
   `site.js`, chosen by `document.documentElement.lang`. Text and attributes that
   a visitor or screen reader can read live in the HTML itself.
 - Technical keys never change between languages: `data-page`, `data-section`,
@@ -76,7 +76,23 @@ host: `/work` serves `work.html` and `/tr/project-manisa` serves
 
 ## Publishing
 
-Any static host works — upload the HTML files, `tr/`, `assets/` and
-`sitemap.xml`. The site needs no server-side code; the inquiry form hands the
-visitor's message to their own mail app (`mailto:`) and copies it to the
-clipboard as a fallback.
+Upload the HTML files, `tr/`, `assets/` and `sitemap.xml`. The inquiry forms use
+Netlify Forms with separate static definitions (`contact-en`, `contact-tr`), a
+honeypot and a reply email field. JavaScript enhances the normal POST with
+pending and failure states; only an accepted response opens the localized
+confirmation page. The direct email link remains available if sending fails.
+
+In the Netlify project, enable **Forms → Enable form detection** before deploying
+these form definitions. Confirm both forms appear as active after the deploy.
+Set submission notifications separately if email alerts are wanted. A local
+static server cannot verify message delivery; no test messages are sent by the
+local checks. Other static hosts can serve the portfolio but require their own
+form backend.
+
+The Powered by Netlify badge is a hosting setting, not part of these source
+files. It can be disabled in **Project configuration → General → Powered by
+Netlify badge**. A custom domain likewise requires the desired domain and
+hosting configuration.
+
+`thank-you.html` and `tr/thank-you.html` are form confirmation pages, marked
+`noindex` and intentionally omitted from the sitemap.

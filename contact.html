@@ -11,11 +11,11 @@
 <body data-page="contact" data-section="contact">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="UID Studio home"><span class="brand__mark" aria-hidden="true"></span><span>UID Studio</span></a>
+    <a class="brand" href="index.html" aria-label="UID Studio home"><span class="brand__mark" aria-hidden="true"></span><span lang="en">UID Studio</span></a>
     <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="site-nav" aria-label="Primary navigation"><a href="index.html" data-nav="home">Overview</a><a href="work.html" data-nav="work">Work</a><a href="studio.html" data-nav="studio">Studio</a><a href="process.html" data-nav="process">Process</a><a href="contact.html" data-nav="contact">Contact</a></nav>
     <div class="header-tail">
-      <span class="header-note">Open for selected collaborations</span>
+      <span class="header-note">New projects and collaborations</span>
       <div class="lang">
         <div class="lang-switch" role="group" aria-label="Language selection">
           <span class="lang-switch__item is-current" lang="en" aria-current="page">English</span><span class="lang-switch__sep" aria-hidden="true">/</span><a class="lang-switch__item" href="tr/contact.html" lang="tr" hreflang="tr">Türkçe</a>
@@ -26,14 +26,19 @@
   </header>
   <main id="main">
     <section class="contact-stage" aria-labelledby="contact-title">
-      <div class="contact-copy"><p class="eyebrow">New projects · Collaborations</p><h1 id="contact-title" data-split>Let’s shape what comes next.</h1><p>For interior architecture, retail and showroom concepts, architectural visualisation and selected international collaborations.</p><div class="contact-links"><a href="mailto:umutidil@icloud.com"><span>Email</span><span>umutidil@icloud.com ↗</span></a><a href="work.html"><span>Portfolio</span><span>View selected work ↗</span></a></div></div>
-      <form class="inquiry" data-inquiry>
-        <div class="inquiry__head"><span class="micro">Project inquiry</span><span class="micro">Opens your mail app</span></div>
+      <div class="contact-copy"><p class="eyebrow">New projects · Collaborations</p><h1 id="contact-title" data-split>Let’s talk about your project.</h1><p>Tell me where your space is, what it needs and when you have it in mind. Get in touch for interior design and architectural visualisation projects.</p><div class="contact-links"><a href="mailto:umutidil@icloud.com"><span>Email</span><span>umutidil@icloud.com ↗</span></a><a href="work.html"><span>Portfolio</span><span>View selected work ↗</span></a></div></div>
+      <form class="inquiry" name="contact-en" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" data-inquiry>
+        <input type="hidden" name="form-name" value="contact-en">
+        <input type="hidden" name="language" value="en">
+        <p class="form-honeypot" aria-hidden="true"><label>Leave this field empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="inquiry__head"><span class="micro">Project inquiry</span><span class="micro">Reply by email</span></div>
         <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Name / studio" required></div>
-        <div class="field"><label for="type">Project type</label><select id="type" name="type" required><option value="">Select one</option><option value="retail">Retail / showroom</option><option value="residential">Residential interior</option><option value="exhibition">Exhibition / temporary space</option><option value="cgi">CGI / visual direction</option><option value="other">Other collaboration</option></select></div>
+        <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="Email address" required></div>
+        <div class="field"><label for="type">Project type</label><select id="type" name="type"><option value="">Select one</option><option value="retail">Retail / showroom</option><option value="residential">Residential interior</option><option value="exhibition">Exhibition / temporary space</option><option value="cgi">CGI / visual direction</option><option value="other">Other collaboration</option></select></div>
         <div class="field"><label for="timeline">Ideal timeline</label><input id="timeline" name="timeline" placeholder="Month / year"></div>
         <div class="field"><label for="brief">A short brief</label><textarea id="brief" name="brief" placeholder="Place, scale, ambition…" required></textarea></div>
-        <button class="inquiry__submit" type="submit"><span>Open email draft</span><span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p>
+        <button class="inquiry__submit" type="submit"><span>Send project inquiry</span><span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p>
+        <p class="inquiry__alternative">Prefer email? <a href="mailto:umutidil@icloud.com">umutidil@icloud.com</a></p>
       </form>
     </section>
 
@@ -61,5 +66,5 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer"><span>UID Studio © <span data-year></span></span><span class="site-footer__middle">Istanbul · Europe</span><a class="site-footer__right" href="work.html">Selected work ↗</a></footer>
+  <footer class="site-footer"><span><span lang="en">UID Studio</span> © <span data-year></span></span><span class="site-footer__middle">Istanbul · Europe</span><a class="site-footer__right" href="work.html">Selected work ↗</a></footer>
 </body></html>
