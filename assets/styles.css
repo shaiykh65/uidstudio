@@ -54,7 +54,7 @@ body {
    renders' taupe at a little over half, and the fair stand's linen a fifth
    down — the first three carry a warm white ink (6.0–6.2:1) and a tinted
    secondary tone, the linen keeps its dark ink. */
-body[data-page="pow"] { --paper: #a13156; --paper-deep: #8a2446; --ink: #fdf7f9; --muted: #e5d2d8; --line: rgba(253, 247, 249, .26); }
+body[data-page="pow"] { --paper: #491d21; --paper-deep: #3a1519; --ink: #fdf7f9; --muted: #e7d3d4; --line: rgba(253, 247, 249, .26); }
 body[data-page="iiff"] { --paper: #beb78c; --paper-deep: #b2a86a; --ink: #1a1914; --muted: #424033; --line: rgba(26, 25, 20, .20); }
 body[data-page="mobiliyum"] { --paper: #d5c0b1; --paper-deep: #c9a88f; --ink: #1a1614; --muted: #51463e; --line: rgba(26, 22, 20, .20); }
 body[data-page="manisa"] { --paper: #6d5a40; --paper-deep: #594731; --ink: #fdf7f9; --muted: #e6dfd6; --line: rgba(253, 247, 249, .26); }
@@ -132,9 +132,9 @@ figure { margin: 0; }
 
 /* The mark is the logo on its own: no ring, just a plus drawn by two hairlines,
    sized at one em so it is exactly as tall as the wordmark beside it. On hover
-   it turns and grows to four times that size — the arms sweep across the
-   header like a cross being drawn. The 135deg turn keeps the grown mark inside
-   the header band, and the slight overshoot in the curve gives it a pulse. */
+   it only turns, a quarter step and a little more, so the plus lands as an x;
+   the mark never grows. The slight overshoot in the curve gives the turn a
+   pulse and keeps it inside the header band. */
 .brand__mark {
   position: relative;
   top: -1px;
@@ -145,7 +145,7 @@ figure { margin: 0; }
 }
 
 .brand:hover .brand__mark,
-.brand:focus-visible .brand__mark { transform: rotate(135deg) scale(4); }
+.brand:focus-visible .brand__mark { transform: rotate(135deg); }
 
 .brand__mark::before,
 .brand__mark::after {
@@ -189,6 +189,67 @@ figure { margin: 0; }
 
 .header-note { justify-self: end; color: var(--muted); }
 .menu-toggle { display: none; border: 0; background: none; }
+
+/* Language selection. Both names stay visible, each written in its own language,
+   and the version you are reading is marked by weight and a hairline as well as
+   tone, so the state never rests on colour alone. On a desktop the group shares
+   the header tail with the page note; on a phone the note steps aside but the
+   languages stay on the bar, next to the menu button. */
+.header-tail {
+  display: flex;
+  grid-column: 3;
+  gap: clamp(12px, 2vw, 26px);
+  align-items: center;
+  justify-self: end;
+}
+
+.lang {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+  font-size: 10px;
+  font-weight: 560;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lang-switch__item {
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  color: var(--muted);
+  transition: color 240ms var(--ease), border-color 240ms var(--ease);
+}
+
+.lang-switch__item:hover,
+.lang-switch__item:focus-visible { color: var(--ink); border-bottom-color: currentColor; }
+
+.lang-switch__item.is-current {
+  color: var(--ink);
+  font-weight: 780;
+  border-bottom-color: var(--ink);
+}
+
+.lang-switch__sep { color: var(--muted); }
+
+.lang-hint {
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 240ms var(--ease);
+}
+
+.lang-hint:hover,
+.lang-hint:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .display {
   margin: 0;
@@ -685,7 +746,7 @@ figure { margin: 0; }
 }
 
 .next-project:hover { background: var(--ink); color: var(--paper); }
-.next-project h2 { margin: 20px 0 0; font-size: clamp(44px, 7vw, 108px); font-weight: 520; line-height: .9; letter-spacing: -.06em; }
+.next-project h2 { margin: 20px 0 0; font-size: clamp(44px, 7vw, 108px); font-weight: 520; line-height: .9; letter-spacing: -.06em; overflow-wrap: anywhere; }
 .next-project__arrow { font-size: clamp(42px, 7vw, 100px); transition: transform 500ms var(--ease); }
 .next-project:hover .next-project__arrow { transform: translate(10px, -10px); }
 
@@ -857,6 +918,11 @@ body.is-leaving .transition-screen span { transform: translateY(0); }
   margin: -.16em -.12em -.22em 0;
 }
 
+/* A single long word (Turkish compounds especially) must break before it
+   widens the page on a 320px screen. The mask still animates as one block. */
+.split-text .word { max-width: 100%; }
+.split-text .word > span { max-width: 100%; overflow-wrap: anywhere; }
+
 .split-text .word > span { display: inline-block; transform: translateY(1.4em); transition: transform 900ms var(--ease); }
 body.is-ready .split-text .word > span { transform: translateY(0); }
 /* Last-resort guarantee: if the reveal transition never advanced (suspended
@@ -966,12 +1032,18 @@ html.is-menu-open .studio-note { opacity: 0; visibility: hidden; pointer-events:
 }
 
 @media (max-width: 900px) {
-  /* The phone header stays put, so the menu is always one tap away. */
-  .site-header { position: sticky; top: 0; grid-template-columns: 1fr auto; }
+  /* The phone header stays put, so the menu is always one tap away. The bar
+     reads logo · languages · menu: the page note steps aside, the language
+     switch never does, so it can be reached without opening the sheet. */
+  .site-header { position: sticky; top: 0; grid-template-columns: 1fr auto auto; }
+  .site-header > .brand, .site-header > .menu-toggle, .site-header > .header-tail { grid-row: 1; }
   /* Anchored jumps (the skip link) must clear the sticky band. */
   html { scroll-padding-top: var(--header-h); }
   .header-note { display: none; }
-  .menu-toggle { display: grid; width: 44px; height: 44px; padding: 0; place-content: center; -webkit-tap-highlight-color: transparent; }
+  .header-tail { grid-column: 2; gap: 0; }
+  .lang-hint { display: none; }
+  .lang-switch { gap: 6px; font-size: 9px; letter-spacing: .1em; }
+  .menu-toggle { display: grid; grid-column: 3; width: 44px; height: 44px; padding: 0; place-content: center; -webkit-tap-highlight-color: transparent; }
   .menu-toggle span { display: block; width: 22px; height: 1px; margin: 4px auto; background: currentColor; transition: transform 300ms var(--ease), opacity 300ms; }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }

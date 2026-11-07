@@ -108,6 +108,16 @@ try {
 
       if ($urlPath -eq '/' -or $urlPath.EndsWith('/')) { $urlPath += 'index.html' }
 
+      # Pretty URLs, matching Netlify's extensionless mapping (/work -> work.html,
+      # /tr/project-manisa -> tr/project-manisa.html). Never a catch-all: only a
+      # real sibling .html file is served.
+      if (-not $urlPath.EndsWith('/') -and -not $urlPath.EndsWith('.html')) {
+        $probe = Join-Path $Root ($urlPath.TrimStart('/').Replace('/', '\'))
+        if (-not (Test-Path -LiteralPath $probe -PathType Leaf) -and -not (Test-Path -LiteralPath $probe -PathType Container)) {
+          if (Test-Path -LiteralPath ($probe + '.html') -PathType Leaf) { $urlPath += '.html' }
+        }
+      }
+
       # Normalize and confine to $Root (block path traversal)
       $rel = $urlPath.TrimStart('/').Replace('/', '\')
       $full = Join-Path $Root $rel

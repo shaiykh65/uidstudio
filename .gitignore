@@ -11,6 +11,9 @@ backup-before-sites-import-*/
 Datça House/
 Manisa Mobilya Showroom/
 
+# Uygulama talimati / metin teslimi: sayfa icerigi degil, yayina girmez.
+handoff-en-tr/
+
 # POW projesinin kaynak gorselleri (sitede kullanilan WebP kopyalari assets/images icinde)
 POW Collectible Store/
 Saloni Mobiliyum/

@@ -8,6 +8,80 @@
   const body = doc.body;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Every word the script itself writes, in the two languages the site ships.
+  // The language is declared by the document (`<html lang>`) and by the address,
+  // never guessed from the browser and never stored: the URL decides which file
+  // you are reading. Everything else on the page is already in its own HTML.
+  const LANG = (doc.documentElement.lang || 'en').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+  const UI = {
+    en: {
+      menuOpen: 'Open menu',
+      menuClose: 'Close menu',
+      preview: 'Image preview',
+      prevImage: 'Previous image',
+      nextImage: 'Next image',
+      closeImage: 'Close image',
+      noteEyebrow: 'A note from the studio',
+      notePrefix: 'You’ve been looking closely at ',
+      noteSuffix: '. If you’re planning something in this spirit, I’d like to hear about it — the message comes straight to me.',
+      noteAlone: 'You’ve been looking closely at this project. If you’re planning something in this spirit, I’d like to hear about it — the message comes straight to me.',
+      noteLink: 'Start a conversation',
+      noteClose: 'Dismiss note',
+      types: { all: 'All projects', retail: 'Retail', exhibition: 'Exhibition', workplace: 'Workplace', residential: 'Residential', cgi: 'CGI' },
+      orders: { default: 'Default order', newest: 'Newest first', oldest: 'Oldest first', az: 'A – Z', za: 'Z – A' },
+      countOne: 'project',
+      countMany: 'projects',
+      sortLocale: 'en',
+      inquiryTitle: 'UID Studio — Project Inquiry',
+      fieldName: 'Name',
+      fieldType: 'Project type',
+      fieldTimeline: 'Timeline',
+      fieldBrief: 'Brief',
+      mailSubject: 'Project inquiry',
+      statusCopied: (email) => `Opening your mail app — the inquiry is also copied to your clipboard (${email}).`,
+      statusPlain: (email) => `Opening your mail app. If nothing happens, email ${email} with the details above.`
+    },
+    tr: {
+      menuOpen: 'Menüyü aç',
+      menuClose: 'Menüyü kapat',
+      preview: 'Görsel önizleme',
+      prevImage: 'Önceki görsel',
+      nextImage: 'Sonraki görsel',
+      closeImage: 'Görseli kapat',
+      noteEyebrow: 'Stüdyodan bir not',
+      notePrefix: '',
+      noteSuffix: ' projesini yakından inceliyorsunuz. Benzer bir proje düşünüyorsanız sizden dinlemek isterim. Mesajınız doğrudan bana ulaşır.',
+      noteAlone: 'Bu projeyi yakından inceliyorsunuz. Benzer bir proje düşünüyorsanız sizden dinlemek isterim. Mesajınız doğrudan bana ulaşır.',
+      noteLink: 'İletişime geç',
+      noteClose: 'Notu kapat',
+      types: { all: 'Tüm projeler', retail: 'Mağaza ve showroom', exhibition: 'Fuar ve sergileme', workplace: 'Çalışma alanı', residential: 'Konut', cgi: '3B görselleştirme' },
+      orders: { default: 'Varsayılan sıralama', newest: 'Yeniden eskiye', oldest: 'Eskiden yeniye', az: 'A – Z', za: 'Z – A' },
+      countOne: 'proje',
+      countMany: 'proje',
+      sortLocale: 'tr',
+      inquiryTitle: 'UID Studio — Proje Talebi',
+      fieldName: 'Ad',
+      fieldType: 'Proje türü',
+      fieldTimeline: 'Zaman planı',
+      fieldBrief: 'Kısa proje özeti',
+      mailSubject: 'Proje talebi',
+      statusCopied: (email) => `E-posta uygulamanız açılıyor. Proje talebiniz panoya da kopyalandı. Alıcı: ${email}.`,
+      statusPlain: (email) => `E-posta uygulamanız açılıyor. Uygulama açılmazsa yukarıdaki bilgileri ${email} adresine gönderebilirsiniz.`
+    }
+  };
+  const T = UI[LANG];
+
+  // The language links carry whatever state the page has: the project index
+  // keeps its filter and order in the address, so switching language must not
+  // drop the view the visitor is looking at. Read at the moment of the click,
+  // because the index rewrites the address without a reload.
+  doc.querySelectorAll('.lang-switch a[href], .lang-hint[href]').forEach((link) => {
+    const base = link.getAttribute('href').split('#')[0].split('?')[0];
+    link.addEventListener('click', () => {
+      link.setAttribute('href', base + window.location.search + window.location.hash);
+    });
+  });
+
   const transition = doc.createElement('div');
   transition.className = 'transition-screen';
   transition.setAttribute('aria-hidden', 'true');
@@ -47,7 +121,7 @@
       const menuToggle = doc.querySelector('.menu-toggle');
       if (menuToggle) {
         menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open menu');
+        menuToggle.setAttribute('aria-label', T.menuOpen);
       }
     }
   });
@@ -72,7 +146,7 @@
     // jump under the fixed panel) and back to the button on close.
     const setMenu = (open, moveFocus) => {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
       nav.classList.toggle('is-open', open);
       root.classList.toggle('is-menu-open', open);
       // While the sheet covers the page, the content behind it must not take a
@@ -88,7 +162,7 @@
     };
 
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-label', isOpen() ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', isOpen() ? T.menuClose : T.menuOpen);
 
     toggle.addEventListener('click', () => setMenu(!isOpen(), true));
     nav.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false, false); });
@@ -236,13 +310,13 @@
     lightbox.className = 'lightbox';
     lightbox.setAttribute('role', 'dialog');
     lightbox.setAttribute('aria-modal', 'true');
-    lightbox.setAttribute('aria-label', 'Image preview');
+    lightbox.setAttribute('aria-label', T.preview);
     // Paging only makes sense when the page holds more than one frame.
     const pager = zoomTargets.length > 1
-      ? '<button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous image">‹</button>'
-        + '<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next image">›</button>'
+      ? `<button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="${T.prevImage}">‹</button>`
+        + `<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="${T.nextImage}">›</button>`
       : '';
-    lightbox.innerHTML = '<button class="lightbox__close" type="button" aria-label="Close image">×</button>' + pager + '<img alt=""><div class="lightbox__caption"></div>';
+    lightbox.innerHTML = `<button class="lightbox__close" type="button" aria-label="${T.closeImage}">×</button>` + pager + '<img alt=""><div class="lightbox__caption"></div>';
     body.appendChild(lightbox);
 
     const image = lightbox.querySelector('img');
@@ -375,21 +449,20 @@
       note.className = 'studio-note';
       note.setAttribute('role', 'status');
       note.setAttribute('aria-live', 'polite');
-      note.innerHTML = '<p class="studio-note__eyebrow">A note from the studio</p>'
+      note.innerHTML = `<p class="studio-note__eyebrow">${T.noteEyebrow}</p>`
         + '<p class="studio-note__text"></p>'
-        + '<a class="studio-note__link" href="contact.html">Start a conversation <span aria-hidden="true">↗</span></a>'
-        + '<button class="studio-note__close" type="button" aria-label="Dismiss note">×</button>';
+        + `<a class="studio-note__link" href="contact.html">${T.noteLink} <span aria-hidden="true">↗</span></a>`
+        + `<button class="studio-note__close" type="button" aria-label="${T.noteClose}">×</button>`;
 
       const copy = note.querySelector('.studio-note__text');
-      copy.append("You’ve been looking closely at ");
       if (project) {
+        copy.append(T.notePrefix);
         const name = doc.createElement('strong');
         name.textContent = project;
-        copy.append(name);
+        copy.append(name, T.noteSuffix);
       } else {
-        copy.append('this project');
+        copy.append(T.noteAlone);
       }
-      copy.append(". If you’re planning something in this spirit, I’d like to hear about it — the message comes straight to me.");
 
       const hide = () => {
         remember();
@@ -438,8 +511,8 @@
     const typeChips = Array.from(indexBar.querySelectorAll('[data-filter]'));
     const sortChips = Array.from(indexBar.querySelectorAll('[data-sort]'));
     const status = indexBar.querySelector('[data-index-status]');
-    const TYPE_WORDS = { all: 'All projects', retail: 'Retail', exhibition: 'Exhibition', workplace: 'Workplace', residential: 'Residential', cgi: 'CGI' };
-    const ORDER_WORDS = { default: 'Default order', newest: 'Newest first', oldest: 'Oldest first', az: 'A – Z', za: 'Z – A' };
+    const TYPE_WORDS = T.types;
+    const ORDER_WORDS = T.orders;
     const curated = new Map(rows.map((row, i) => [row, i]));
     const nameOf = (row) => {
       const heading = row.querySelector('h2');
@@ -462,8 +535,8 @@
       const ordered = visible.slice();
       if (sort === 'newest') ordered.sort((a, b) => yearOf(b) - yearOf(a) || curated.get(a) - curated.get(b));
       else if (sort === 'oldest') ordered.sort((a, b) => yearOf(a) - yearOf(b) || curated.get(a) - curated.get(b));
-      else if (sort === 'az') ordered.sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'en', { sensitivity: 'base' }));
-      else if (sort === 'za') ordered.sort((a, b) => nameOf(b).localeCompare(nameOf(a), 'en', { sensitivity: 'base' }));
+      else if (sort === 'az') ordered.sort((a, b) => nameOf(a).localeCompare(nameOf(b), T.sortLocale, { sensitivity: 'base' }));
+      else if (sort === 'za') ordered.sort((a, b) => nameOf(b).localeCompare(nameOf(a), T.sortLocale, { sensitivity: 'base' }));
 
       rows.forEach((row) => { row.hidden = true; });
       ordered.forEach((row, i) => {
@@ -477,7 +550,7 @@
       sortChips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.sort === sort)));
 
       if (status) {
-        status.textContent = `${ordered.length} ${ordered.length === 1 ? 'project' : 'projects'} · ${TYPE_WORDS[type]} · ${ORDER_WORDS[sort]}`;
+        status.textContent = `${ordered.length} ${ordered.length === 1 ? T.countOne : T.countMany} · ${TYPE_WORDS[type]} · ${ORDER_WORDS[sort]}`;
       }
 
       // Keep the address shareable without adding history entries.
@@ -537,12 +610,16 @@
       event.preventDefault();
       const data = new FormData(form);
       const name = data.get('name') || '—';
+      // The chosen option's visible label, in the language of the page; its
+      // value stays a technical key that never changes between languages.
+      const typeField = form.querySelector('select[name="type"]');
+      const typeChoice = typeField && typeField.selectedIndex > -1 ? typeField.options[typeField.selectedIndex].textContent.trim() : '';
       const summary = [
-        'UID Studio — Project Inquiry',
-        `Name: ${name}`,
-        `Project type: ${data.get('type') || '—'}`,
-        `Timeline: ${data.get('timeline') || '—'}`,
-        `Brief: ${data.get('brief') || '—'}`
+        T.inquiryTitle,
+        `${T.fieldName}: ${name}`,
+        `${T.fieldType}: ${typeChoice || '—'}`,
+        `${T.fieldTimeline}: ${data.get('timeline') || '—'}`,
+        `${T.fieldBrief}: ${data.get('brief') || '—'}`
       ].join('\n');
       // A mailto body wants CRLF line breaks (RFC 6068) or some clients run the
       // lines together; the clipboard copy keeps plain \n.
@@ -552,7 +629,7 @@
       // This is a static site, so mailto: is the only way to actually send
       // anything — hand the inquiry to the visitor's mail app pre-filled.
       // Triggered before any await so it stays inside the user-activation window.
-      const mailto = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(`Project inquiry — ${name}`)}&body=${encodeURIComponent(mailBody)}`;
+      const mailto = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(`${T.mailSubject} — ${name}`)}&body=${encodeURIComponent(mailBody)}`;
       const launcher = doc.createElement('a');
       launcher.href = mailto;
       launcher.setAttribute('aria-hidden', 'true');
@@ -565,9 +642,9 @@
       // inquiry anywhere. Clipboard access needs a secure context (https/localhost).
       try {
         await navigator.clipboard.writeText(summary);
-        status.textContent = `Opening your mail app — the inquiry is also copied to your clipboard (${INQUIRY_EMAIL}).`;
+        status.textContent = T.statusCopied(INQUIRY_EMAIL);
       } catch {
-        status.textContent = `Opening your mail app. If nothing happens, email ${INQUIRY_EMAIL} with the details above.`;
+        status.textContent = T.statusPlain(INQUIRY_EMAIL);
       }
     });
   }
