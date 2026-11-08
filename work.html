@@ -47,40 +47,43 @@
         </div>
       </div>
       <div class="index-group index-group--order">
-        <p class="index-group__label" id="index-order-label">Order</p>
-        <div class="index-group__list" role="group" aria-labelledby="index-order-label">
-          <button class="index-chip" type="button" data-sort="default" aria-pressed="true">Default</button>
-          <button class="index-chip" type="button" data-sort="newest" aria-pressed="false">Newest</button>
-          <button class="index-chip" type="button" data-sort="oldest" aria-pressed="false">Oldest</button>
-        </div>
+        <label class="index-group__label" id="index-order-label" for="project-order">Order</label>
+        <select class="index-sort" id="project-order" data-project-sort aria-describedby="index-order-help">
+          <option value="default">Curated order</option>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="az">Name (A–Z)</option>
+          <option value="za">Name (Z–A)</option>
+        </select>
+        <p class="index-sort__help" id="index-order-help">For date sorting, projects without a month appear last within their year.</p>
       </div>
-      <p class="index-status" role="status" aria-live="polite" data-index-status>All projects · Default order</p>
+      <p class="index-status" role="status" aria-live="polite" data-index-status>All projects · Curated order</p>
     </section>
 
     <section class="work-list" aria-label="Project index">
-      <article class="project-row" data-type="exhibition" data-release="2025">
+      <article class="project-row" data-type="exhibition" data-release="2025" data-month="01">
         <span class="project-row__number">01 / 08</span>
-        <div class="project-row__copy"><span class="micro">Exhibition · Istanbul · 2025</span><h2>IIFF 2025 · Saloni</h2><p>A semi-transparent exhibition environment shaped by quiet luxury, layered textiles and a calm visitor sequence.</p><a class="text-link" href="project-iiff.html">View project</a></div>
+        <div class="project-row__copy"><span class="micro">Exhibition · Istanbul · January 2025</span><h2>IIFF 2025 · Saloni</h2><p>A semi-transparent exhibition environment shaped by quiet luxury, layered textiles and a calm visitor sequence.</p><a class="text-link" href="project-iiff.html">View project</a></div>
         <a class="project-row__media" href="project-iiff.html"><img src="assets/images/portfolio-p161.webp" width="1754" height="1169" alt="Main lounge of the Saloni stand with the modular bouclé sofa, backlit library wall and a stone console" loading="lazy"></a>
       </article>
-      <article class="project-row" data-type="retail" data-release="2026">
+      <article class="project-row" data-type="retail" data-release="2026" data-month="01">
         <span class="project-row__number">02 / 08</span>
-        <div class="project-row__copy"><span class="micro">Retail · Istanbul · 2026</span><h2>POW Collectible Store</h2><p>A controlled shift from stainless-steel neutrality to a red, symmetrical collector’s room.</p><a class="text-link" href="project-pow.html">View project</a></div>
+        <div class="project-row__copy"><span class="micro">Retail · Istanbul · January 2026</span><h2>POW Collectible Store</h2><p>A controlled shift from stainless-steel neutrality to a red, symmetrical collector’s room.</p><a class="text-link" href="project-pow.html">View project</a></div>
         <a class="project-row__media" href="project-pow.html"><img src="assets/images/portfolio-p79.webp" width="1754" height="987" alt="Red VIP room with a circular ceiling light above a round central display table" loading="lazy"></a>
       </article>
-      <article class="project-row" data-type="retail" data-release="2024">
+      <article class="project-row" data-type="retail" data-release="2024" data-month="10">
         <span class="project-row__number">03 / 08</span>
-        <div class="project-row__copy"><span class="micro">Showroom · Bursa · 2024</span><h2>Saloni Mobiliyum</h2><p>A renewed flagship showroom with an open gallery, modular library and carefully styled furniture settings.</p><a class="text-link" href="project-mobiliyum.html">View project</a></div>
+        <div class="project-row__copy"><span class="micro">Showroom · Bursa · October 2024</span><h2>Saloni Mobiliyum</h2><p>A renewed flagship showroom with an open gallery, modular library and carefully styled furniture settings.</p><a class="text-link" href="project-mobiliyum.html">View project</a></div>
         <a class="project-row__media" href="project-mobiliyum.html"><img src="assets/images/portfolio-p89.webp" width="1754" height="1169" alt="Saloni Mobiliyum showroom entrance lounge" loading="lazy"></a>
       </article>
-      <article class="project-row" data-type="residential" data-release="2023">
+      <article class="project-row" data-type="residential" data-release="2023" data-month="05">
         <span class="project-row__number">04 / 08</span>
-        <div class="project-row__copy"><span class="micro">Residential · Datça · 2023</span><h2>Datça House</h2><p>Local texture, ash timber, woven fibres and soft Mediterranean light brought into a warm, restrained interior.</p><a class="text-link" href="project-datca.html">View project</a></div>
+        <div class="project-row__copy"><span class="micro">Residential · Datça · May 2023</span><h2>Datça House</h2><p>Local texture, ash timber, woven fibres and soft Mediterranean light brought into a warm, restrained interior.</p><a class="text-link" href="project-datca.html">View project</a></div>
         <a class="project-row__media" href="project-datca.html"><img src="assets/images/portfolio-p106.webp" width="1672" height="941" alt="Datça House living and dining hall with timber beams and woven pendants" loading="lazy"></a>
       </article>
-      <article class="project-row" data-type="retail" data-release="2025">
+      <article class="project-row" data-type="retail" data-release="2025" data-month="07">
         <span class="project-row__number">05 / 08</span>
-        <div class="project-row__copy"><span class="micro">Showroom · Manisa · 2025</span><h2>Manisa Furniture Showroom</h2><p>A repeatable dealer concept defined by local stone, controlled lighting and a composed arrival sequence.</p><a class="text-link" href="project-manisa.html">View project</a></div>
+        <div class="project-row__copy"><span class="micro">Showroom · Manisa · July 2025</span><h2>Manisa Furniture Showroom</h2><p>A repeatable dealer concept defined by local stone, controlled lighting and a composed arrival sequence.</p><a class="text-link" href="project-manisa.html">View project</a></div>
         <a class="project-row__media" href="project-manisa.html"><img src="assets/images/portfolio-p60.webp" width="1754" height="1228" alt="Manisa showroom lounge with a backlit planting niche and a curved modular sofa" loading="lazy"></a>
       </article>
       <article class="project-row" data-type="workplace" data-release="2022">

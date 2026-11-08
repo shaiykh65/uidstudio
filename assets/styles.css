@@ -505,7 +505,10 @@ figure { margin: 0; }
 }
 
 .index-group { display: grid; gap: 12px; min-width: 0; }
-.index-group--order { justify-items: start; }
+.index-group--order { flex: 0 0 245px; justify-items: stretch; gap: 8px; }
+.index-sort { width: 100%; min-height: 44px; padding: 8px 30px 8px 0; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background-color: transparent; color: var(--ink); font-size: 14px; cursor: pointer; }
+.index-sort:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.index-sort__help { max-width: 290px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 
 .index-group__label {
   margin: 0;

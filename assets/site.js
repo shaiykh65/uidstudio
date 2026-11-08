@@ -22,7 +22,7 @@
       nextImage: 'Next image',
       closeImage: 'Close image',
       types: { all: 'All projects', retail: 'Retail', exhibition: 'Exhibition', workplace: 'Workplace', residential: 'Residential', cgi: 'CGI' },
-      orders: { default: 'Default order', newest: 'Newest first', oldest: 'Oldest first', az: 'A – Z', za: 'Z – A' },
+      orders: { default: 'Curated order', newest: 'Newest first', oldest: 'Oldest first', az: 'Name (A–Z)', za: 'Name (Z–A)' },
       countOne: 'project',
       countMany: 'projects',
       sortLocale: 'en',
@@ -37,7 +37,7 @@
       nextImage: 'Sonraki görsel',
       closeImage: 'Görseli kapat',
       types: { all: 'Tüm projeler', retail: 'Mağaza ve showroom', exhibition: 'Fuar ve sergileme', workplace: 'Çalışma alanı', residential: 'Konut', cgi: '3B görselleştirme' },
-      orders: { default: 'Varsayılan sıralama', newest: 'Yeniden eskiye', oldest: 'Eskiden yeniye', az: 'A – Z', za: 'Z – A' },
+      orders: { default: 'Önerilen sıra', newest: 'Yeniden eskiye', oldest: 'Eskiden yeniye', az: 'Alfabetik (A–Z)', za: 'Alfabetik (Z–A)' },
       countOne: 'proje',
       countMany: 'proje',
       sortLocale: 'tr',
@@ -410,7 +410,7 @@
   if (indexBar && workList) {
     const rows = Array.from(workList.querySelectorAll('.project-row'));
     const typeChips = Array.from(indexBar.querySelectorAll('[data-filter]'));
-    const sortChips = Array.from(indexBar.querySelectorAll('[data-sort]'));
+    const sortSelect = indexBar.querySelector('[data-project-sort]');
     const status = indexBar.querySelector('[data-index-status]');
     const TYPE_WORDS = T.types;
     const ORDER_WORDS = T.orders;
@@ -420,6 +420,19 @@
       return heading ? heading.textContent.trim() : '';
     };
     const yearOf = (row) => Number(row.dataset.release) || 0;
+    const monthOf = (row) => Number(row.dataset.month) || 0;
+    const collator = new Intl.Collator(T.sortLocale, { sensitivity: 'base', numeric: true });
+    const owns = (words, key) => Object.prototype.hasOwnProperty.call(words, key);
+    // Never infer a calendar month: year-only entries follow dated entries
+    // in the same year in both directions; exact ties keep the curated order.
+    const byDate = (a, b, direction) => {
+      const yearDifference = yearOf(a) - yearOf(b);
+      if (yearDifference) return direction * yearDifference;
+      const monthA = monthOf(a);
+      const monthB = monthOf(b);
+      if (Boolean(monthA) !== Boolean(monthB)) return monthA ? -1 : 1;
+      return direction * (monthA - monthB) || curated.get(a) - curated.get(b);
+    };
     let type = 'all';
     let sort = 'default';
 
@@ -434,10 +447,10 @@
     const apply = () => {
       const visible = rows.filter((row) => type === 'all' || row.dataset.type === type);
       const ordered = visible.slice();
-      if (sort === 'newest') ordered.sort((a, b) => yearOf(b) - yearOf(a) || curated.get(a) - curated.get(b));
-      else if (sort === 'oldest') ordered.sort((a, b) => yearOf(a) - yearOf(b) || curated.get(a) - curated.get(b));
-      else if (sort === 'az') ordered.sort((a, b) => nameOf(a).localeCompare(nameOf(b), T.sortLocale, { sensitivity: 'base' }));
-      else if (sort === 'za') ordered.sort((a, b) => nameOf(b).localeCompare(nameOf(a), T.sortLocale, { sensitivity: 'base' }));
+      if (sort === 'newest') ordered.sort((a, b) => byDate(a, b, -1));
+      else if (sort === 'oldest') ordered.sort((a, b) => byDate(a, b, 1));
+      else if (sort === 'az') ordered.sort((a, b) => collator.compare(nameOf(a), nameOf(b)) || curated.get(a) - curated.get(b));
+      else if (sort === 'za') ordered.sort((a, b) => collator.compare(nameOf(b), nameOf(a)) || curated.get(a) - curated.get(b));
 
       rows.forEach((row) => { row.hidden = true; });
       ordered.forEach((row, i) => {
@@ -448,7 +461,7 @@
       });
 
       typeChips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.filter === type)));
-      sortChips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.sort === sort)));
+      if (sortSelect) sortSelect.value = sort;
 
       if (status) {
         status.textContent = `${ordered.length} ${ordered.length === 1 ? T.countOne : T.countMany} · ${TYPE_WORDS[type]} · ${ORDER_WORDS[sort]}`;
@@ -467,10 +480,16 @@
     };
 
     // A short fade covers the re-order, so rows do not jump under the cursor.
+    let renderTimer = null;
     const render = (animate) => {
-      if (!animate) { apply(); return; }
+      window.clearTimeout(renderTimer);
+      if (!animate || reducedMotion) {
+        workList.classList.remove('is-shuffling');
+        apply();
+        return;
+      }
       workList.classList.add('is-shuffling');
-      window.setTimeout(() => {
+      renderTimer = window.setTimeout(() => {
         apply();
         workList.classList.remove('is-shuffling');
       }, 190);
@@ -484,21 +503,22 @@
       });
     });
 
-    sortChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        if (chip.dataset.sort === sort) return;
-        sort = chip.dataset.sort;
+    if (sortSelect) {
+      sortSelect.addEventListener('change', () => {
+        const wanted = sortSelect.value;
+        if (!owns(ORDER_WORDS, wanted) || wanted === sort) return;
+        sort = wanted;
         render(true);
       });
-    });
+    }
 
     // Restore a shared view before the first paint of the list.
     try {
       const params = new URLSearchParams(window.location.search);
       const wantedType = params.get('type');
       const wantedSort = params.get('order');
-      if (wantedType && wantedType !== 'all' && TYPE_WORDS[wantedType]) type = wantedType;
-      if (wantedSort && wantedSort !== 'default' && ORDER_WORDS[wantedSort]) sort = wantedSort;
+      if (wantedType && owns(TYPE_WORDS, wantedType)) type = wantedType;
+      if (wantedSort && owns(ORDER_WORDS, wantedSort)) sort = wantedSort;
     } catch { /* no query string */ }
 
     apply();

@@ -68,6 +68,10 @@ host: `/work` serves `work.html` and `/tr/project-manisa` serves
   never cropped. Adding or removing a figure means rebalancing the row it lives in.
 - `data-year` is written by `site.js` with the current year; use `data-release` for
   a fixed project year on work rows.
+- The project sort menu includes curated order, newest, oldest, A–Z and Z–A.
+  Known project months are stored in `data-month`; year-only entries follow
+  month-dated entries within the same year in either date direction. Exact ties
+  retain the curated order. Alphabetic sorting follows the page's language.
 - Source photographs and the raw export folders are git-ignored. Only the WebP
   copies in `assets/images/` are published.
 - When a sentence changes, change it in both languages. Page text is in the HTML,
