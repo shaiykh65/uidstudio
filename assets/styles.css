@@ -631,7 +631,6 @@ figure { margin: 0; }
 .case-context { font-size: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
 .case-media-note { margin: 0; padding: 0 var(--gutter) 26px; color: var(--muted); font-size: 13px; }
 .gallery-note { max-width: 680px; margin: 18px 0; padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
-.gallery-item figcaption { position: relative; z-index: 3; margin: 0; padding: 12px 0 4px; background: var(--paper); color: var(--muted); font-size: 12px; line-height: 1.5; }
 .project-contact { display: grid; grid-template-columns: 1fr auto; gap: 24px 60px; align-items: end; padding: clamp(36px, 5vw, 70px) var(--gutter); border-top: 1px solid var(--line); }
 .project-contact .eyebrow { margin-bottom: 16px; }
 .project-contact h2 { margin: 0 0 12px; max-width: 680px; font-size: clamp(30px, 3.5vw, 48px); line-height: 1.1; letter-spacing: -.04em; font-weight: 520; }
