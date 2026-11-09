@@ -30,8 +30,7 @@ image or a stylesheet is stored once.
   preference and no redirect; the switch is always an explicit link.
 - The switch in the header is a pair of plain links — English / Türkçe — each
   written in its own language, with the active one marked by weight and a
-  hairline as well as by `aria-current="page"`. On English pages a small
-  `Türkçe görüntüle` link sits under it. Both survive with JavaScript off.
+  hairline as well as by `aria-current="page"`. The switch works with JavaScript off.
 - The link points at the counterpart page; with JavaScript on, `site.js` appends
   the current `?query` and `#hash`, so a filtered work index arrives filtered in
   the other language.
