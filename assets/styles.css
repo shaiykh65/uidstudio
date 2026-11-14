@@ -223,8 +223,8 @@ figure { margin: 0; }
   margin: 0;
   font-size: clamp(58px, 10.5vw, 176px);
   font-weight: 520;
-  line-height: .86;
-  letter-spacing: -.075em;
+  line-height: 1.12;
+  letter-spacing: -.02em;
 }
 
 .display--page { font-size: clamp(62px, 9vw, 148px); }
@@ -366,8 +366,8 @@ figure { margin: 0; }
   margin: 20px 0 0;
   font-size: clamp(34px, 5.4vw, 84px);
   font-weight: 520;
-  line-height: .96;
-  letter-spacing: -.055em;
+  line-height: 1.12;
+  letter-spacing: -.02em;
 }
 
 .section-head__aside { max-width: 440px; }
@@ -433,7 +433,7 @@ figure { margin: 0; }
   border-top: 1px solid var(--line);
 }
 
-.teaser__caption h3 { margin: 0; font-size: clamp(19px, 2vw, 31px); font-weight: 400; letter-spacing: -.035em; }
+.teaser__caption h3 { margin: 0; font-size: clamp(19px, 2vw, 31px); font-weight: 400; letter-spacing: -.02em; }
 .teaser__caption span { color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
 
 .statement {
@@ -448,7 +448,7 @@ figure { margin: 0; }
   color: var(--paper);
 }
 
-.statement__text { max-width: 1080px; margin: 0; font-size: clamp(38px, 6.5vw, 106px); line-height: .96; letter-spacing: -.06em; }
+.statement__text { max-width: 1080px; margin: 0; font-size: clamp(38px, 6.5vw, 106px); line-height: 1.12; letter-spacing: -.02em; }
 .statement .eyebrow { color: rgba(255,255,255,.72); }
 .statement em { color: #c8a98f; font-style: normal; }
 
@@ -547,7 +547,7 @@ figure { margin: 0; }
 }
 
 .project-row__number { align-self: start; color: var(--muted); font-size: 10px; letter-spacing: .14em; }
-.project-row__copy h2 { max-width: 520px; margin: 14px 0 22px; font-size: clamp(36px, 5vw, 74px); font-weight: 520; line-height: .94; letter-spacing: -.055em; }
+.project-row__copy h2 { max-width: 520px; margin: 14px 0 22px; font-size: clamp(36px, 5vw, 74px); font-weight: 520; line-height: 1.12; letter-spacing: -.02em; }
 .project-row__copy p { max-width: 390px; margin: 0 0 32px; color: var(--muted); }
 /* An upright frame would tower over the copy beside it, so the one upright image
    in the work list takes a narrower column and keeps the page's right edge. */
@@ -605,7 +605,7 @@ figure { margin: 0; }
   gap: 10vw;
 }
 
-.case-intro__lead { font-size: clamp(34px, 4.5vw, 68px); line-height: 1.03; }
+.case-intro__lead { font-size: clamp(34px, 4.5vw, 68px); line-height: 1.12; }
 .case-intro__body { max-width: 580px; padding-top: 18px; color: var(--muted); font-size: 16px; line-height: 1.65; }
 .case-copy-label { display: block; margin-bottom: 8px; color: var(--ink); font-size: 11px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
 .case-context { font-size: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -613,7 +613,7 @@ figure { margin: 0; }
 .gallery-note { max-width: 680px; margin: 18px 0; padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 .project-contact { display: grid; grid-template-columns: 1fr auto; gap: 24px 60px; align-items: end; padding: clamp(36px, 5vw, 70px) var(--gutter); border-top: 1px solid var(--line); }
 .project-contact .eyebrow { margin-bottom: 16px; }
-.project-contact h2 { margin: 0 0 12px; max-width: 680px; font-size: clamp(30px, 3.5vw, 48px); line-height: 1.1; letter-spacing: -.04em; font-weight: 520; }
+.project-contact h2 { margin: 0 0 12px; max-width: 680px; font-size: clamp(30px, 3.5vw, 48px); line-height: 1.1; letter-spacing: -.02em; font-weight: 520; }
 .project-contact p { max-width: 620px; margin: 0; color: var(--muted); }
 .project-contact .text-link { justify-self: start; white-space: nowrap; }
 .case-intro__body p { margin: 0 0 24px; }
@@ -737,7 +737,7 @@ figure { margin: 0; }
 }
 
 .next-project:hover { background: var(--ink); color: var(--paper); }
-.next-project h2 { margin: 20px 0 0; font-size: clamp(44px, 7vw, 108px); font-weight: 520; line-height: .9; letter-spacing: -.06em; overflow-wrap: anywhere; }
+.next-project h2 { margin: 20px 0 0; font-size: clamp(44px, 7vw, 108px); font-weight: 520; line-height: 1.12; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .next-project__arrow { font-size: clamp(42px, 7vw, 100px); transition: transform 500ms var(--ease); }
 .next-project:hover .next-project__arrow { transform: translate(10px, -10px); }
 
@@ -758,7 +758,7 @@ figure { margin: 0; }
 .capability { display: grid; min-height: 260px; padding: 26px 0; grid-template-columns: 60px 1fr; gap: 24px; border-top: 1px solid var(--line); }
 .capability:nth-child(odd) { padding-right: 5vw; border-right: 1px solid var(--line); }
 .capability:nth-child(even) { padding-left: 5vw; }
-.capability h2 { margin: 0 0 16px; font-size: clamp(26px, 3.2vw, 48px); font-weight: 530; letter-spacing: -.045em; }
+.capability h2 { margin: 0 0 16px; font-size: clamp(26px, 3.2vw, 48px); font-weight: 530; letter-spacing: -.02em; }
 .capability p { max-width: 390px; margin: 0; color: var(--muted); }
 .capability__number { color: var(--muted); font-size: 10px; }
 
@@ -778,7 +778,7 @@ figure { margin: 0; }
 
 .process-step:last-child { border-bottom: 1px solid var(--line); }
 .process-step__number { color: var(--muted); font-size: 10px; letter-spacing: .14em; }
-.process-step h2 { margin: 0; font-size: clamp(26px, 3.2vw, 46px); font-weight: 530; line-height: 1; letter-spacing: -.045em; }
+.process-step h2 { margin: 0; font-size: clamp(26px, 3.2vw, 46px); font-weight: 530; line-height: 1.12; letter-spacing: -.02em; }
 .process-step p { max-width: 560px; margin: 0; color: var(--muted); }
 
 .contact-stage {
@@ -791,7 +791,7 @@ figure { margin: 0; }
   align-items: end;
 }
 
-.contact-copy h1 { max-width: 850px; margin: 22px 0 32px; font-size: clamp(48px, 6.8vw, 104px); font-weight: 520; line-height: .98; letter-spacing: -.055em; }
+.contact-copy h1 { max-width: 850px; margin: 22px 0 32px; font-size: clamp(48px, 6.8vw, 104px); font-weight: 520; line-height: 1.12; letter-spacing: -.02em; }
 .contact-copy > p { max-width: 470px; color: var(--muted); }
 .contact-links { display: grid; margin-top: 70px; }
 .contact-links a { display: flex; padding: 17px 0; justify-content: space-between; border-top: 1px solid var(--line); }
@@ -825,7 +825,7 @@ figure { margin: 0; }
   font-size: clamp(22px, 2.4vw, 32px);
   font-weight: 530;
   line-height: 1;
-  letter-spacing: -.035em;
+  letter-spacing: -.02em;
   transition: border-color 320ms var(--ease);
 }
 
@@ -932,17 +932,17 @@ body.is-ready .split-text .word > span { transform: translateY(0); }
    900ms transition, so it is a no-op whenever the animation did play. */
 body.is-settled .split-text .word > span { transition: none; transform: translateY(0); }
 
-/* Dots and descenders need more room in tightly set Turkish headings. */
+/* Keep long Turkish headings within their columns. */
 :lang(tr):is(.display, .section-head h2, .archive-note h2, .case-intro__lead, .studio-lead,
              .statement__text, .project-row__copy h2, .next-project h2, .contact-copy h1,
              .process-step h2) {
-  line-height: 1.08;
-  letter-spacing: -.03em;
+  line-height: 1.12;
+  letter-spacing: -.02em;
   overflow-wrap: anywhere;
 }
 
-/* Let the hero grow when the Turkish copy needs extra lines. */
-.home-hero:lang(tr) {
+/* Let cover copy grow with its line height in either language. */
+.home-hero {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -950,10 +950,10 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   padding: 28px var(--gutter) clamp(28px, 5vw, 70px);
 }
 
-.home-hero:lang(tr) :is(.home-hero__top, .home-hero__bottom) { position: relative; inset: auto; }
+.home-hero :is(.home-hero__top, .home-hero__bottom) { position: relative; inset: auto; }
 
-.case-hero:lang(tr) { display: grid; align-items: end; }
-.case-hero:lang(tr) .case-hero__copy {
+.case-hero { display: grid; align-items: end; }
+.case-hero .case-hero__copy {
   position: relative;
   inset: auto;
   padding: clamp(28px, 5vw, 72px) var(--gutter);
@@ -1042,7 +1042,7 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
     border-bottom: 1px solid var(--line);
     font-size: clamp(28px, min(10.5vw, 7vh), 52px);
     font-weight: 520;
-    letter-spacing: -.05em;
+    letter-spacing: -.02em;
     text-transform: none;
     -webkit-tap-highlight-color: transparent;
   }
