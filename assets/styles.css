@@ -44,7 +44,7 @@ body {
 }
 
 /* Project grounds: client-selected colours with contrasting text and captions. */
-body[data-page="pow"] { --paper: #742C38; --paper-deep: #642630; --ink: #F7F2E9; --muted: #E7DAD4; --line: rgba(247,242,233,.28); }
+body[data-page="pow"] { --paper: #2B2026; --paper-deep: #251C21; --ink: #F7F2E9; --muted: #DFD9D2; --line: rgba(247,242,233,.28); }
 body[data-page="iiff"] { --paper: #463C35; --paper-deep: #3C342E; --ink: #F7F2E9; --muted: #E2DCD3; --line: rgba(247,242,233,.28); }
 body[data-page="mobiliyum"] { --paper: #BDB09E; --paper-deep: #A39788; --ink: #211F1B; --muted: #34302B; --line: rgba(33,31,27,.28); }
 body[data-page="manisa"] { --paper: #969481; --paper-deep: #817F6F; --ink: #211F1B; --muted: #211F1B; --line: rgba(33,31,27,.28); }
