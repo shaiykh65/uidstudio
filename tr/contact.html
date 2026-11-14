@@ -29,17 +29,10 @@
         <div class="field"><label for="email">E-posta adresiniz</label><input id="email" name="email" type="email" autocomplete="email" placeholder="E-posta adresi" required></div>
         <div class="field"><label for="type">Proje türü</label><select id="type" name="type" required><option value="">Bir seçenek seçin</option><option value="retail">Mağaza / showroom</option><option value="residential">Konut iç mekânı</option><option value="exhibition">Fuar / geçici mekân</option><option value="cgi">3B görselleştirme / görsel yönlendirme</option><option value="other">Diğer iş birlikleri</option></select></div>
         <div class="field"><label for="timeline">Hedeflenen tarih</label><input id="timeline" name="timeline" required placeholder="Ay / yıl"></div>
-        <div class="field"><label for="brief">Projenizi kısaca anlatın</label><textarea id="brief" name="brief" placeholder="Konum, ölçek, beklentiler…" required></textarea></div>
-        <button class="inquiry__submit" type="submit"><span>E-posta Taslağı Oluştur</span><span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p>
+        <div class="field field--brief"><label for="brief">Projenizi kısaca anlatın</label><textarea id="brief" name="brief" placeholder="Konum, ölçek, beklentiler…" required></textarea></div>
+        <button class="inquiry__submit" type="submit"><span>E-posta Taslağı Oluştur</span><span aria-hidden="true">→</span></button>
         <p class="inquiry__alternative">Taslak varsayılan e-posta uygulamanızda açılır. Göndermeden önce inceleyebilirsiniz.</p>
         <noscript><p>Taslak oluşturmak için JavaScript gereklidir. Doğrudan yazabilirsiniz: <a href="mailto:umutidil@icloud.com">umutidil@icloud.com</a></p></noscript>
-        <div class="email-draft" hidden>
-          <label for="draft-recipient">Alıcı</label><input id="draft-recipient" value="umutidil@icloud.com" readonly>
-          <button type="button" data-copy-recipient>Alıcıyı kopyala</button>
-          <label for="draft-message">Hazırlanan e-posta</label><textarea id="draft-message" readonly rows="12"></textarea>
-          <button type="button" data-copy-message>E-postayı kopyala</button>
-          <p class="micro" data-copy-status role="status"></p>
-        </div>
       </form>
     </section>
 

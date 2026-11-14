@@ -29,17 +29,10 @@
         <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="Email address" required></div>
         <div class="field"><label for="type">Project type</label><select id="type" name="type" required><option value="">Select one</option><option value="retail">Retail / showroom</option><option value="residential">Residential interior</option><option value="exhibition">Exhibition / temporary space</option><option value="cgi">CGI / visual direction</option><option value="other">Other collaboration</option></select></div>
         <div class="field"><label for="timeline">Ideal timeline</label><input id="timeline" name="timeline" required placeholder="Month / year"></div>
-        <div class="field"><label for="brief">A short brief</label><textarea id="brief" name="brief" placeholder="Place, scale, ambition…" required></textarea></div>
-        <button class="inquiry__submit" type="submit"><span>Compose Email</span><span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p>
+        <div class="field field--brief"><label for="brief">A short brief</label><textarea id="brief" name="brief" placeholder="Place, scale, ambition…" required></textarea></div>
+        <button class="inquiry__submit" type="submit"><span>Compose Email</span><span aria-hidden="true">→</span></button>
         <p class="inquiry__alternative">The draft opens in your default email app for review before sending.</p>
         <noscript><p>Enable JavaScript to compose a draft, or email directly: <a href="mailto:umutidil@icloud.com">umutidil@icloud.com</a></p></noscript>
-        <div class="email-draft" hidden>
-          <label for="draft-recipient">Recipient</label><input id="draft-recipient" value="umutidil@icloud.com" readonly>
-          <button type="button" data-copy-recipient>Copy recipient</button>
-          <label for="draft-message">Prepared email</label><textarea id="draft-message" readonly rows="12"></textarea>
-          <button type="button" data-copy-message>Copy email</button>
-          <p class="micro" data-copy-status role="status"></p>
-        </div>
       </form>
     </section>
 

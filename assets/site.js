@@ -584,25 +584,6 @@
 
   const form = doc.querySelector('[data-inquiry]');
   if (form) {
-    const status = form.querySelector('.form-status');
-    const draft = form.querySelector('.email-draft');
-    const message = form.querySelector('#draft-message');
-    const recipient = form.querySelector('#draft-recipient');
-    const copyStatus = form.querySelector('[data-copy-status]');
-    const copy = async (field) => {
-      try {
-        await navigator.clipboard.writeText(field.value);
-        copyStatus.textContent = LANG === 'tr' ? 'Kopyalandı.' : 'Copied.';
-      } catch {
-        field.focus();
-        field.select();
-        copyStatus.textContent = LANG === 'tr'
-          ? 'Metin seçildi. Kopyalamak için Ctrl+C veya cihazınızın Kopyala komutunu kullanın.'
-          : 'Text selected. Use Ctrl+C or your device’s Copy command.';
-      }
-    };
-    form.querySelector('[data-copy-recipient]').addEventListener('click', () => copy(recipient));
-    form.querySelector('[data-copy-message]').addEventListener('click', () => copy(message));
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const fields = ['name', 'email', 'type', 'timeline', 'brief'];
@@ -633,12 +614,6 @@
         'Best regards,', name, email
       ];
       const bodyText = lines.join('\r\n');
-      message.value = subject + '\r\n\r\n' + bodyText;
-      draft.hidden = false;
-      copyStatus.textContent = '';
-      status.textContent = LANG === 'tr'
-        ? 'Taslağınız hazır. E-posta uygulamanız açılmazsa aşağıdaki metni ve alıcıyı kopyalayabilirsiniz.'
-        : 'Your draft is ready. If your email app does not open, copy the message and recipient below.';
       window.location.href = 'mailto:umutidil@icloud.com?subject='
         + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
     });

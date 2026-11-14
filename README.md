@@ -79,7 +79,7 @@ host: `/work` serves `work.html` and `/tr/project-manisa` serves
 
 ## Publishing
 
-Upload the HTML files, `tr/`, `assets/` and `sitemap.xml`. The inquiry form validates the fields and opens a localized email draft through `mailto:`. The visitor reviews and sends it in their email application. A recipient and message copy fallback is provided. No form backend is required.
+Upload the HTML files, `tr/`, `assets/` and `sitemap.xml`. The inquiry form validates the fields and opens a localized email draft through `mailto:`. The visitor reviews and sends it in their email application. No form backend is required.
 
 The Powered by Netlify badge is a hosting setting, not part of these source
 files. It can be disabled in **Project configuration → General → Powered by
