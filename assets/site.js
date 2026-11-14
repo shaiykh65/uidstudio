@@ -21,8 +21,6 @@
       prevImage: 'Previous image',
       nextImage: 'Next image',
       closeImage: 'Close image',
-      swipeGallery: 'Image gallery. Swipe or use the arrow keys to change images.',
-      galleryPosition: (current, total) => `Image ${current} of ${total}`,
       types: { all: 'All projects', retail: 'Retail', exhibition: 'Exhibition', workplace: 'Workplace', residential: 'Residential', cgi: 'CGI' },
       orders: { default: 'Curated order', newest: 'Newest first', oldest: 'Oldest first', az: 'Name (A–Z)', za: 'Name (Z–A)' },
       countOne: 'project',
@@ -36,8 +34,6 @@
       prevImage: 'Önceki görsel',
       nextImage: 'Sonraki görsel',
       closeImage: 'Görseli kapat',
-      swipeGallery: 'Görsel galerisi. Değiştirmek için kaydırın veya ok tuşlarını kullanın.',
-      galleryPosition: (current, total) => `Görsel ${current} / ${total}`,
       types: { all: 'Tüm projeler', retail: 'Mağaza ve showroom', exhibition: 'Fuar ve sergileme', workplace: 'Çalışma alanı', residential: 'Konut', cgi: '3B görselleştirme' },
       orders: { default: 'Önerilen sıra', newest: 'Yeniden eskiye', oldest: 'Eskiden yeniye', az: 'Alfabetik (A–Z)', za: 'Alfabetik (Z–A)' },
       countOne: 'proje',
@@ -443,142 +439,6 @@
       if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
     });
   }
-
-  // Move the existing figures into a native swipe track on phones. Comment
-  // anchors keep their exact desktop positions and all zoom/reveal listeners.
-  // Without JavaScript the original vertically arranged gallery still works.
-  const phoneGallery = window.matchMedia('(max-width: 640px)');
-  doc.querySelectorAll('.case-gallery').forEach((gallery) => {
-    const figures = Array.from(gallery.querySelectorAll('.gallery-item'));
-    if (figures.length < 2) return;
-    const positions = figures.map((figure) => {
-      const marker = doc.createComment('gallery-position');
-      figure.before(marker);
-      return { figure, marker };
-    });
-    const wrapper = doc.createElement('div');
-    wrapper.className = 'mobile-gallery';
-    wrapper.hidden = true;
-    const track = doc.createElement('div');
-    track.className = 'mobile-gallery__track';
-    track.tabIndex = 0;
-    track.setAttribute('role', 'group');
-    track.setAttribute('aria-label', T.swipeGallery);
-    const controls = doc.createElement('div');
-    controls.className = 'mobile-gallery__controls';
-    const previous = doc.createElement('button');
-    previous.className = 'mobile-gallery__prev';
-    previous.type = 'button';
-    previous.textContent = '‹';
-    previous.setAttribute('aria-label', T.prevImage);
-    const next = doc.createElement('button');
-    next.className = 'mobile-gallery__next';
-    next.type = 'button';
-    next.textContent = '›';
-    next.setAttribute('aria-label', T.nextImage);
-    const counter = doc.createElement('span');
-    counter.className = 'mobile-gallery__count';
-    counter.setAttribute('aria-live', 'polite');
-    counter.setAttribute('aria-atomic', 'true');
-    controls.append(previous, counter, next);
-    wrapper.append(track, controls);
-    gallery.insertBefore(wrapper, gallery.querySelector('.gallery-row'));
-    let active = false;
-    let selected = 0;
-    let updateFrame = null;
-    let gesture = null;
-    let afterGesture = null;
-    let blockClickUntil = 0;
-
-    const positionOf = (figure) => figure.getBoundingClientRect().left
-      - track.getBoundingClientRect().left + track.scrollLeft;
-    const update = () => {
-      updateFrame = null;
-      if (!active || !track.clientWidth) return;
-      let closest = Infinity;
-      figures.forEach((figure, index) => {
-        const distance = Math.abs(positionOf(figure) - track.scrollLeft);
-        if (distance < closest) { closest = distance; selected = index; }
-      });
-      counter.textContent = `${String(selected + 1).padStart(2, '0')} / ${String(figures.length).padStart(2, '0')}`;
-      counter.setAttribute('aria-label', T.galleryPosition(selected + 1, figures.length));
-      previous.disabled = selected === 0;
-      next.disabled = selected === figures.length - 1;
-    };
-    const queueUpdate = () => {
-      if (updateFrame === null) updateFrame = window.requestAnimationFrame(update);
-    };
-    const goTo = (index, animate = true) => {
-      if (!active) return;
-      const target = Math.max(0, Math.min(figures.length - 1, index));
-      track.scrollTo({ left: positionOf(figures[target]), behavior: animate && !reducedMotion ? 'smooth' : 'auto' });
-      if (!animate || reducedMotion) update();
-    };
-    const setPhoneLayout = () => {
-      if (phoneGallery.matches === active) return;
-      active = phoneGallery.matches;
-      if (active) {
-        figures.forEach((figure) => { track.appendChild(figure); figure.classList.add('is-visible'); });
-        wrapper.hidden = false;
-        gallery.classList.add('is-mobile-gallery');
-        goTo(selected, false);
-        queueUpdate();
-      } else {
-        positions.forEach(({ figure, marker }) => marker.after(figure));
-        gallery.classList.remove('is-mobile-gallery');
-        wrapper.hidden = true;
-        gesture = null;
-        afterGesture = null;
-        blockClickUntil = 0;
-      }
-    };
-    previous.addEventListener('click', () => goTo(selected - 1));
-    next.addEventListener('click', () => goTo(selected + 1));
-    track.addEventListener('keydown', (event) => {
-      if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-        event.preventDefault();
-        goTo(selected + (event.key === 'ArrowLeft' ? -1 : 1));
-      }
-    });
-    track.addEventListener('scroll', () => {
-      const recent = gesture || (afterGesture && performance.now() < afterGesture.until ? afterGesture : null);
-      if (recent && Math.abs(track.scrollLeft - recent.left) > 8) blockClickUntil = performance.now() + 400;
-      queueUpdate();
-    }, { passive: true });
-    track.addEventListener('pointerdown', (event) => {
-      blockClickUntil = 0;
-      afterGesture = null;
-      gesture = event.pointerType === 'mouse' || !event.isPrimary ? null
-        : { id: event.pointerId, x: event.clientX, y: event.clientY, left: track.scrollLeft };
-    }, { passive: true });
-    const endGesture = (event) => {
-      if (!gesture || gesture.id !== event.pointerId) return;
-      const dx = event.clientX - gesture.x;
-      const dy = event.clientY - gesture.y;
-      if ((Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) || Math.abs(track.scrollLeft - gesture.left) > 8) {
-        blockClickUntil = performance.now() + 400;
-      }
-      afterGesture = { left: gesture.left, until: performance.now() + 500 };
-      gesture = null;
-    };
-    track.addEventListener('pointerup', endGesture, { passive: true });
-    track.addEventListener('pointercancel', endGesture, { passive: true });
-    track.addEventListener('click', (event) => {
-      if (event.detail !== 0 && performance.now() < blockClickUntil) {
-        blockClickUntil = 0;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      }
-    }, true);
-    window.addEventListener('resize', () => {
-      if (!active || !phoneGallery.matches) return;
-      goTo(selected, false);
-    }, { passive: true });
-    if (phoneGallery.addEventListener) phoneGallery.addEventListener('change', setPhoneLayout);
-    else phoneGallery.addListener(setPhoneLayout);
-    setPhoneLayout();
-  });
 
   // The project index. Categories are counted from the rows themselves, so the
   // numbers in the bar can never drift from what is on the page, and both the
