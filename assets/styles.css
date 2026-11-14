@@ -459,22 +459,23 @@ figure { margin: 0; }
   gap: clamp(28px, 4vw, 72px);
   align-items: start;
   border-top: 1px solid var(--line);
-  background: var(--ink);
+  background: #463C35;
   color: var(--paper);
+  animation: project-tones 12s steps(1, end) infinite;
 }
 
 .statement__text { max-width: 1080px; margin: 0; font-size: clamp(28px, 3.4vw, 54px); line-height: 1.12; letter-spacing: -.02em; }
 .statement .eyebrow { color: rgba(255,255,255,.72); }
-.statement em { color: #B7A796; font-style: normal; animation: project-tones 12s steps(1, end) infinite; }
+.statement em { color: inherit; font-style: normal; }
 @keyframes project-tones {
-  0%, 100% { color: #B7A796; }
-  12.5% { color: #BAA5A0; }
-  25% { color: #BDB09E; }
-  37.5% { color: #C7B391; }
-  50% { color: #B9BAA5; }
-  62.5% { color: #93A8C2; }
-  75% { color: #B2AEA1; }
-  87.5% { color: #C8BEAD; }
+  0%, 100% { background-color: #463C35; }
+  12.5% { background-color: #2B2026; }
+  25% { background-color: #494238; }
+  37.5% { background-color: #4E4B3A; }
+  50% { background-color: #45483D; }
+  62.5% { background-color: #29394E; }
+  75% { background-color: #514D43; }
+  87.5% { background-color: #554A40; }
 }
 
 .page-hero {
@@ -1255,7 +1256,7 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .statement em { animation: none; }
+  .statement { animation: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
   .js [data-reveal], .js .teaser, .js .project-row, .js .gallery-item { opacity: 1; transform: none; }
