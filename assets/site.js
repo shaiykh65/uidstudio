@@ -87,6 +87,7 @@
     body.classList.remove('is-leaving');
     body.classList.add('is-ready', 'is-settled');
     body.style.overflow = '';
+    doc.documentElement.classList.remove('is-lightbox-open');
     doc.querySelectorAll('[inert]').forEach((node) => { node.inert = false; });
     // Panels that were open when the page was left are put away too, so the
     // state on return always matches an unlocked page.
@@ -357,6 +358,7 @@
     const closeLightbox = () => {
       resetSwipe();
       lightbox.classList.remove('is-open');
+      doc.documentElement.classList.remove('is-lightbox-open');
       body.style.overflow = '';
       releaseBackground();
       if (lastFocus && doc.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
@@ -368,6 +370,7 @@
       lastFocus = trigger || null;
       show(index);
       lightbox.classList.add('is-open');
+      doc.documentElement.classList.add('is-lightbox-open');
       body.style.overflow = 'hidden';
       holdBackground();
       // The dialog is still visibility:hidden in this frame, so focus has to

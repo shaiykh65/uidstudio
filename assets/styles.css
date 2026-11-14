@@ -26,7 +26,9 @@ html {
 /* The phone menu is a full-screen sheet, so the page behind it must not scroll
    while it is open — on iOS the lock has to sit on the document, not the body. */
 html.is-menu-open,
-html.is-menu-open body { overflow: hidden; }
+html.is-menu-open body,
+html.is-lightbox-open,
+html.is-lightbox-open body { overflow: hidden; }
 
 body {
   min-width: 320px;
@@ -64,6 +66,9 @@ body[data-page="pow"] .fact dd { font-size: 13px; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { color: inherit; font: inherit; }
 button { cursor: pointer; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+input, select, textarea { min-width: 0; }
 img, svg { display: block; max-width: 100%; }
 figure { margin: 0; }
 
@@ -867,7 +872,7 @@ figure { margin: 0; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 10px; letter-spacing: .08em; }
 .email-draft { display: grid; gap: 12px; min-width: 0; }
 .email-draft[hidden] { display: none; }
-.email-draft input, .email-draft textarea { width: 100%; border: 1px solid var(--line); background: transparent; padding: 12px; font-size: 14px; }
+.email-draft input, .email-draft textarea { width: 100%; border: 1px solid var(--line); background: transparent; padding: 12px; font-size: 16px; }
 .email-draft button { justify-self: start; border: 0; border-bottom: 1px solid currentColor; background: transparent; padding: 6px 0; font-size: 13px; }
 .work-list > .project-row:first-child { padding-top: 24px; }
 .work-index { margin-top: 12px; }
@@ -1163,6 +1168,34 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .statement__text:lang(tr) { font-size: clamp(32px, 10vw, 52px); }
 }
 
+/* Touch laptops and tablets may keep the desktop layout while using fingers. */
+@media (any-pointer: coarse) {
+  .lang-switch__item, .site-nav a, .index-chip, .footer-column a,
+  .footer-bottom a, .email-draft button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .index-group__list { gap: 20px; }
+}
+
+/* Long translations must fit narrow columns without widening the page. */
+.home-hero__bottom > *, .section-head > *, .page-hero > *, .case-intro > *,
+.studio-grid > *, .contact-stage > *, .project-row > *, .process-step > *,
+.capability > *, .case-facts > * { min-width: 0; }
+h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
+
+/* Keep the viewer controls clear of cutouts and the changing browser toolbar. */
+.lightbox__close {
+  top: max(18px, env(safe-area-inset-top, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+}
+@supports (height: 100dvh) {
+  .lightbox img { max-height: 84dvh; }
+  @media (max-width: 640px), (max-height: 500px) {
+    .lightbox img { max-height: 70dvh; }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
