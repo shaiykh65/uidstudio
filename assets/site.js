@@ -27,9 +27,7 @@
       orders: { default: 'Curated order', newest: 'Newest first', oldest: 'Oldest first', az: 'Name (A–Z)', za: 'Name (Z–A)' },
       countOne: 'project',
       countMany: 'projects',
-      sortLocale: 'en',
-      sending: 'Sending…',
-      sendError: 'Your message could not be sent. Please try again or use the email link below.'
+      sortLocale: 'en'
     },
     tr: {
       menuOpen: 'Menüyü aç',
@@ -44,9 +42,7 @@
       orders: { default: 'Önerilen sıra', newest: 'Yeniden eskiye', oldest: 'Eskiden yeniye', az: 'Alfabetik (A–Z)', za: 'Alfabetik (Z–A)' },
       countOne: 'proje',
       countMany: 'proje',
-      sortLocale: 'tr',
-      sending: 'Gönderiliyor…',
-      sendError: 'Mesajınız gönderilemedi. Yeniden deneyebilir veya aşağıdaki e-posta bağlantısını kullanabilirsiniz.'
+      sortLocale: 'tr'
     }
   };
   const T = UI[LANG];
@@ -643,7 +639,7 @@
       if (sortSelect) sortSelect.value = sort;
 
       if (status) {
-        status.textContent = `${ordered.length} ${ordered.length === 1 ? T.countOne : T.countMany} · ${TYPE_WORDS[type]} · ${ORDER_WORDS[sort]}`;
+        status.textContent = `${ordered.length} ${ordered.length === 1 ? T.countOne : T.countMany} · ${TYPE_WORDS[type]}`;
       }
 
       // Keep the address shareable without adding history entries.
@@ -697,49 +693,71 @@
       const wantedType = params.get('type');
       const wantedSort = params.get('order');
       if (wantedType && owns(TYPE_WORDS, wantedType)) type = wantedType;
-      if (wantedSort && owns(ORDER_WORDS, wantedSort)) sort = wantedSort;
+      if (sortSelect && wantedSort && owns(ORDER_WORDS, wantedSort)) sort = wantedSort;
     } catch { /* no query string */ }
 
     apply();
   }
 
-  // Static HTML remains a normal Netlify Forms POST without JavaScript.
-  // Enhancement keeps the visitor's input intact if the request fails.
   const form = doc.querySelector('[data-inquiry]');
   if (form) {
-    const submit = form.querySelector('[type="submit"]');
-    const label = submit.querySelector('span');
-    const idleLabel = label.textContent;
     const status = form.querySelector('.form-status');
-    let sending = false;
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (sending) return;
-      sending = true;
-      submit.disabled = true;
-      form.setAttribute('aria-busy', 'true');
-      label.textContent = T.sending;
-      status.textContent = T.sending;
-      const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 15000);
+    const draft = form.querySelector('.email-draft');
+    const message = form.querySelector('#draft-message');
+    const recipient = form.querySelector('#draft-recipient');
+    const copyStatus = form.querySelector('[data-copy-status]');
+    const copy = async (field) => {
       try {
-        const response = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(new FormData(form)).toString(),
-          signal: controller.signal
-        });
-        if (!response.ok) throw new Error('Form request failed');
-        window.location.assign(form.action);
+        await navigator.clipboard.writeText(field.value);
+        copyStatus.textContent = LANG === 'tr' ? 'Kopyalandı.' : 'Copied.';
       } catch {
-        status.textContent = T.sendError;
-      } finally {
-        window.clearTimeout(timeout);
-        sending = false;
-        submit.disabled = false;
-        form.removeAttribute('aria-busy');
-        label.textContent = idleLabel;
+        field.focus();
+        field.select();
+        copyStatus.textContent = LANG === 'tr'
+          ? 'Metin seçildi. Kopyalamak için Ctrl+C veya cihazınızın Kopyala komutunu kullanın.'
+          : 'Text selected. Use Ctrl+C or your device’s Copy command.';
       }
+    };
+    form.querySelector('[data-copy-recipient]').addEventListener('click', () => copy(recipient));
+    form.querySelector('[data-copy-message]').addEventListener('click', () => copy(message));
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = ['name', 'email', 'type', 'timeline', 'brief'];
+      fields.forEach((name) => {
+        const field = form.elements.namedItem(name);
+        field.value = field.value.trim();
+      });
+      if (!form.reportValidity()) return;
+      const name = form.elements.namedItem('name').value;
+      const email = form.elements.namedItem('email').value;
+      const type = form.elements.namedItem('type').selectedOptions[0].textContent;
+      const timeline = form.elements.namedItem('timeline').value;
+      const brief = form.elements.namedItem('brief').value;
+      const subject = (LANG === 'tr' ? 'Yeni Proje Talebi — ' : 'New Project Inquiry — ') + type;
+      const lines = LANG === 'tr' ? [
+        'Merhaba,', '',
+        'Ben ' + name + '. ' + type + ' projesi için sizinle iletişime geçiyorum.', '',
+        'Projemiz için hedeflediğimiz tarih: ' + timeline + '.', '',
+        'Proje hakkında:', '', brief, '',
+        'Projemizi birlikte değerlendirmek ve olası bir iş birliği hakkında görüşmek isterim.', '',
+        'İyi çalışmalar,', name, email
+      ] : [
+        'Hello,', '',
+        'My name is ' + name + ', and I am reaching out regarding a ' + type + ' project.', '',
+        'Our target date is ' + timeline + '.', '',
+        'Project details:', '', brief, '',
+        'I would be happy to discuss the project and explore the possibility of working together.', '',
+        'Best regards,', name, email
+      ];
+      const bodyText = lines.join('\r\n');
+      message.value = subject + '\r\n\r\n' + bodyText;
+      draft.hidden = false;
+      copyStatus.textContent = '';
+      status.textContent = LANG === 'tr'
+        ? 'Taslağınız hazır. E-posta uygulamanız açılmazsa aşağıdaki metni ve alıcıyı kopyalayabilirsiniz.'
+        : 'Your draft is ready. If your email app does not open, copy the message and recipient below.';
+      window.location.href = 'mailto:umutidil@icloud.com?subject='
+        + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
     });
   }
 

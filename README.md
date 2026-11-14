@@ -79,18 +79,7 @@ host: `/work` serves `work.html` and `/tr/project-manisa` serves
 
 ## Publishing
 
-Upload the HTML files, `tr/`, `assets/` and `sitemap.xml`. The inquiry forms use
-Netlify Forms with separate static definitions (`contact-en`, `contact-tr`), a
-honeypot and a reply email field. JavaScript enhances the normal POST with
-pending and failure states; only an accepted response opens the localized
-confirmation page. The direct email link remains available if sending fails.
-
-In the Netlify project, enable **Forms → Enable form detection** before deploying
-these form definitions. Confirm both forms appear as active after the deploy.
-Set submission notifications separately if email alerts are wanted. A local
-static server cannot verify message delivery; no test messages are sent by the
-local checks. Other static hosts can serve the portfolio but require their own
-form backend.
+Upload the HTML files, `tr/`, `assets/` and `sitemap.xml`. The inquiry form validates the fields and opens a localized email draft through `mailto:`. The visitor reviews and sends it in their email application. A recipient and message copy fallback is provided. No form backend is required.
 
 The Powered by Netlify badge is a hosting setting, not part of these source
 files. It can be disabled in **Project configuration → General → Powered by
