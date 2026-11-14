@@ -44,14 +44,14 @@ body {
 }
 
 /* Project grounds: client-selected colours with contrasting text and captions. */
-body[data-page="pow"] { --paper: #8E2631; --paper-deep: #721e27; --ink: #fff9f5; --muted: #f6eeea; --line: rgba(255,249,245,.28); }
-body[data-page="iiff"] { --paper: #beb78c; --paper-deep: #b2a86a; --ink: #1a1914; --muted: #424033; --line: rgba(26,25,20,.20); }
-body[data-page="mobiliyum"] { --paper: #9F8476; --paper-deep: #876e61; --ink: #1a1614; --muted: #51463e; --line: rgba(26,22,20,.20); }
-body[data-page="manisa"] { --paper: #B0A999; --paper-deep: #9b9485; --ink: #201e1a; --muted: #403c33; --line: rgba(32,30,26,.25); }
-body[data-page="wave"] { --paper: #435770; --paper-deep: #35465c; --ink: #f7f9fc; --muted: #dce5f0; --line: rgba(247,249,252,.27); }
-body[data-page="masaa"] { --paper: #cfcac0; --paper-deep: #bdb4a5; --ink: #1a1814; --muted: #544c40; --line: rgba(26,24,20,.20); }
-body[data-page="datca"] { --paper: #836953; --paper-deep: #705944; --ink: #fff9f3; --muted: #fbf3eb; --line: rgba(255,249,243,.27); }
-body[data-page="renders"] { --paper: #745a4e; --paper-deep: #60493e; --ink: #fdf7f9; --muted: #e8e1de; --line: rgba(253,247,249,.26); }
+body[data-page="pow"] { --paper: #742C38; --paper-deep: #642630; --ink: #F7F2E9; --muted: #E7DAD4; --line: rgba(247,242,233,.28); }
+body[data-page="iiff"] { --paper: #463C35; --paper-deep: #3C342E; --ink: #F7F2E9; --muted: #E2DCD3; --line: rgba(247,242,233,.28); }
+body[data-page="mobiliyum"] { --paper: #BDB09E; --paper-deep: #A39788; --ink: #211F1B; --muted: #34302B; --line: rgba(33,31,27,.28); }
+body[data-page="manisa"] { --paper: #969481; --paper-deep: #817F6F; --ink: #211F1B; --muted: #211F1B; --line: rgba(33,31,27,.28); }
+body[data-page="wave"] { --paper: #29394E; --paper-deep: #233143; --ink: #F7F2E9; --muted: #DEDCD6; --line: rgba(247,242,233,.28); }
+body[data-page="masaa"] { --paper: #706B5D; --paper-deep: #605C50; --ink: #F7F2E9; --muted: #F7F2E9; --line: rgba(247,242,233,.28); }
+body[data-page="datca"] { --paper: #615D48; --paper-deep: #53503E; --ink: #F7F2E9; --muted: #E5E0D6; --line: rgba(247,242,233,.28); }
+body[data-page="renders"] { --paper: #78695B; --paper-deep: #675A4E; --ink: #F7F2E9; --muted: #F7F2E9; --line: rgba(247,242,233,.28); }
 
 /* POW keeps its copy a touch heavier than the other chapters, since the store
    was written about rather than captioned. */
