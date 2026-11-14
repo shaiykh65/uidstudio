@@ -43,6 +43,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Shared Pale Sage ground for the overview and project index. */
+body[data-page="home"],
+body[data-page="work"] { --paper: #D4D5CB; }
+
 /* Project grounds: client-selected colours with contrasting text and captions. */
 body[data-page="pow"] { --paper: #2B2026; --paper-deep: #251C21; --ink: #F7F2E9; --muted: #DFD9D2; --line: rgba(247,242,233,.28); }
 body[data-page="iiff"] { --paper: #463C35; --paper-deep: #3C342E; --ink: #F7F2E9; --muted: #E2DCD3; --line: rgba(247,242,233,.28); }
