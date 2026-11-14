@@ -46,7 +46,7 @@ body {
 /* Project grounds: client-selected colours with contrasting text and captions. */
 body[data-page="pow"] { --paper: #8E2631; --paper-deep: #721e27; --ink: #fff9f5; --muted: #f6eeea; --line: rgba(255,249,245,.28); }
 body[data-page="iiff"] { --paper: #beb78c; --paper-deep: #b2a86a; --ink: #1a1914; --muted: #424033; --line: rgba(26,25,20,.20); }
-body[data-page="mobiliyum"] { --paper: #BCA89D; --paper-deep: #a99082; --ink: #1a1614; --muted: #51463e; --line: rgba(26,22,20,.20); }
+body[data-page="mobiliyum"] { --paper: #9F8476; --paper-deep: #876e61; --ink: #1a1614; --muted: #51463e; --line: rgba(26,22,20,.20); }
 body[data-page="manisa"] { --paper: #B0A999; --paper-deep: #9b9485; --ink: #201e1a; --muted: #403c33; --line: rgba(32,30,26,.25); }
 body[data-page="wave"] { --paper: #435770; --paper-deep: #35465c; --ink: #f7f9fc; --muted: #dce5f0; --line: rgba(247,249,252,.27); }
 body[data-page="masaa"] { --paper: #cfcac0; --paper-deep: #bdb4a5; --ink: #1a1814; --muted: #544c40; --line: rgba(26,24,20,.20); }
