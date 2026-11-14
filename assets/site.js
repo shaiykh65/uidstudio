@@ -43,6 +43,22 @@
   };
   const T = UI[LANG];
 
+  const portraitCovers = window.matchMedia('(max-width: 900px) and (orientation: portrait)');
+  const updateCoverDescriptions = () => {
+    doc.querySelectorAll('.cover-picture img').forEach((image) => {
+      const description = portraitCovers.matches ? image.dataset.portraitAlt : image.dataset.wideAlt;
+      if (image.classList.contains('home-hero__slide')) {
+        image.dataset.alt = description;
+        image.alt = image.classList.contains('is-active') ? description : '';
+      } else {
+        image.alt = description;
+      }
+    });
+  };
+  updateCoverDescriptions();
+  if (portraitCovers.addEventListener) portraitCovers.addEventListener('change', updateCoverDescriptions);
+  else if (portraitCovers.addListener) portraitCovers.addListener(updateCoverDescriptions);
+
   // The language links carry whatever state the page has: the project index
   // keeps its filter and order in the address, so switching language must not
   // drop the view the visitor is looking at. Read at the moment of the click,
@@ -219,7 +235,11 @@
     // never reach.
     const loadHeroSlide = (index) => {
       const slide = heroSlides[index];
-      if (slide && !slide.hasAttribute('src') && slide.dataset.src) slide.src = slide.dataset.src;
+      if (slide && !slide.hasAttribute('src') && slide.dataset.src) {
+        const source = slide.parentElement.querySelector('source[data-srcset]');
+        if (source) source.srcset = source.dataset.srcset;
+        slide.src = slide.dataset.src;
+      }
     };
 
     const startHero = () => {
