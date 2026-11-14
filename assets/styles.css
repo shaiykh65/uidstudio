@@ -448,8 +448,8 @@ figure { margin: 0; }
 
 .statement {
   display: grid;
-  min-height: 64vh;
-  padding: clamp(70px, 10vw, 150px) var(--gutter);
+  min-height: 32vh;
+  padding: clamp(35px, 5vw, 75px) var(--gutter);
   grid-template-columns: 1fr 2.2fr;
   gap: clamp(28px, 4vw, 72px);
   align-items: start;
@@ -458,7 +458,7 @@ figure { margin: 0; }
   color: var(--paper);
 }
 
-.statement__text { max-width: 1080px; margin: 0; font-size: clamp(38px, 6.5vw, 106px); line-height: 1.12; letter-spacing: -.02em; }
+.statement__text { max-width: 1080px; margin: 0; font-size: clamp(28px, 3.4vw, 54px); line-height: 1.12; letter-spacing: -.02em; }
 .statement .eyebrow { color: rgba(255,255,255,.72); }
 .statement em { color: #c8a98f; font-style: normal; }
 
@@ -661,6 +661,18 @@ figure { margin: 0; }
    The heading is a single rule above the set, like a caption line in a drawing
    set. */
 .case-drawings { padding: 0 var(--gutter) clamp(80px, 11vw, 150px); }
+.render-group-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.render-group-heading:not(:first-child) { margin-top: clamp(24px, 4vw, 56px); }
+.render-group-heading h2 { margin: 0; font-size: 16px; font-weight: 520; letter-spacing: .04em; }
+.render-group-heading p { margin: 0; color: var(--muted); font-size: 12px; }
 
 .case-drawings__head {
   display: grid;
@@ -865,6 +877,22 @@ body[data-page="masaa"] .case-drawings__grid .gallery-item img { mix-blend-mode:
 .field input:focus,
 .field select:focus,
 .field textarea:focus { border-color: var(--ink); }
+/* Keep saved browser suggestions on the same paper ground as typed fields. */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus,
+.field textarea:-webkit-autofill,
+.field select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--paper) inset !important;
+  box-shadow: 0 0 0 1000px var(--paper) inset !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  caret-color: var(--ink);
+}
+.field input:autofill, .field textarea:autofill, .field select:autofill {
+  background-color: var(--paper) !important;
+  box-shadow: 0 0 0 1000px var(--paper) inset !important;
+  color: var(--ink) !important;
+}
 .inquiry__submit { display: flex; min-height: 52px; padding: 16px 20px; gap: 20px; align-items: center; justify-content: space-between; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; transition: background 220ms ease, color 220ms ease; }
 .inquiry__submit:hover { background: transparent; color: var(--ink); }
 .form-status { min-height: 24px; margin: 0; color: var(--muted); font-size: 14px; }
@@ -1118,8 +1146,8 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   .display--page, .display--case { font-size: clamp(52px, 17vw, 84px); }
   .project-teasers { display: block; }
   .teaser, .teaser--span-4, .teaser--span-5, .teaser--span-7, .teaser--span-8 { margin-bottom: 52px; padding-top: 0; }
-  .statement { min-height: 70vh; grid-template-columns: 1fr; gap: 70px; }
-  .statement__text { font-size: clamp(36px, 12vw, 60px); }
+  .statement { min-height: 35vh; grid-template-columns: 1fr; gap: 24px; }
+  .statement__text { font-size: clamp(28px, 8vw, 40px); }
   /* On a phone the cover leads the row: the work index reads as pictures first,
      with the number, title and note acting as the caption underneath. */
   .project-row { display: flex; min-height: auto; flex-direction: column; gap: 0; }
@@ -1169,12 +1197,12 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 .display--page:lang(tr), .display--case:lang(tr) { font-size: clamp(43px, 7vw, 108px); }
 .work-page-hero:lang(tr) .display { font-size: clamp(38px, 5.4vw, 74px); }
 .contact-copy:lang(tr) h1 { font-size: clamp(40px, 5.7vw, 86px); }
-.statement__text:lang(tr) { font-size: clamp(32px, 5.6vw, 88px); }
+.statement__text:lang(tr) { font-size: clamp(28px, 3.2vw, 50px); }
 
 @media (max-width: 640px) {
   .home-hero__bottom:lang(tr) .display,
   .display--page:lang(tr), .display--case:lang(tr) { font-size: clamp(42px, 13vw, 72px); }
-  .statement__text:lang(tr) { font-size: clamp(32px, 10vw, 52px); }
+  .statement__text:lang(tr) { font-size: clamp(26px, 7.6vw, 36px); }
 }
 
 /* Touch laptops and tablets may keep the desktop layout while using fingers. */
