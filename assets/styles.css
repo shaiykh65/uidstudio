@@ -984,7 +984,7 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
   padding: clamp(16px, 3vw, 46px);
   place-items: center;
   visibility: hidden;
-  background: rgba(13,13,12,.96);
+  background: var(--paper);
   opacity: 0;
   transition: opacity 300ms ease, visibility 0s linear 300ms;
 }
@@ -995,12 +995,12 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 .lightbox.is-open { visibility: visible; opacity: 1; transition: opacity 300ms ease, visibility 0s; }
 .lightbox img { max-width: 94vw; max-height: 89vh; object-fit: contain; transform: scale(.97); transition: transform 500ms var(--ease); }
 .lightbox.is-open img { transform: scale(1); }
-.lightbox__close { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: none; color: #fff; font-size: 20px; }
-.lightbox__caption { position: absolute; bottom: 14px; color: rgba(255,255,255,.64); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+.lightbox__close { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 20px; }
+.lightbox__caption { position: absolute; right: var(--gutter); bottom: 14px; left: var(--gutter); color: var(--muted); text-align: center; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
 /* Paging arrows. Absolutely positioned, so they sit above the photograph
    whatever the frame's size; they only shrink a little on phones. */
-.lightbox__nav { position: absolute; z-index: 1; top: 50%; width: 54px; height: 54px; padding: 0; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(13,13,12,.5); color: #fff; font-size: 24px; line-height: 1; transform: translateY(-50%); transition: border-color 220ms ease, background 220ms ease; }
-.lightbox__nav:hover, .lightbox__nav:focus-visible { border-color: rgba(255,255,255,.8); background: rgba(13,13,12,.9); }
+.lightbox__nav { position: absolute; z-index: 1; top: 50%; width: 54px; height: 54px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 24px; line-height: 1; transform: translateY(-50%); transition: border-color 220ms ease, background 220ms ease; }
+.lightbox__nav:hover, .lightbox__nav:focus-visible { border-color: var(--ink); background: var(--paper-deep); }
 .lightbox__nav--prev { left: clamp(8px, 2vw, 26px); }
 .lightbox__nav--next { right: clamp(8px, 2vw, 26px); }
 
@@ -1192,6 +1192,11 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
     .lightbox img { max-height: 70dvh; }
   }
 }
+@media (max-width: 900px) and (orientation: portrait) {
+  body[data-page="renders"]:lang(tr) .display--case { font-size: clamp(26px, 8.4vw, 64px); }
+  body[data-page="renders"]:lang(tr) .display--case .word > span { white-space: nowrap; overflow-wrap: normal; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
