@@ -43,6 +43,61 @@
   };
   const T = UI[LANG];
 
+  // Appearance preference is shared by every project and both languages.
+  const themeRoot = doc.documentElement;
+  const themeKey = 'uidstudio.appearance';
+  const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+  const readTheme = () => {
+    try { const v = localStorage.getItem(themeKey); return /^(day|night)$/.test(v || '') ? v : null; }
+    catch (_) { return null; }
+  };
+  let chosenTheme = readTheme();
+  let themeTimer;
+  const themeTail = doc.querySelector('.header-tail');
+  const themeButton = doc.createElement('button');
+  themeButton.type = 'button';
+  themeButton.className = 'theme-toggle';
+  themeButton.innerHTML = '<svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg><svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.1A9 9 0 0 1 8.9 3.2a9.1 9.1 0 1 0 11.9 11.9Z"/></svg>';
+  if (themeTail) themeTail.appendChild(themeButton);
+  const applyTheme = (theme, animate) => {
+    if (animate && !reducedMotion) {
+      clearTimeout(themeTimer);
+      themeRoot.classList.add('is-theme-changing');
+      themeTimer = setTimeout(() => themeRoot.classList.remove('is-theme-changing'), 480);
+    }
+    themeRoot.dataset.theme = theme;
+    const night = theme === 'night';
+    const label = LANG === 'tr' ? 'Gece modu' : 'Night mode';
+    themeButton.setAttribute('aria-label', label);
+    themeButton.setAttribute('aria-pressed', String(night));
+    themeButton.title = LANG === 'tr' ? (night ? 'Gündüz moduna geç' : 'Gece moduna geç') : (night ? 'Switch to day mode' : 'Switch to night mode');
+    const meta = doc.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = getComputedStyle(body).getPropertyValue('--paper').trim();
+  };
+  const preferredTheme = () => chosenTheme || (themeMedia.matches ? 'night' : 'day');
+  applyTheme(preferredTheme(), false);
+  themeButton.addEventListener('click', () => {
+    chosenTheme = themeRoot.dataset.theme === 'night' ? 'day' : 'night';
+    try { localStorage.setItem(themeKey, chosenTheme); } catch (_) {}
+    applyTheme(chosenTheme, true);
+  });
+  const onSystemTheme = () => { if (!chosenTheme) applyTheme(preferredTheme(), true); };
+  if (themeMedia.addEventListener) themeMedia.addEventListener('change', onSystemTheme);
+  else if (themeMedia.addListener) themeMedia.addListener(onSystemTheme);
+  window.addEventListener('storage', (event) => {
+    if (event.key === themeKey || event.key === null) {
+      chosenTheme = readTheme();
+      applyTheme(preferredTheme(), true);
+    }
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      chosenTheme = readTheme() || chosenTheme;
+      applyTheme(preferredTheme(), false);
+    }
+  });
+
+
   const portraitCovers = window.matchMedia('(max-width: 900px) and (orientation: portrait)');
   const updateCoverDescriptions = () => {
     doc.querySelectorAll('.cover-picture img').forEach((image) => {
