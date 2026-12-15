@@ -1263,55 +1263,61 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 }
 
 
-/* UID Studio — Day / Night. Material-led grounds, not image filters.
-   Each project keeps its own chromatic identity in both appearances. */
+/* UID Studio — Day / Night, revision 02.
+   DAY is the exact original palette above, including the project-specific
+   ink, grounds, drawing sheets and statement animation. NIGHT uses restrained
+   material undertones on near-neutral, low-luminance gallery surfaces.
+   References: Josef Albers, Interaction of Color; Apple HIG Dark Mode;
+   Google Material dark theme; WCAG 2.2 SC 1.4.3. */
 :root[data-theme="day"] { color-scheme: light; }
 :root[data-theme="night"] {
   color-scheme: dark;
-  --paper: #242621;
-  --paper-deep: #1C1E1A;
-  --ink: #F1EEE5;
-  --muted: #BBBAB0;
-  --line: rgba(241,238,229,.22);
+  --paper: #1B1D1C;
+  --paper-deep: #282A27;
+  --ink: #EEEAE2;
+  --muted: #C4C1B7;
+  --line: rgba(238,234,226,.22);
 }
-:root[data-theme="day"] body[data-page="home"],
-:root[data-theme="day"] body[data-page="work"] { --paper: #D4D5CB; --paper-deep: #C5C7BC; }
-:root[data-theme="day"] body[data-page="pow"] { --paper: #DED4D7; --paper-deep: #CFC2C7; }
-:root[data-theme="day"] body[data-page="iiff"] { --paper: #DAD0C4; --paper-deep: #C8BCAF; }
-:root[data-theme="day"] body[data-page="mobiliyum"] { --paper: #D8CCBC; --paper-deep: #C8BBAA; }
-:root[data-theme="day"] body[data-page="manisa"] { --paper: #D3D2C2; --paper-deep: #C0BFAE; }
-:root[data-theme="day"] body[data-page="wave"] { --paper: #D3DAE0; --paper-deep: #C0CAD3; }
-:root[data-theme="day"] body[data-page="masaa"] { --paper: #D9D4C8; --paper-deep: #C7C0B1; }
-:root[data-theme="day"] body[data-page="datca"] { --paper: #DCD8C7; --paper-deep: #C9C4AF; }
-:root[data-theme="day"] body[data-page="renders"] { --paper: #DDD2C6; --paper-deep: #CBBEB0; }
-:root[data-theme="day"] body:is([data-page="pow"],[data-page="iiff"],[data-page="mobiliyum"],[data-page="manisa"],[data-page="wave"],[data-page="masaa"],[data-page="datca"],[data-page="renders"]) {
-  --ink: #272521;
-  --muted: #514D46;
-  --line: rgba(39,37,33,.23);
-}
-:root[data-theme="night"] body[data-page="home"],
-:root[data-theme="night"] body[data-page="work"] { --paper: #242821; --paper-deep: #1B201A; }
-:root[data-theme="night"] body[data-page="pow"] { --paper: #2B2026; --paper-deep: #21191E; }
-:root[data-theme="night"] body[data-page="iiff"] { --paper: #352D28; --paper-deep: #29231F; }
-:root[data-theme="night"] body[data-page="mobiliyum"] { --paper: #363028; --paper-deep: #2B2620; }
-:root[data-theme="night"] body[data-page="manisa"] { --paper: #323329; --paper-deep: #27291F; }
-:root[data-theme="night"] body[data-page="wave"] { --paper: #29394E; --paper-deep: #233143; }
-:root[data-theme="night"] body[data-page="masaa"] { --paper: #363329; --paper-deep: #2B281F; }
-:root[data-theme="night"] body[data-page="datca"] { --paper: #363529; --paper-deep: #2A2A21; }
-:root[data-theme="night"] body[data-page="renders"] { --paper: #3A3029; --paper-deep: #2D2620; }
+:root[data-theme="night"] body[data-page="home"] { --paper: #191E1B; --paper-deep: #242A25; }
+:root[data-theme="night"] body[data-page="work"] { --paper: #191E1B; --paper-deep: #242A25; }
+:root[data-theme="night"] body[data-page="pow"] { --paper: #1B151B; --paper-deep: #282027; }
+:root[data-theme="night"] body[data-page="iiff"] { --paper: #211B18; --paper-deep: #2E2621; }
+:root[data-theme="night"] body[data-page="mobiliyum"] { --paper: #211E1B; --paper-deep: #2F2A24; }
+:root[data-theme="night"] body[data-page="manisa"] { --paper: #1D211B; --paper-deep: #292E24; }
+:root[data-theme="night"] body[data-page="wave"] { --paper: #161E29; --paper-deep: #202B39; }
+:root[data-theme="night"] body[data-page="masaa"] { --paper: #22211C; --paper-deep: #2F2D25; }
+:root[data-theme="night"] body[data-page="datca"] { --paper: #20221B; --paper-deep: #2C2F24; }
+:root[data-theme="night"] body[data-page="renders"] { --paper: #231D1A; --paper-deep: #302722; }
 :root[data-theme="night"] body:is([data-page="pow"],[data-page="iiff"],[data-page="mobiliyum"],[data-page="manisa"],[data-page="wave"],[data-page="masaa"],[data-page="datca"],[data-page="renders"]) {
-  --ink: #F1EEE5;
-  --muted: #C4BFB4;
-  --line: rgba(241,238,229,.22);
+  --ink: #EEEAE2;
+  --muted: #C4C1B7;
+  --line: rgba(238,234,226,.22);
 }
-/* The existing animated statement is always dark. White technical drawings
-   stay white; transparent light-line sketches retain their original grounds. */
-.statement { color: #F1EEE5; }
-:root[data-theme="day"] body[data-page="wave"] .case-drawings__grid > .gallery-item,
-:root[data-theme="day"] body[data-page="wave"] .gallery-item--sketch { background: #29394E; }
-:root[data-theme="day"] body[data-page="masaa"] .case-drawings__grid > .gallery-item { background: #706B5D; }
-:root[data-theme="night"] select option { background: var(--paper); color: var(--ink); }
-:root[data-theme="night"] .transition-screen span { background: #1C1E1A; }
+/* No recoloring, inversion or dimming of photography or white drawing
+   sheets. The existing light-line Wave and Masaa drawings retain their
+   project ground. */
+:root[data-theme="night"] .statement {
+  color: var(--ink);
+  background: #211B18;
+  animation-name: nocturnal-project-tones;
+}
+@keyframes nocturnal-project-tones {
+  0%, 100% { background-color: #211B18; }
+  12.5% { background-color: #1B151B; }
+  25% { background-color: #211E1B; }
+  37.5% { background-color: #20221B; }
+  50% { background-color: #1D211B; }
+  62.5% { background-color: #161E29; }
+  75% { background-color: #22211C; }
+  87.5% { background-color: #231D1A; }
+}
+:root[data-theme="night"] select option { background: var(--paper-deep); color: var(--ink); }
+:root[data-theme="night"] .transition-screen span { background: #171917; }
+:root[data-theme="night"] .next-project:hover { background: var(--paper-deep); color: var(--ink); }
+:root[data-theme="night"] .next-project:hover .eyebrow { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="night"] .statement { animation: none; }
+}
 
 /* A discreet architectural line icon, separated from the language selector. */
 .header-tail { gap: clamp(8px, 1.2vw, 18px); }
