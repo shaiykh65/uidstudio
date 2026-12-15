@@ -1263,55 +1263,47 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 }
 
 
-/* UID Studio — Day / Night, revision 03: Bitter Chocolate.
-   Day retains the original project palettes above, unchanged.
-   Night uses a dark cacao studio ground with low-value variations of each
-   project's original hue: plum, walnut, taupe, olive, blue, bronze and umber.
-   Raised surfaces are subtly lighter; photographs retain their native colors. */
+/* UID Studio — Day / Night, revision 04: Black Cacao.
+   The studio's night ground is an almost-black, warm bitter chocolate.
+   Case studies keep distinct material undertones. Three originally dark
+   day chapters are lifted slightly for a clearer change of atmosphere.
+   Photography and technical drawings retain their native colors. */
 :root[data-theme="day"] { color-scheme: light; }
+:root[data-theme="day"] body[data-page="pow"] { --paper: #4B3742; --paper-deep: #42303A; --ink: #F7F2E9; --muted: #E2D7DC; --line: rgba(240,233,221,.24); }
+:root[data-theme="day"] body[data-page="iiff"] { --paper: #584A40; --paper-deep: #4D4037; --ink: #F7F2E9; --muted: #E7DDD3; --line: rgba(240,233,221,.24); }
+:root[data-theme="day"] body[data-page="wave"] { --paper: #3B4D63; --paper-deep: #324357; --ink: #F7F2E9; --muted: #E1E5EB; --line: rgba(240,233,221,.24); }
 :root[data-theme="night"] {
   color-scheme: dark;
-  --paper: #2B1D16;
-  --paper-deep: #38271E;
-  --ink: #F0E9DD;
-  --muted: #D2C5B5;
-  --line: rgba(240,233,221,.22);
+  --paper: #170F0C; --paper-deep: #241A15; --ink: #F0E9DD; --muted: #CDBFAF; --line: rgba(240,233,221,.24);
 }
-:root[data-theme="night"] body[data-page="home"] { --paper: #2B1D16; --paper-deep: #38271E; }
-:root[data-theme="night"] body[data-page="work"] { --paper: #2B1D16; --paper-deep: #38271E; }
-:root[data-theme="night"] body[data-page="pow"] { --paper: #21151D; --paper-deep: #2D1F28; }
-:root[data-theme="night"] body[data-page="iiff"] { --paper: #2C211B; --paper-deep: #382B23; }
-:root[data-theme="night"] body[data-page="mobiliyum"] { --paper: #30271E; --paper-deep: #3D3328; }
-:root[data-theme="night"] body[data-page="manisa"] { --paper: #29291F; --paper-deep: #353529; }
-:root[data-theme="night"] body[data-page="wave"] { --paper: #19222F; --paper-deep: #253142; }
-:root[data-theme="night"] body[data-page="masaa"] { --paper: #29261F; --paper-deep: #363229; }
-:root[data-theme="night"] body[data-page="datca"] { --paper: #28261B; --paper-deep: #353221; }
-:root[data-theme="night"] body[data-page="renders"] { --paper: #30231C; --paper-deep: #3D2D24; }
-:root[data-theme="night"] body:is([data-page="pow"],[data-page="iiff"],[data-page="mobiliyum"],[data-page="manisa"],[data-page="wave"],[data-page="masaa"],[data-page="datca"],[data-page="renders"]) {
-  --ink: #F0E9DD;
-  --muted: #D2C5B5;
-  --line: rgba(240,233,221,.22);
-}
-/* The night statement breathes through the same chapter grounds as the
-   case studies. No recoloring, inversion or dimming of photography or
-   white drawing sheets. */
+:root[data-theme="night"] body[data-page="home"] { --paper: #170F0C; --paper-deep: #241A15; --ink: #F0E9DD; --muted: #CDBFAF; --line: rgba(240,233,221,.24); }
+:root[data-theme="night"] body[data-page="work"] { --paper: #170F0C; --paper-deep: #241A15; --ink: #F0E9DD; --muted: #CDBFAF; --line: rgba(240,233,221,.24); }
+:root[data-theme="night"] body[data-page="pow"] { --paper: #1B1118; --paper-deep: #281C24; --ink: #F2E8ED; --muted: #D3C1CC; --line: rgba(240,233,221,.24); }
+:root[data-theme="night"] body[data-page="iiff"] { --paper: #231913; --paper-deep: #30231B; --ink: #F0E9DD; --muted: #CDBFAF; --line: rgba(240,233,221,.24); }
+:root[data-theme="night"] body[data-page="mobiliyum"] { --paper: #30271E; --paper-deep: #3D3328; --ink: #F0E9DD; --muted: #CDBFAF; --line: rgba(240,233,221,.24); }
+:root[data-theme="night"] body[data-page="manisa"] { --paper: #494744; --paper-deep: #504D49; --ink: #F1EFEB; --muted: #DDDAD4; --line: rgba(240,233,221,.24); }
+:root[data-theme="night"] body[data-page="wave"] { --paper: #111925; --paper-deep: #1B2736; --ink: #E7ECF2; --muted: #C3CDD8; --line: rgba(240,233,221,.24); }
+:root[data-theme="night"] body[data-page="masaa"] { --paper: #3B322A; --paper-deep: #473C32; --ink: #F2E8DA; --muted: #D9CBBB; --line: rgba(240,233,221,.24); }
+:root[data-theme="night"] body[data-page="datca"] { --paper: #20251A; --paper-deep: #2C3124; --ink: #F0EEE2; --muted: #D0D2BE; --line: rgba(240,233,221,.24); }
+:root[data-theme="night"] body[data-page="renders"] { --paper: #221813; --paper-deep: #2D221B; --ink: #F0E9DD; --muted: #CDBFAF; --line: rgba(240,233,221,.24); }
+/* Match the statement animation to the night case-study palette. */
 :root[data-theme="night"] .statement {
   color: var(--ink);
-  background: #2C211B;
+  background: #231913;
   animation-name: nocturnal-project-tones;
 }
 @keyframes nocturnal-project-tones {
-  0%, 100% { background-color: #2C211B; }
-  12.5% { background-color: #21151D; }
+  0%, 100% { background-color: #231913; }
+  12.5% { background-color: #1B1118; }
   25% { background-color: #30271E; }
-  37.5% { background-color: #28261B; }
-  50% { background-color: #29291F; }
-  62.5% { background-color: #19222F; }
-  75% { background-color: #29261F; }
-  87.5% { background-color: #30231C; }
+  37.5% { background-color: #20251A; }
+  50% { background-color: #494744; }
+  62.5% { background-color: #111925; }
+  75% { background-color: #3B322A; }
+  87.5% { background-color: #221813; }
 }
 :root[data-theme="night"] select option { background: var(--paper-deep); color: var(--ink); }
-:root[data-theme="night"] .transition-screen span { background: #211610; }
+:root[data-theme="night"] .transition-screen span { background: #120C09; }
 :root[data-theme="night"] .next-project:hover { background: var(--paper-deep); color: var(--ink); }
 :root[data-theme="night"] .next-project:hover .eyebrow { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
