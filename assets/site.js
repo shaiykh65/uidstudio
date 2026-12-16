@@ -321,9 +321,11 @@
       const chosen=load(opening);
       try{await chosen.decode();}catch(_){}
       if(chosen.naturalWidth)show(chosen);
+      heroMedia.classList.add('uid-opening-ready');
       pending=load(next());busy=false;schedule();
     }
     busy=true;initialise();
+    setTimeout(()=>heroMedia.classList.add('uid-opening-ready'),2500);
     doc.addEventListener('visibilitychange',()=>{if(allowed())schedule();else stop();});
     const heroSection=heroMedia.closest('.home-hero');
     if(heroSection&&'IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(allowed()&&!busy)schedule();else stop();},{threshold:.15}).observe(heroSection);
@@ -689,8 +691,11 @@
   const items=[];
   const sync=i=>{
     const active=i.visible&&!document.hidden&&!motion.matches&&(!i.hero||i.image.classList.contains('is-active'));
-    i.image.classList.toggle('is-motion-running',active);
+    clearTimeout(i.exitTimer);
     i.light.classList.toggle('is-motion-running',active);
+    if(active){i.image.classList.add('is-motion-running');}
+    else if(i.hero&&!i.image.classList.contains('is-active')){i.exitTimer=setTimeout(()=>{if(!i.image.classList.contains('is-active'))i.image.classList.remove('is-motion-running');},600);}
+    else i.image.classList.remove('is-motion-running');
   };
   const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
     entries.forEach(e=>items.filter(i=>i.container===e.target).forEach(i=>{i.visible=e.isIntersecting;sync(i);}));
