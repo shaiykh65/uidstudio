@@ -264,6 +264,8 @@
   const heroSlides = heroMedia ? Array.from(heroMedia.querySelectorAll('.home-hero__slide')) : [];
   if (heroSlides.length > 1) {
     const HERO_INTERVAL = 2500;
+    const motionCover = slide => /\/(manisa|iiff|pow|datca|mobiliyum|renders)-portrait-cover\.webp/.test(slide.parentElement.querySelector('source')?.getAttribute('srcset') || slide.parentElement.querySelector('source')?.getAttribute('data-srcset') || '');
+    if (motionCover(heroSlides[0])) heroSlides[0].dataset.motionHoldUntil = String(performance.now() + 12000);
     let heroIndex = 0;
     let heroTimer = null;
 
@@ -276,6 +278,7 @@
         slide.alt = active ? (slide.dataset.alt || '') : '';
       });
       heroIndex = next;
+      if (motionCover(heroSlides[next])) heroSlides[next].dataset.motionHoldUntil = String(performance.now() + 12000);
     };
 
     const stopHero = () => {
@@ -690,7 +693,8 @@
   });
 })();
 
-/* UID motion covers: progressive enhancement for the Black Cacao site. */
+
+/* UID motion covers — video-first, cinematic still fallback. */
 (() => {
   'use strict';
   const covers = {manisa:'manisa-showroom-cover.mp4',iiff:'iiff-cover.mp4',pow:'pow-cover.mp4',datca:'datca-cover.mp4',mobiliyum:'mobiliyum-cover.mp4',renders:'selected-renders-cover.mp4'};
@@ -699,78 +703,67 @@
   const items = [];
   const availability = new Map();
   const checkVideo = url => {
-    if (!availability.has(url)) availability.set(url, fetch(url, {method:'HEAD', cache:'no-store'}).then(response => response.ok && /^(video\/mp4|application\/octet-stream)/i.test(response.headers.get('content-type') || '')).catch(() => false));
+    if (!availability.has(url)) availability.set(url,fetch(url,{method:'HEAD',cache:'no-store'}).then(r=>r.ok && /^(video\/mp4|application\/octet-stream)/i.test(r.headers.get('content-type')||'')).catch(()=>false));
     return availability.get(url);
   };
-  const eligible = item => item.visible && !document.hidden && !motion.matches &&
-    (!item.hero || item.image.classList.contains('is-active')) && !item.failed;
-  function stop(item) {
-    item.video.pause();
-    item.video.classList.remove('is-playing');
-    if (item.hero) delete item.image.dataset.motionHoldUntil;
-    item.held = false;
+  const eligible = i => i.visible && !document.hidden && !motion.matches && (!i.hero || i.image.classList.contains('is-active'));
+  function fallback(i) {
+    i.picture.classList.add('motion-fallback');
+    i.image.classList.remove('is-motion-video-active');
+    i.video.classList.remove('is-playing');
   }
-  async function sync(item) {
-    if (!eligible(item)) { stop(item); return; }
-    if (!await checkVideo(item.url) || !eligible(item)) return;
-    if (!item.video.hasAttribute('src')) {
-      if (item.hero) item.image.dataset.motionHoldUntil = String(performance.now() + 3500);
-      item.video.src = item.url;
-    }
-    try { await item.video.play(); }
-    catch (_) { item.video.classList.remove('is-playing'); }
-    if (!eligible(item)) stop(item);
+  function stop(i) {
+    i.video.pause();
+    i.video.classList.remove('is-playing');
+    i.image.classList.remove('is-motion-running','is-motion-video-active');
+    i.held = false;
   }
-  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    for (const entry of entries) for (const item of items) {
-      if (item.container !== entry.target) continue;
-      item.visible = entry.isIntersecting;
+  async function sync(i) {
+    if (!eligible(i)) { stop(i); return; }
+    if (i.key !== 'manisa') i.image.classList.add('is-motion-running');
+    if (i.failed) { fallback(i); return; }
+    if (i.key !== 'manisa' && !await checkVideo(i.url)) return;
+    if (!eligible(i)) return;
+    if (!i.video.hasAttribute('src')) i.video.src = i.url;
+    try { await i.video.play(); } catch (_) { fallback(i); }
+    if (!eligible(i)) stop(i);
+  }
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+    entries.forEach(e=>items.filter(i=>i.container===e.target).forEach(i=>{i.visible=e.isIntersecting;sync(i);}));
+  },{threshold:.12}) : null;
+  document.querySelectorAll('picture.cover-picture').forEach(picture=>{
+    const image=picture.querySelector('img'), source=picture.querySelector('source');
+    if(!image||!source)return;
+    const key=(source.getAttribute('srcset')||source.getAttribute('data-srcset')||'').match(/\/([a-z]+)-portrait-cover\.webp(?:$|\s)/)?.[1];
+    if(!key||!Object.prototype.hasOwnProperty.call(covers,key))return;
+    const container=picture.closest('.home-hero__media,.case-hero__media,.teaser__media,.project-row__media');
+    if(!container)return;
+    const hero=image.classList.contains('home-hero__slide');
+    const opening=picture.hasAttribute('data-motion-opening');
+    const video=container.querySelector('video[data-opening-video]') && opening ? container.querySelector('video[data-opening-video]') : document.createElement('video');
+    video.className='uid-motion-video'+(hero?' uid-motion-video--slide':'');
+    video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.preload=opening?'auto':'none';
+    video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-hidden','true');video.tabIndex=-1;
+    if(key!=='manisa'){image.classList.add('uid-motion-still');image.dataset.motionKey=key;}
+    const item={picture,video,image,container,key,hero,url:'/assets/videos/'+covers[key],visible:!observer||opening,failed:false,held:false};
+    items.push(item);
+    if(!video.isConnected)picture.after(video);
+    const playing=()=>{
+      if(!eligible(item)){stop(item);return;}
+      video.classList.add('is-playing');image.classList.add('is-motion-video-active');
+      if(hero&&!item.held){image.dataset.motionHoldUntil=String(performance.now()+Math.max(12000,(video.duration||10)*1000));item.held=true;}
+    };
+    video.addEventListener('playing',playing);
+    video.addEventListener('error',()=>{item.failed=true;fallback(item);});
+    if(opening) {
+      if(!video.paused&&video.readyState>=2)playing();
+      setTimeout(()=>{if(!video.classList.contains('is-playing'))fallback(item);},5000);
       sync(item);
     }
-  }, {threshold:0.15}) : null;
-  document.querySelectorAll('picture.cover-picture').forEach(picture => {
-    const image = picture.querySelector('img');
-    const source = picture.querySelector('source');
-    if (!image || !source) return;
-    const key = (source.getAttribute('srcset') || source.getAttribute('data-srcset') || '').match(/\/([a-z]+)-portrait-cover\.webp(?:$|\s)/)?.[1];
-    if (!key || !Object.prototype.hasOwnProperty.call(covers,key)) return;
-    const url = '/assets/videos/' + covers[key];
-    const container = picture.closest('.home-hero__media, .case-hero__media, .teaser__media, .project-row__media');
-    if (!container) return;
-    const hero = image.classList.contains('home-hero__slide');
-    const video = document.createElement('video');
-    video.className = 'uid-motion-video' + (hero ? ' uid-motion-video--slide' : '');
-    video.muted = true;
-    video.defaultMuted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.preload = 'none';
-    video.setAttribute('muted', '');
-    video.setAttribute('playsinline', '');
-    video.setAttribute('aria-hidden', 'true');
-    video.tabIndex = -1;
-    const item = {video, image, container, hero, url, visible:!observer, failed:false, held:false};
-    items.push(item);
-    picture.after(video);
-    video.addEventListener('playing', () => {
-      if (!eligible(item)) { stop(item); return; }
-      video.classList.add('is-playing');
-      if (hero && !item.held) {
-        image.dataset.motionHoldUntil = String(performance.now() + Math.max(10000, (video.duration || 10) * 1000));
-        item.held = true;
-      }
-    });
-    video.addEventListener('error', () => { item.failed = true; stop(item); });
-    if (hero) new MutationObserver(() => sync(item)).observe(image, {attributes:true, attributeFilter:['class']});
-    if (observer) observer.observe(container);
-    else sync(item);
+    if(hero)new MutationObserver(records=>{if(records.some(r=>r.oldValue?.includes('is-active')!==image.classList.contains('is-active')))sync(item);}).observe(image,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
+    if(observer)observer.observe(container);else sync(item);
   });
-  if (!items.length) return;
-  const style = document.createElement('style');
-  style.textContent = '.uid-motion-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;pointer-events:none;opacity:0;z-index:1;transition:opacity .45s ease}.uid-motion-video.is-playing{opacity:1}.uid-motion-video--slide{z-index:2}.uid-motion-video--slide:not(.is-playing){transition-duration:0s}@media(prefers-reduced-motion:reduce){.uid-motion-video{display:none!important}}';
-  document.head.append(style);
-  const refresh = () => items.forEach(sync);
-  document.addEventListener('visibilitychange', refresh);
-  if (motion.addEventListener) motion.addEventListener('change', refresh);
-  else if (motion.addListener) motion.addListener(refresh);
+  const refresh=()=>items.forEach(sync);
+  document.addEventListener('visibilitychange',refresh);
+  if(motion.addEventListener)motion.addEventListener('change',refresh);else if(motion.addListener)motion.addListener(refresh);
 })();
