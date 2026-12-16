@@ -300,8 +300,8 @@
     const startHero = () => {
       if (heroTimer !== null || reducedMotion) return;
       heroTimer = window.setInterval(() => {
-        // Hold the Manisa slide for a full video cycle only when playback actually begins.
-        if (Number(heroSlides[heroIndex].dataset.manisaHoldUntil || 0) > performance.now()) return;
+        // Hold the motion slide for a full video cycle only when playback actually begins.
+        if (Number(heroSlides[heroIndex].dataset.motionHoldUntil || 0) > performance.now()) return;
         const next = (heroIndex + 1) % heroSlides.length;
         loadHeroSlide(next);
         // Wait for the frame to be decoded rather than fading in a blank slide.
@@ -690,29 +690,33 @@
   });
 })();
 
-/* UID Manisa motion cover: progressive enhancement for the Black Cacao site. */
+/* UID motion covers: progressive enhancement for the Black Cacao site. */
 (() => {
   'use strict';
-  if (!['home', 'work', 'manisa'].includes(document.body.dataset.page)) return;
-  const url = '/assets/videos/manisa-showroom-cover.mp4';
+  const covers = {manisa:'manisa-showroom-cover.mp4',iiff:'iiff-cover.mp4',pow:'pow-cover.mp4',datca:'datca-cover.mp4',mobiliyum:'mobiliyum-cover.mp4',renders:'selected-renders-cover.mp4'};
+  if (!['home','work',...Object.keys(covers)].includes(document.body.dataset.page)) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const items = [];
-  let availability;
-  const checkVideo = () => availability || (availability = fetch(url, {method:'HEAD', cache:'no-store'})
-    .then(response => response.ok && /^(video\/mp4|application\/octet-stream)/i.test(response.headers.get('content-type') || ''))
-    .catch(() => false));
+  const availability = new Map();
+  const checkVideo = url => {
+    if (!availability.has(url)) availability.set(url, fetch(url, {method:'HEAD', cache:'no-store'}).then(response => response.ok && /^(video\/mp4|application\/octet-stream)/i.test(response.headers.get('content-type') || '')).catch(() => false));
+    return availability.get(url);
+  };
   const eligible = item => item.visible && !document.hidden && !motion.matches &&
     (!item.hero || item.image.classList.contains('is-active')) && !item.failed;
   function stop(item) {
     item.video.pause();
     item.video.classList.remove('is-playing');
-    if (item.hero) delete item.image.dataset.manisaHoldUntil;
+    if (item.hero) delete item.image.dataset.motionHoldUntil;
     item.held = false;
   }
   async function sync(item) {
     if (!eligible(item)) { stop(item); return; }
-    if (!await checkVideo() || !eligible(item)) return;
-    if (!item.video.hasAttribute('src')) item.video.src = url;
+    if (!await checkVideo(item.url) || !eligible(item)) return;
+    if (!item.video.hasAttribute('src')) {
+      if (item.hero) item.image.dataset.motionHoldUntil = String(performance.now() + 3500);
+      item.video.src = item.url;
+    }
     try { await item.video.play(); }
     catch (_) { item.video.classList.remove('is-playing'); }
     if (!eligible(item)) stop(item);
@@ -727,13 +731,15 @@
   document.querySelectorAll('picture.cover-picture').forEach(picture => {
     const image = picture.querySelector('img');
     const source = picture.querySelector('source');
-    if (!image || !source || !/\/manisa-portrait-cover\.webp(?:$|\s)/.test(
-      source.getAttribute('srcset') || source.getAttribute('data-srcset') || '')) return;
+    if (!image || !source) return;
+    const key = (source.getAttribute('srcset') || source.getAttribute('data-srcset') || '').match(/\/([a-z]+)-portrait-cover\.webp(?:$|\s)/)?.[1];
+    if (!key || !Object.prototype.hasOwnProperty.call(covers,key)) return;
+    const url = '/assets/videos/' + covers[key];
     const container = picture.closest('.home-hero__media, .case-hero__media, .teaser__media, .project-row__media');
     if (!container) return;
     const hero = image.classList.contains('home-hero__slide');
     const video = document.createElement('video');
-    video.className = 'uid-manisa-video' + (hero ? ' uid-manisa-video--slide' : '');
+    video.className = 'uid-motion-video' + (hero ? ' uid-motion-video--slide' : '');
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
@@ -743,14 +749,14 @@
     video.setAttribute('playsinline', '');
     video.setAttribute('aria-hidden', 'true');
     video.tabIndex = -1;
-    const item = {video, image, container, hero, visible:!observer, failed:false, held:false};
+    const item = {video, image, container, hero, url, visible:!observer, failed:false, held:false};
     items.push(item);
     picture.after(video);
     video.addEventListener('playing', () => {
       if (!eligible(item)) { stop(item); return; }
       video.classList.add('is-playing');
       if (hero && !item.held) {
-        image.dataset.manisaHoldUntil = String(performance.now() + Math.max(10000, (video.duration || 10) * 1000));
+        image.dataset.motionHoldUntil = String(performance.now() + Math.max(10000, (video.duration || 10) * 1000));
         item.held = true;
       }
     });
@@ -761,7 +767,7 @@
   });
   if (!items.length) return;
   const style = document.createElement('style');
-  style.textContent = '.uid-manisa-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;pointer-events:none;opacity:0;z-index:1;transition:opacity .45s ease}.uid-manisa-video.is-playing{opacity:1}.uid-manisa-video--slide{z-index:2}.uid-manisa-video--slide:not(.is-playing){transition-duration:0s}@media(prefers-reduced-motion:reduce){.uid-manisa-video{display:none!important}}';
+  style.textContent = '.uid-motion-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;pointer-events:none;opacity:0;z-index:1;transition:opacity .45s ease}.uid-motion-video.is-playing{opacity:1}.uid-motion-video--slide{z-index:2}.uid-motion-video--slide:not(.is-playing){transition-duration:0s}@media(prefers-reduced-motion:reduce){.uid-motion-video{display:none!important}}';
   document.head.append(style);
   const refresh = () => items.forEach(sync);
   document.addEventListener('visibilitychange', refresh);
