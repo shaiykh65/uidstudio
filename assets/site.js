@@ -263,86 +263,73 @@
   const heroMedia = doc.querySelector('[data-hero-slides]');
   const heroSlides = heroMedia ? Array.from(heroMedia.querySelectorAll('.home-hero__slide')) : [];
   if (heroSlides.length > 1) {
-    const HERO_INTERVAL = 2500;
-    const motionCover = slide => /\/(manisa|iiff|pow|datca|mobiliyum|renders)-portrait-cover\.webp/.test(slide.parentElement.querySelector('source')?.getAttribute('srcset') || slide.parentElement.querySelector('source')?.getAttribute('data-srcset') || '');
-    if (motionCover(heroSlides[0])) heroSlides[0].dataset.motionHoldUntil = String(performance.now() + 12000);
-    let heroIndex = 0;
-    let heroTimer = null;
-
-    const showHeroSlide = (next) => {
-      heroSlides.forEach((slide, i) => {
-        const active = i === next;
-        slide.classList.toggle('is-active', active);
-        // Keep exactly one described image in the accessibility tree. Without
-        // JS only the first frame is visible, so the others ship with empty alt.
-        slide.alt = active ? (slide.dataset.alt || '') : '';
+    const HERO_INTERVAL = 3000;
+    const key = slide => (slide.parentElement.querySelector('source')?.getAttribute('srcset') || slide.parentElement.querySelector('source')?.getAttribute('data-srcset') || '').match(/\/([a-z]+)-portrait-cover\.webp/)?.[1];
+    const furniture = slide => ['wave','masaa'].includes(key(slide));
+    const shuffle = array => {for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array;};
+    const architecture=heroSlides.filter(s=>!furniture(s)), furnitureSlides=heroSlides.filter(furniture);
+    let previous;
+    try { previous=localStorage.getItem('uid-overview-last-opening'); } catch (_) {}
+    const choices=heroSlides.filter(s=>key(s)!==previous);
+    const weighted=choices.flatMap(s=>Array(furniture(s)?1:6).fill(s));
+    const opening=weighted[Math.floor(Math.random()*weighted.length)]||heroSlides[0];
+    try {localStorage.setItem('uid-overview-last-opening',key(opening));} catch (_) {}
+    let queue=[];
+    let current=heroSlides.find(s=>s.classList.contains('is-active'))||heroSlides[0];
+    let timer=null, visible=true, focused=false, busy=false;
+    let architectureCount=furniture(opening)?0:1;
+    const load = slide => {
+      const source=slide.parentElement.querySelector('source[data-srcset]');
+      if(source)source.srcset=source.dataset.srcset;
+      if(!slide.hasAttribute('src')&&slide.dataset.src)slide.src=slide.dataset.src;
+      return slide;
+    };
+    const show = slide => {
+      heroSlides.forEach(s=>{
+        const active=s===slide;
+        s.classList.toggle('is-active',active);
+        s.alt=active?(s.dataset.alt||s.dataset.wideAlt||''):'';
       });
-      heroIndex = next;
-      if (motionCover(heroSlides[next])) heroSlides[next].dataset.motionHoldUntil = String(performance.now() + 12000);
+      current=slide;
     };
-
-    const stopHero = () => {
-      if (heroTimer === null) return;
-      window.clearInterval(heroTimer);
-      heroTimer = null;
-    };
-
-    // Only the frame on screen and the one after it are fetched up front; from
-    // then on each interval pulls in the one that follows. Priming all eight at
-    // once spent close to a megabyte of mobile data on frames the visitor might
-    // never reach.
-    const loadHeroSlide = (index) => {
-      const slide = heroSlides[index];
-      if (slide && !slide.hasAttribute('src') && slide.dataset.src) {
-        const source = slide.parentElement.querySelector('source[data-srcset]');
-        if (source) source.srcset = source.dataset.srcset;
-        slide.src = slide.dataset.src;
+    const next = () => {
+      if(architectureCount>=4 && furnitureSlides.length) {
+        architectureCount=0;
+        const options=furnitureSlides.filter(s=>s!==current);
+        return options[Math.floor(Math.random()*options.length)]||furnitureSlides[0];
       }
+      if(!queue.length)queue=shuffle(architecture.slice());
+      let candidate=queue.shift();
+      if(candidate===current){if(!queue.length)queue=shuffle(architecture.filter(s=>s!==current));candidate=queue.shift();}
+      architectureCount++;
+      return candidate||architecture[0];
     };
-
-    const startHero = () => {
-      if (heroTimer !== null || reducedMotion) return;
-      heroTimer = window.setInterval(() => {
-        // Hold the motion slide for a full video cycle only when playback actually begins.
-        if (Number(heroSlides[heroIndex].dataset.motionHoldUntil || 0) > performance.now()) return;
-        const next = (heroIndex + 1) % heroSlides.length;
-        loadHeroSlide(next);
-        // Wait for the frame to be decoded rather than fading in a blank slide.
-        if (!heroSlides[next].complete) return;
-        showHeroSlide(next);
-        loadHeroSlide((next + 1) % heroSlides.length);
-      }, HERO_INTERVAL);
-    };
-
-    const primeHero = () => {
-      loadHeroSlide(heroIndex);
-      loadHeroSlide((heroIndex + 1) % heroSlides.length);
-      startHero();
-    };
-    if (doc.readyState === 'complete') window.setTimeout(primeHero, 1200);
-    else window.addEventListener('load', () => window.setTimeout(primeHero, 1200), { once: true });
-
-    // Never animate what nobody is looking at.
-    doc.addEventListener('visibilitychange', () => {
-      if (doc.hidden) stopHero();
-      else startHero();
-    });
-
-    const heroSection = heroMedia.closest('.home-hero');
-    if (heroSection) {
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) startHero();
-            else stopHero();
-          });
-        }, { threshold: 0.2 }).observe(heroSection);
-      }
-      // Hover/focus holds the frame so a visitor can actually study it.
-      heroSection.addEventListener('mouseenter', stopHero);
-      heroSection.addEventListener('mouseleave', startHero);
-      heroSection.addEventListener('focusin', stopHero);
-      heroSection.addEventListener('focusout', startHero);
+    let pending;
+    const allowed=()=>!doc.hidden&&visible&&!focused&&!reducedMotion;
+    const stop=()=>{clearTimeout(timer);timer=null;};
+    const schedule=()=>{stop();if(allowed())timer=setTimeout(advance,HERO_INTERVAL);};
+    async function advance(){
+      if(!allowed()||busy)return;
+      busy=true;
+      const slide=pending||load(next());
+      try {await slide.decode();} catch (_) {}
+      if(allowed() && slide.naturalWidth){show(slide);pending=load(next());}
+      else if(!slide.naturalWidth)pending=load(next());
+      busy=false;schedule();
+    }
+    async function initialise(){
+      const chosen=load(opening);
+      try{await chosen.decode();}catch(_){}
+      if(chosen.naturalWidth)show(chosen);
+      pending=load(next());busy=false;schedule();
+    }
+    busy=true;initialise();
+    doc.addEventListener('visibilitychange',()=>{if(allowed())schedule();else stop();});
+    const heroSection=heroMedia.closest('.home-hero');
+    if(heroSection&&'IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(allowed()&&!busy)schedule();else stop();},{threshold:.15}).observe(heroSection);
+    if(heroSection){
+      heroSection.addEventListener('focusin',()=>{focused=true;stop();});
+      heroSection.addEventListener('focusout',e=>{if(!heroSection.contains(e.relatedTarget)){focused=false;schedule();}});
     }
   }
 
@@ -694,74 +681,36 @@
 })();
 
 
-/* UID motion covers — video-first, cinematic still fallback. */
-(() => {
+/* UID optical motion — original high-resolution stills, no compressed video. */
+(()=>{
   'use strict';
-  const covers = {manisa:'manisa-showroom-cover.mp4',iiff:'iiff-cover.mp4',pow:'pow-cover.mp4',datca:'datca-cover.mp4',mobiliyum:'mobiliyum-cover.mp4',renders:'selected-renders-cover.mp4'};
-  if (!['home','work',...Object.keys(covers)].includes(document.body.dataset.page)) return;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const items = [];
-  const availability = new Map();
-  const checkVideo = url => {
-    if (!availability.has(url)) availability.set(url,fetch(url,{method:'HEAD',cache:'no-store'}).then(r=>r.ok && /^(video\/mp4|application\/octet-stream)/i.test(r.headers.get('content-type')||'')).catch(()=>false));
-    return availability.get(url);
+  const keys=new Set(['manisa','iiff','pow','datca','mobiliyum','renders','wave','masaa']);
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const items=[];
+  const sync=i=>{
+    const active=i.visible&&!document.hidden&&!motion.matches&&(!i.hero||i.image.classList.contains('is-active'));
+    i.image.classList.toggle('is-motion-running',active);
+    i.light.classList.toggle('is-motion-running',active);
   };
-  const eligible = i => i.visible && !document.hidden && !motion.matches && (!i.hero || i.image.classList.contains('is-active'));
-  function fallback(i) {
-    i.picture.classList.add('motion-fallback');
-    i.image.classList.remove('is-motion-video-active');
-    i.video.classList.remove('is-playing');
-  }
-  function stop(i) {
-    i.video.pause();
-    i.video.classList.remove('is-playing');
-    i.image.classList.remove('is-motion-running','is-motion-video-active');
-    i.held = false;
-  }
-  async function sync(i) {
-    if (!eligible(i)) { stop(i); return; }
-    if (i.key !== 'manisa') i.image.classList.add('is-motion-running');
-    if (i.failed) { fallback(i); return; }
-    if (i.key !== 'manisa' && !await checkVideo(i.url)) return;
-    if (!eligible(i)) return;
-    if (!i.video.hasAttribute('src')) i.video.src = i.url;
-    try { await i.video.play(); } catch (_) { fallback(i); }
-    if (!eligible(i)) stop(i);
-  }
-  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
     entries.forEach(e=>items.filter(i=>i.container===e.target).forEach(i=>{i.visible=e.isIntersecting;sync(i);}));
-  },{threshold:.12}) : null;
+  },{threshold:.12}):null;
   document.querySelectorAll('picture.cover-picture').forEach(picture=>{
-    const image=picture.querySelector('img'), source=picture.querySelector('source');
+    const image=picture.querySelector('img'),source=picture.querySelector('source');
     if(!image||!source)return;
-    const key=(source.getAttribute('srcset')||source.getAttribute('data-srcset')||'').match(/\/([a-z]+)-portrait-cover\.webp(?:$|\s)/)?.[1];
-    if(!key||!Object.prototype.hasOwnProperty.call(covers,key))return;
+    const key=(source.getAttribute('srcset')||source.getAttribute('data-srcset')||'').match(/\/([a-z]+)-portrait-cover\.webp/)?.[1];
+    if(!keys.has(key))return;
     const container=picture.closest('.home-hero__media,.case-hero__media,.teaser__media,.project-row__media');
     if(!container)return;
     const hero=image.classList.contains('home-hero__slide');
-    const opening=picture.hasAttribute('data-motion-opening');
-    const video=container.querySelector('video[data-opening-video]') && opening ? container.querySelector('video[data-opening-video]') : document.createElement('video');
-    video.className='uid-motion-video'+(hero?' uid-motion-video--slide':'');
-    video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.preload=opening?'auto':'none';
-    video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-hidden','true');video.tabIndex=-1;
-    if(key!=='manisa'){image.classList.add('uid-motion-still');image.dataset.motionKey=key;}
-    const item={picture,video,image,container,key,hero,url:'/assets/videos/'+covers[key],visible:!observer||opening,failed:false,held:false};
-    items.push(item);
-    if(!video.isConnected)picture.after(video);
-    const playing=()=>{
-      if(!eligible(item)){stop(item);return;}
-      video.classList.add('is-playing');image.classList.add('is-motion-video-active');
-      if(hero&&!item.held){image.dataset.motionHoldUntil=String(performance.now()+Math.max(12000,(video.duration||10)*1000));item.held=true;}
-    };
-    video.addEventListener('playing',playing);
-    video.addEventListener('error',()=>{item.failed=true;fallback(item);});
-    if(opening) {
-      if(!video.paused&&video.readyState>=2)playing();
-      setTimeout(()=>{if(!video.classList.contains('is-playing'))fallback(item);},5000);
-      sync(item);
-    }
+    image.classList.add('uid-motion-still');image.dataset.motionKey=key;
+    const light=document.createElement('span');
+    light.className='uid-light-sweep';light.dataset.motionKey=key;light.setAttribute('aria-hidden','true');
+    picture.after(light);
+    const item={image,light,container,hero,visible:!observer||hero};items.push(item);
     if(hero)new MutationObserver(records=>{if(records.some(r=>r.oldValue?.includes('is-active')!==image.classList.contains('is-active')))sync(item);}).observe(image,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
-    if(observer)observer.observe(container);else sync(item);
+    if(observer)observer.observe(container);
+    sync(item);
   });
   const refresh=()=>items.forEach(sync);
   document.addEventListener('visibilitychange',refresh);
