@@ -1435,3 +1435,10 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
   .uid-motion-still,.uid-motion-still.is-motion-running {animation:none!important;transform:none!important;filter:none!important;}
   .uid-light-sweep{display:none!important;}
 }
+
+/* Reveal the chosen randomized opening directly, not the default poster first. */
+.js [data-hero-slides]:not(.uid-opening-ready) {opacity:0;animation:uid-opening-safety .25s 2.5s forwards;}
+.js [data-hero-slides].uid-opening-ready {opacity:1;}
+.js [data-hero-slides]:not(.uid-rotation-ready) .home-hero__slide {transition:none;}
+@keyframes uid-opening-safety {to{opacity:1;}}
+.uid-light-sweep{transition:opacity .45s ease;}
