@@ -322,10 +322,11 @@
       try{await chosen.decode();}catch(_){}
       if(chosen.naturalWidth)show(chosen);
       heroMedia.classList.add('uid-opening-ready');
+      setTimeout(()=>heroMedia.classList.add('uid-rotation-ready'),100);
       pending=load(next());busy=false;schedule();
     }
     busy=true;initialise();
-    setTimeout(()=>heroMedia.classList.add('uid-opening-ready'),2500);
+    setTimeout(()=>heroMedia.classList.add('uid-opening-ready','uid-rotation-ready'),2500);
     doc.addEventListener('visibilitychange',()=>{if(allowed())schedule();else stop();});
     const heroSection=heroMedia.closest('.home-hero');
     if(heroSection&&'IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(allowed()&&!busy)schedule();else stop();},{threshold:.15}).observe(heroSection);
