@@ -833,8 +833,8 @@ body[data-page="masaa"] .case-drawings__grid .gallery-item img { mix-blend-mode:
   min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
   padding: clamp(32px, 4vw, 64px) var(--gutter);
-  grid-template-columns: 1.2fr .8fr;
-  gap: 9vw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 80px);
   align-items: start;
 }
 
@@ -1511,3 +1511,11 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 .uid-materials__source{margin:20px 0 0;font-size:11px;color:var(--muted);letter-spacing:.03em}
 @media(max-width:820px){.uid-materials--furniture .uid-materials__grid{grid-template-columns:1fr}.uid-materials__item--detail{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);max-width:640px}}
 @media(max-width:420px){.uid-materials__item--detail .uid-materials__name{font-size:17px}.uid-materials__item--detail .uid-materials__caption{font-size:13px}}
+
+
+/* Equal-weight contact composition; keep the form comfortable to write in. */
+.contact-stage > .inquiry { width: 100%; align-content: start; gap: 22px clamp(18px, 2.2vw, 32px); }
+.contact-stage .field { min-width: 0; }
+.contact-stage .field textarea { min-height: 120px; }
+.contact-stage .inquiry__submit { min-height: 56px; }
+@media (max-width: 900px) { .contact-stage { row-gap: clamp(40px, 7vw, 64px); } }
