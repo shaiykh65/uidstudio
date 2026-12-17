@@ -12,8 +12,13 @@ const out=test?dist:path.join(dist,'assets/images/materials/photo');
 const W=840,H=1200;
 const specs={
   "iiff-timber": {
-    "src": "ph:mocha_oak_veneer",
-    "gain": 1.15
+    "src": "ph:oak_veneer_01",
+    "gain": 1.2,
+    "zoom": 0.83,
+    "offset": [
+      0.08,
+      0.04
+    ]
   },
   "iiff-stone": {
     "src": "local:iiff-stone",
@@ -33,8 +38,12 @@ const specs={
   "iiff-upholstery": {
     "src": "ac:Fabric030",
     "target": "#b1a294",
-    "gain": 1.15,
-    "zoom": 0.74
+    "gain": 1.45,
+    "zoom": 0.36,
+    "offset": [
+      0.25,
+      0.19
+    ]
   },
   "iiff-paint": {
     "src": "ac:PaintedPlaster017",
@@ -101,19 +110,23 @@ const specs={
   },
   "mobiliyum-teal": {
     "src": "ac:Fabric023",
-    "gain": 0.6,
+    "gain": 0.95,
     "target": "#173c3d",
-    "zoom": 0.7
+    "zoom": 0.37,
+    "offset": [
+      0.11,
+      0.24
+    ]
   },
   "mobiliyum-cream": {
     "src": "ac:Fabric030",
-    "gain": 0.9,
+    "gain": 1.35,
     "target": "#d3c6b3",
     "offset": [
-      0.17,
-      0.09
+      0.45,
+      0.34
     ],
-    "zoom": 0.75
+    "zoom": 0.31
   },
   "mobiliyum-ceramic": {
     "src": "local:mobiliyum-ceramic",
@@ -133,13 +146,16 @@ const specs={
     ]
   },
   "datca-woven": {
-    "src": "ph:rough_linen",
-    "gain": 0.85,
-    "zoom": 0.76
+    "src": "local:datca-woven",
+    "crop": [
+      0.15,
+      0.15,
+      0.85,
+      0.85
+    ]
   },
   "datca-timber": {
-    "src": "ph:ash_veneer",
-    "gain": 1.2
+    "src": "local:datca-timber"
   },
   "datca-mineral": {
     "src": "local:datca-mineral"
@@ -202,13 +218,14 @@ const specs={
     "gain": 0.68
   },
   "masaa-oak": {
-    "src": "ph:oak_veneer_03",
+    "src": "ph:oak_veneer_01",
     "target": "#bfa37e",
-    "gain": 1.25,
+    "gain": 1.15,
     "offset": [
-      0.15,
-      0.07
-    ]
+      0.23,
+      0.22
+    ],
+    "zoom": 0.71
   },
   "masaa-perforated-steel": {
     "src": "ac:SheetMetal001",
@@ -227,19 +244,32 @@ const specs={
   "renders01-upholstery": {
     "src": "ph:poly_wool_herringbone",
     "target": "#a9a79a",
-    "gain": 0.92,
-    "zoom": 0.74
+    "gain": 1.35,
+    "zoom": 0.36,
+    "offset": [
+      0.26,
+      0.22
+    ]
   },
   "renders01-leather": {
     "src": "ph:leather_white",
     "target": "#b5aea0",
-    "gain": 0.85
+    "gain": 1.22,
+    "zoom": 0.44,
+    "offset": [
+      0.18,
+      0.27
+    ]
   },
   "renders01-rug": {
     "src": "ac:Carpet016",
     "target": "#a99a84",
-    "gain": 0.98,
-    "zoom": 0.7
+    "gain": 1.4,
+    "zoom": 0.31,
+    "offset": [
+      0.16,
+      0.25
+    ]
   },
   "renders01-paint": {
     "src": "ac:PaintedPlaster017",
@@ -258,11 +288,11 @@ const specs={
   "renders02-upholstery": {
     "src": "ph:rough_linen",
     "target": "#d5cbbc",
-    "gain": 0.92,
-    "zoom": 0.64,
+    "gain": 1.4,
+    "zoom": 0.32,
     "offset": [
-      0.14,
-      0.18
+      0.45,
+      0.34
     ]
   },
   "renders02-chrome": {
@@ -291,11 +321,11 @@ const specs={
   "renders02-rug": {
     "src": "ac:Carpet016",
     "target": "#9c9587",
-    "gain": 0.92,
-    "zoom": 0.65,
+    "gain": 1.35,
+    "zoom": 0.32,
     "offset": [
-      0.22,
-      0.15
+      0.57,
+      0.48
     ]
   },
   "renders02-paint": {
