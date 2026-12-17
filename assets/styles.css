@@ -1557,3 +1557,33 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
   .work-register__table tbody td:nth-child(4) { grid-column:1/-1; }
 }
 @media (prefers-reduced-motion:reduce) { .work-register__table tbody tr { transition:none; } }
+
+/* Home hero: image-first composition. The headline sits low and never consumes the central frame. */
+.home-hero__bottom .display { flex:0 1 64%; max-width:min(680px,64%); font-size:clamp(42px,5.3vw,88px); line-height:1.08; }
+.home-hero__bottom:lang(tr) .display { max-width:min(640px,64%); font-size:clamp(36px,4.6vw,76px); line-height:1.12; }
+.home-hero__bottom { gap:clamp(24px,4vw,64px); }
+.home-hero__summary { flex:0 1 360px; min-width:0; }
+.home-hero__top { align-items:flex-start; }
+.home-hero__top-meta { display:flex; align-items:center; justify-content:flex-end; gap:12px; flex:0 0 auto; }
+.home-hero__pause { flex:0 0 36px; width:36px; height:36px; margin:-9px 0; display:inline-grid; place-items:center; border:1px solid rgba(255,255,255,.55); border-radius:50%; color:inherit; background:rgba(0,0,0,.16); }
+.home-hero__pause svg { width:13px; height:13px; fill:currentColor; pointer-events:none; }
+.home-hero.is-rotation-paused .uid-motion-still,.home-hero.is-rotation-paused .uid-light-sweep::before { animation-play-state:paused!important; }
+.uid-visually-hidden { position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+@media(max-width:900px) {
+ .home-hero__bottom .display { max-width:60%; font-size:clamp(36px,5.5vw,57px); }
+ .home-hero__bottom:lang(tr) .display { max-width:60%; font-size:clamp(32px,5vw,52px); }
+ .home-hero__summary { flex:0 1 320px; }
+}
+@media(max-width:640px) {
+ .home-hero__bottom .display,.home-hero__bottom:lang(tr) .display { max-width:min(100%,460px); font-size:clamp(30px,7.5vw,46px); line-height:1.14; }
+ .home-hero__summary { margin-top:18px; }
+ .home-hero__top { gap:10px; }
+ .home-hero__top-meta { flex:0 1 auto; gap:8px; }
+ .home-hero__top-meta .micro { text-align:right; }
+ .home-hero__pause { flex-basis:34px; width:34px; height:34px; }
+}
+@media(max-height:500px) and (min-width:641px) {
+ .home-hero { padding-block:20px 24px; gap:24px; }
+ .home-hero__bottom .display,.home-hero__bottom:lang(tr) .display { font-size:clamp(30px,4.2vw,55px); }
+}
+@media(any-pointer:coarse) { .home-hero__pause { flex-basis:44px; width:44px; height:44px; } }

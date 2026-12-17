@@ -276,7 +276,7 @@
     try {localStorage.setItem('uid-overview-last-opening',key(opening));} catch (_) {}
     let queue=[];
     let current=heroSlides.find(s=>s.classList.contains('is-active'))||heroSlides[0];
-    let timer=null, visible=true, focused=false, busy=false;
+    let timer=null, visible=true, focused=false, busy=false, paused=false;
     let architectureCount=furniture(opening)?0:1;
     const load = slide => {
       const source=slide.parentElement.querySelector('source[data-srcset]');
@@ -305,7 +305,7 @@
       return candidate||architecture[0];
     };
     let pending;
-    const allowed=()=>!doc.hidden&&visible&&!focused&&!reducedMotion;
+    const allowed=()=>!doc.hidden&&visible&&!focused&&!reducedMotion&&!paused;
     const stop=()=>{clearTimeout(timer);timer=null;};
     const schedule=()=>{stop();if(allowed())timer=setTimeout(advance,HERO_INTERVAL);};
     async function advance(){
@@ -330,6 +330,25 @@
     doc.addEventListener('visibilitychange',()=>{if(allowed())schedule();else stop();});
     const heroSection=heroMedia.closest('.home-hero');
     if(heroSection&&'IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(allowed()&&!busy)schedule();else stop();},{threshold:.15}).observe(heroSection);
+    if(heroSection && !reducedMotion){
+      const top=heroSection.querySelector('.home-hero__top');
+      const meta=top?.querySelector('.micro');
+      if(top&&meta){
+        const group=doc.createElement('div');
+        group.className='home-hero__top-meta';
+        top.appendChild(group);group.appendChild(meta);
+        const toggle=doc.createElement('button');
+        toggle.type='button';toggle.className='home-hero__pause';
+        const update=()=>{
+          const label=paused?(LANG==='tr'?'Görsel geçişlerini sürdür':'Resume image rotation'):(LANG==='tr'?'Görsel geçişlerini duraklat':'Pause image rotation');
+          toggle.setAttribute('aria-label',label);toggle.title=label;
+          toggle.innerHTML=paused?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2L14 8L4 14Z"/></svg>':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2H6V14H3Z M10 2H13V14H10Z"/></svg>';
+          heroSection.classList.toggle('is-rotation-paused',paused);
+        };
+        toggle.addEventListener('click',()=>{paused=!paused;update();if(paused)stop();else{focused=false;schedule();}});
+        group.appendChild(toggle);update();
+      }
+    }
     if(heroSection){
       heroSection.addEventListener('focusin',()=>{focused=true;stop();});
       heroSection.addEventListener('focusout',e=>{if(!heroSection.contains(e.relatedTarget)){focused=false;schedule();}});
