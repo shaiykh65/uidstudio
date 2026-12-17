@@ -1589,14 +1589,20 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 @media(any-pointer:coarse) { .home-hero__pause { flex-basis:44px; width:44px; height:44px; } }
 
 
-/* IIFF — furniture and lighting schedule. True alpha cutouts on the project paper. */
+/* IIFF — three-column FF&E schedule, square media and centered final row. */
 .uid-ff-and-e{color:var(--ink);background:var(--paper);padding:clamp(40px,5vw,72px) 0 clamp(48px,7vw,100px);border-top:1px solid var(--line);margin:0 0 clamp(24px,3.5vw,56px)}
 .uid-ff-and-e .uid-materials__head{margin-bottom:clamp(30px,4vw,60px)}
-.uid-ff-and-e__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,3vw,44px);row-gap:clamp(32px,5vw,70px);list-style:none;padding:0;margin:0}
-.uid-ff-and-e__item{min-width:0}
-.uid-ff-and-e__media{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:clamp(5px,1vw,15px);background:transparent}
-.uid-ff-and-e__media img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;aspect-ratio:auto}
+.uid-ff-and-e__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:clamp(10px,2.5vw,36px);row-gap:clamp(28px,4vw,60px);list-style:none;padding:0;margin:0;align-items:start}
+.uid-ff-and-e__item{min-width:0;grid-column:span 2}
+.uid-ff-and-e__item:nth-child(3n+1):last-child{grid-column:3 / span 2}
+.uid-ff-and-e__item:nth-child(3n+1):nth-last-child(2){grid-column:2 / span 2}
+.uid-ff-and-e__item:nth-child(3n+2):last-child{grid-column:4 / span 2}
+.uid-ff-and-e__media{position:relative;width:100%;aspect-ratio:1 / 1;min-width:0;min-height:0;overflow:hidden;background:transparent}
+.uid-ff-and-e__media img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;aspect-ratio:1 / 1;padding:5%}
+.uid-ff-and-e__media img[src$="/orion.webp"],.uid-ff-and-e__media img[src$="/pera.webp"]{padding:1.5%}
+.uid-ff-and-e__media img[src$="/pablo.webp"],.uid-ff-and-e__media img[src$="/pendant.webp"]{padding:12%}
+.uid-ff-and-e__media img[src$="/gama-open.webp"],.uid-ff-and-e__media img[src$="/gama-closed.webp"]{padding:10%}
 .uid-ff-and-e__caption{padding-top:15px;border-top:1px solid var(--line)}
-.uid-ff-and-e__caption h3{font-size:clamp(14px,1.15vw,18px);font-weight:520;line-height:1.35;letter-spacing:-.01em;margin:0 0 5px;overflow-wrap:anywhere}
+.uid-ff-and-e__caption h3{font-size:clamp(14px,1.3vw,19px);font-weight:520;line-height:1.35;letter-spacing:-.01em;margin:0 0 5px;overflow-wrap:anywhere}
 .uid-ff-and-e__caption p{font-size:12px;color:var(--muted);line-height:1.4;margin:0;overflow-wrap:anywhere}
-@media(max-width:720px){.uid-ff-and-e__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px}.uid-ff-and-e__media{aspect-ratio:4/3}.uid-ff-and-e__caption{padding-top:11px}}
+@media(max-width:720px){.uid-ff-and-e__grid{column-gap:clamp(7px,2vw,16px);row-gap:28px}.uid-ff-and-e__caption{padding-top:9px}.uid-ff-and-e__caption h3{font-size:clamp(11px,3.15vw,15px)}.uid-ff-and-e__caption p{font-size:clamp(10px,2.7vw,12px)}}
