@@ -1587,3 +1587,16 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
  .home-hero__bottom .display,.home-hero__bottom:lang(tr) .display { font-size:clamp(30px,4.2vw,55px); }
 }
 @media(any-pointer:coarse) { .home-hero__pause { flex-basis:44px; width:44px; height:44px; } }
+
+
+/* IIFF — furniture and lighting schedule. True alpha cutouts on the project paper. */
+.uid-ff-and-e{color:var(--ink);background:var(--paper);padding:clamp(40px,5vw,72px) 0 clamp(48px,7vw,100px);border-top:1px solid var(--line);margin:0 0 clamp(24px,3.5vw,56px)}
+.uid-ff-and-e .uid-materials__head{margin-bottom:clamp(30px,4vw,60px)}
+.uid-ff-and-e__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,3vw,44px);row-gap:clamp(32px,5vw,70px);list-style:none;padding:0;margin:0}
+.uid-ff-and-e__item{min-width:0}
+.uid-ff-and-e__media{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:clamp(5px,1vw,15px);background:transparent}
+.uid-ff-and-e__media img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;aspect-ratio:auto}
+.uid-ff-and-e__caption{padding-top:15px;border-top:1px solid var(--line)}
+.uid-ff-and-e__caption h3{font-size:clamp(14px,1.15vw,18px);font-weight:520;line-height:1.35;letter-spacing:-.01em;margin:0 0 5px;overflow-wrap:anywhere}
+.uid-ff-and-e__caption p{font-size:12px;color:var(--muted);line-height:1.4;margin:0;overflow-wrap:anywhere}
+@media(max-width:720px){.uid-ff-and-e__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px}.uid-ff-and-e__media{aspect-ratio:4/3}.uid-ff-and-e__caption{padding-top:11px}}
