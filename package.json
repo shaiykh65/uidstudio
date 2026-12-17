@@ -1,0 +1,12 @@
+{
+  "name": "uidstudio-cacao",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-materials.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.34.5"
+  }
+}
