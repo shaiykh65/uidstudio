@@ -1493,3 +1493,21 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 :root[data-theme="night"] .uid-project-index__link[data-project="masaa"]{--target-paper:#3B322A;--target-ink:#F2E8DA}
 .uid-project-index__link[data-project="renders"]{--target-paper:#78695B;--target-ink:#F7F2E9}
 :root[data-theme="night"] .uid-project-index__link[data-project="renders"]{--target-paper:#221813;--target-ink:#F0E9DD}
+
+
+/* Destination-only language switch; also covers secondary pages without a rewritten header. */
+.lang-switch__item.is-current,.lang-switch__sep{display:none!important}
+/* Footer is a tonal extension of the active project's palette. */
+.site-footer{background-color:var(--paper);color:var(--ink);background-color:color-mix(in srgb,var(--paper) 91%,white)}
+:root[data-theme="night"] .site-footer{background-color:var(--paper);background-color:color-mix(in srgb,var(--paper) 85%,black)}
+/* Material details reuse the original render at its natural aspect ratio; only the sample window is cropped. */
+.uid-materials__crop{position:relative;overflow:hidden;aspect-ratio:7/10;background:var(--paper-deep)}
+.uid-materials__crop img{position:absolute;max-width:none;width:var(--crop-w);height:auto;aspect-ratio:auto;object-fit:initial;left:var(--crop-x);top:var(--crop-y)}
+.uid-materials--furniture .uid-materials__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
+.uid-materials__item--detail{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(14px,2vw,30px);align-items:start}
+.uid-materials__item--detail .uid-materials__caption{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:5px;font-size:14px}
+.uid-materials__item--detail .uid-materials__name{font-size:clamp(18px,1.7vw,26px);font-weight:520;line-height:1.25;letter-spacing:-.02em}
+.uid-materials__detail{margin:0;color:var(--muted);line-height:1.55}
+.uid-materials__source{margin:20px 0 0;font-size:11px;color:var(--muted);letter-spacing:.03em}
+@media(max-width:820px){.uid-materials--furniture .uid-materials__grid{grid-template-columns:1fr}.uid-materials__item--detail{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);max-width:640px}}
+@media(max-width:420px){.uid-materials__item--detail .uid-materials__name{font-size:17px}.uid-materials__item--detail .uid-materials__caption{font-size:13px}}
