@@ -18,102 +18,14 @@ const specs={
   "iiff-pablo-paisley": { "src": "project:IIFF" },
   "iiff-orion-yanki": { "src": "project:IIFF" },
   "iiff-s4005-y20r": { "src": "project:IIFF" },
-  "pow-red-glass": {
-    "src": "local:pow-red-glass",
-    "crop": [
-      0.1,
-      0.08,
-      0.86,
-      0.92
-    ]
-  },
-  "pow-steel": {
-    "src": "local:pow-steel",
-    "crop": [
-      0.05,
-      0.08,
-      0.95,
-      0.92
-    ]
-  },
-  "pow-diffused-light": {
-    "src": "local:pow-diffused-light",
-    "crop": [
-      0.25,
-      0.24,
-      0.77,
-      0.64
-    ],
-    "target": "#eeeef0",
-    "gain": 0.15
-  },
-  "pow-grid": {
-    "src": "local:pow-grid",
-    "crop": [
-      0.09,
-      0.1,
-      0.9,
-      0.9
-    ]
-  },
-  "pow-floor": {
-    "src": "ph:concrete_floor",
-    "gain": 0.73,
-    "target": "#555150"
-  },
-  "pow-paint": {
-    "src": "ac:PaintedPlaster017",
-    "gain": 0.12,
-    "offset": [
-      0.19,
-      0.05
-    ]
-  },
-  "mobiliyum-stone": {
-    "src": "local:mobiliyum-stone"
-  },
-  "mobiliyum-wood": {
-    "src": "ph:black_walnut_veneer_02",
-    "rotate": 90,
-    "gain": 0.88
-  },
-  "mobiliyum-teal": {
-    "src": "ac:Fabric023",
-    "gain": 0.95,
-    "target": "#173c3d",
-    "zoom": 0.37,
-    "offset": [
-      0.11,
-      0.24
-    ]
-  },
-  "mobiliyum-cream": {
-    "src": "ac:Fabric030",
-    "gain": 1.35,
-    "target": "#d3c6b3",
-    "offset": [
-      0.45,
-      0.34
-    ],
-    "zoom": 0.31
-  },
-  "mobiliyum-ceramic": {
-    "src": "local:mobiliyum-ceramic",
-    "crop": [
-      0.1,
-      0.1,
-      0.9,
-      0.9
-    ]
-  },
-  "mobiliyum-paint": {
-    "src": "ac:PaintedPlaster017",
-    "gain": 0.13,
-    "offset": [
-      0.42,
-      0.08
-    ]
-  },
+  "pow-steel": { "src": "project:POW" },
+  "pow-red-glass": { "src": "project:POW" },
+  "pow-floor": { "src": "project:POW" },
+  "pow-grid": { "src": "project:POW" },
+  "pow-diffused-light": { "src": "project:POW" },
+  "mobiliyum-teal": { "src": "project:Mobiliyum" },
+  "mobiliyum-stone": { "src": "project:Mobiliyum" },
+  "mobiliyum-wood": { "src": "project:Mobiliyum" },
   "datca-woven": {
     "src": "local:datca-woven",
     "crop": [
@@ -342,12 +254,12 @@ async function framed(b,o={}){
  return sharp(buf).resize(W,H,{fit:'cover',position:'centre',kernel:'lanczos3'}).removeAlpha().toColourspace('srgb').raw().toBuffer();
 }
 async function sample(n,o){
- if(o.src==='project:IIFF'){
+ if(o.src.startsWith('project:')){
   const src=path.join(local,'photo',n+'.webp');
   const file=path.join(out,n+'.webp');
   if(test)await fs.copyFile(src,file);
   const m=await sharp(file).metadata();
-  if(!m.width||!m.height)throw Error('Invalid IIFF sample '+n);
+  if(!m.width||!m.height)throw Error('Invalid project sample '+n);
   console.log(n,m.width,m.height);
   return;
  }
@@ -384,6 +296,6 @@ if(!test){
 await fs.mkdir(out,{recursive:true});
 const names=Object.keys(specs);
 for(let i=0;i<names.length;i+=5)await Promise.all(names.slice(i,i+5).map(n=>sample(n,specs[n])));
-if(names.length!==46)throw Error('Expected all 46 independent swatches');
-await fs.writeFile(path.join(out,'sources.json'),JSON.stringify({note:'IIFF uses supplied project samples. Other swatches are indicative colour studies.',licenses:{polyhaven:'https://polyhaven.com/license',ambientcg:'https://docs.ambientcg.com/license/'},samples:specs},null,2));
+if(names.length!==42)throw Error('Expected all 42 independent swatches');
+await fs.writeFile(path.join(out,'sources.json'),JSON.stringify({note:'IIFF, POW and Mobiliyum use supplied project samples. Other swatches are indicative colour studies.',licenses:{polyhaven:'https://polyhaven.com/license',ambientcg:'https://docs.ambientcg.com/license/'},samples:specs},null,2));
 console.log('MATERIALS_READY',names.length);

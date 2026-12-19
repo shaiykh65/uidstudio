@@ -1611,3 +1611,68 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 body[data-page="iiff"] .uid-materials__caption{display:grid;gap:4px}
 body[data-page="iiff"] .uid-materials__title{scroll-margin-block-start:24px}
 .uid-ff-and-e__media img[src$="/pendant.webp"]{clip-path:polygon(0 0,78% 0,78% 31%,100% 31%,100% 100%,0 100%);transform:translateX(2%)}
+
+/* POW and Mobiliyum drawings use the page colour through their alpha channel. */
+.project-drawing {
+  justify-content: center;
+  align-items: center;
+  padding-block: clamp(28px, 5vw, 88px);
+  scroll-margin-top: var(--header-h);
+}
+.project-drawing > .gallery-item { background: transparent; }
+.project-drawing .gallery-item:hover img { transform: none; }
+#eskiz-01 > .gallery-item { max-width: min(68%, 840px); }
+#showroom-plan > .gallery-item { max-width: min(92%, 1480px); }
+:root[data-theme="night"] body[data-page="mobiliyum"] img[src$="/saloni-mobiliyum-showroom-plan.webp"] {
+  filter: invert(1) sepia(.18);
+}
+:is([data-page="pow"], [data-page="mobiliyum"]) .uid-materials__caption {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+body[data-page="pow"] .uid-materials__grid { grid-template-columns: repeat(5, minmax(0,1fr)); }
+body[data-page="mobiliyum"] :is(.uid-materials, .uid-ff-and-e) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 84px);
+}
+body[data-page="mobiliyum"] .uid-materials__head { grid-template-columns: 1fr; gap: 22px; margin: 0; }
+body[data-page="mobiliyum"] .uid-materials__grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+body[data-page="mobiliyum"] .uid-ff-and-e__media img { padding: 10%; }
+body[data-page="mobiliyum"] .uid-ff-and-e__caption h3 { margin: 0; }
+@media(max-width:960px){
+  body[data-page="mobiliyum"] :is(.uid-materials, .uid-ff-and-e) { grid-template-columns: minmax(0,1fr); }
+  body[data-page="pow"] .uid-materials__grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  body[data-page="pow"] .uid-materials__item { grid-column: span 2; }
+  body[data-page="pow"] .uid-materials__item:nth-child(4) { grid-column: 2 / span 2; }
+}
+@media(max-width:720px){
+  #eskiz-01 > .gallery-item { max-width: 92%; }
+  #showroom-plan > .gallery-item { max-width: 100%; }
+  body[data-page="mobiliyum"] .uid-materials__grid { column-gap: clamp(7px,2vw,16px); }
+}
+@media(max-width:480px){
+  body[data-page="pow"] .uid-materials__grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  body[data-page="pow"] .uid-materials__item:nth-child(4) { grid-column: span 2; }
+  body[data-page="pow"] .uid-materials__item:last-child { grid-column: 2 / span 2; }
+}
+
+/* Keep navigation clear of the entrance, stair and handwritten notes. */
+.lightbox img:is([src$="/pow-eskiz-01.webp"],[src$="/saloni-mobiliyum-showroom-plan.webp"]) {
+  max-width: calc(100vw - 2 * clamp(8px,2vw,26px) - 120px);
+}
+@media (orientation: portrait) {
+  .lightbox img:is([src$="/pow-eskiz-01.webp"],[src$="/saloni-mobiliyum-showroom-plan.webp"]) {
+    max-width: 94vw;
+    max-height: calc(100svh - 210px);
+  }
+  .lightbox:has(img:is([src$="/pow-eskiz-01.webp"],[src$="/saloni-mobiliyum-showroom-plan.webp"])) .lightbox__nav {
+    top: auto;
+    bottom: 45px;
+    transform: none;
+  }
+}
+.project-drawing > .gallery-item { overflow: visible; }
+.project-drawing > .gallery-item::after { top: -32px; right: 0; }
