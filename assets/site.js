@@ -264,7 +264,7 @@
   const heroSlides = heroMedia ? Array.from(heroMedia.querySelectorAll('.home-hero__slide')) : [];
   if (heroSlides.length > 1) {
     const HERO_INTERVAL = 3000;
-    const key = slide => (slide.parentElement.querySelector('source')?.getAttribute('srcset') || slide.parentElement.querySelector('source')?.getAttribute('data-srcset') || '').match(/\/([a-z]+)-portrait-cover\.webp/)?.[1];
+    const key = slide => (slide.parentElement.querySelector('source')?.getAttribute('srcset') || slide.parentElement.querySelector('source')?.getAttribute('data-srcset') || '').match(/\/([a-z]+)-portrait-cover\.(?:webp|jpe?g)/)?.[1];
     const furniture = slide => ['wave','masaa'].includes(key(slide));
     const shuffle = array => {for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array;};
     const architecture=heroSlides.filter(s=>!furniture(s)), furnitureSlides=heroSlides.filter(furniture);
@@ -723,7 +723,7 @@
   document.querySelectorAll('picture.cover-picture').forEach(picture=>{
     const image=picture.querySelector('img'),source=picture.querySelector('source');
     if(!image||!source)return;
-    const key=(source.getAttribute('srcset')||source.getAttribute('data-srcset')||'').match(/\/([a-z]+)-portrait-cover\.webp/)?.[1];
+    const key=(source.getAttribute('srcset')||source.getAttribute('data-srcset')||'').match(/\/([a-z]+)-portrait-cover\.(?:webp|jpe?g)/)?.[1];
     if(!keys.has(key))return;
     const container=picture.closest('.home-hero__media,.case-hero__media,.teaser__media,.project-row__media');
     if(!container)return;

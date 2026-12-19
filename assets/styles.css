@@ -1723,3 +1723,23 @@ img[src$="/wave-icon.png"] {
 @media (max-width: 720px) {
   #wave-workstation-cutout > .gallery-item { max-width: 100%; }
 }
+
+/* Masaa: the hand-drawn studies and product packaging share the project ground. */
+#masaa-sketch-01 > .gallery-item { max-width: min(92%, 580px); }
+#masaa-sketch-02 > .gallery-item { max-width: min(86%, 410px); }
+#masaa-working-positions > .gallery-item { max-width: min(100%, 1180px); }
+#masaa-packaging-cutout > .gallery-item { max-width: min(95%, 860px); }
+#masaa-packaging-cutout { padding-block: 0; }
+body[data-page="masaa"] .case-drawings[aria-labelledby="drawings-title"] {
+  padding-bottom: clamp(38px, 6vw, 86px);
+}
+@media (max-width: 720px) {
+  #masaa-sketch-01 > .gallery-item,
+  #masaa-working-positions > .gallery-item,
+  #masaa-packaging-cutout > .gallery-item { max-width: 100%; }
+  #masaa-sketch-02 > .gallery-item { max-width: min(88%, 340px); }
+}
+/* Balance the two visible gaps around the language/theme divider on phones. */
+@media (max-width: 900px) {
+  .header-tail { gap: calc((44px - 19px) / 2); }
+}
