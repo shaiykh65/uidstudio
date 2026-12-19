@@ -1708,4 +1708,18 @@ body[data-page="iiff"] .uid-ff-and-e__media img[src$="/pablo.webp"] { padding: 3
   body[data-page="iiff"] .uid-ff-and-e__media img[src$="/pablo.webp"] { padding: 28%; }
 }
 
-
+/* Wave — each transparent plate occupies a centered gallery row. */
+#wave-positions {
+  padding-block: clamp(12px, 2vw, 32px) clamp(16px, 3vw, 44px);
+}
+#wave-positions > .gallery-item { max-width: min(100%, 1080px); }
+#wave-workstation-cutout {
+  padding-block: clamp(18px, 3vw, 44px) clamp(28px, 4vw, 60px);
+}
+#wave-workstation-cutout > .gallery-item { max-width: min(86%, 760px); }
+img[src$="/wave-icon.png"] {
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 720px) {
+  #wave-workstation-cutout > .gallery-item { max-width: 100%; }
+}
