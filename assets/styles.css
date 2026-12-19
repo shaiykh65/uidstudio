@@ -732,43 +732,50 @@ body[data-page="masaa"] .case-drawings__grid .gallery-item img { mix-blend-mode:
 
 .gallery-item button { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; }
 
-/* The hover affordance on a photograph: a small, perfectly round badge with a
-   hairline plus. The arms are drawn as gradients rather than as a glyph so they
-   stay exactly equal in length and weight at any size, and the badge lifts a
-   little as it fades in. */
+/* Interrupted Lens — approved POW study, shared by all project galleries.
+   The optical mark is independent of the full-image zoom button. SVG remains
+   resolution-independent, including on high-density touch displays. */
+@keyframes uid-lens-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
 .gallery-item::after {
+  content: "";
   pointer-events: none;
   position: absolute;
   z-index: 2;
   right: clamp(10px, 1.1vw, 16px);
   top: clamp(10px, 1.1vw, 16px);
-  width: 30px;
-  height: 30px;
-  content: "";
-  border-radius: 50%;
-  background-color: rgba(248, 246, 241, .94);
-  background-image: linear-gradient(#141210, #141210), linear-gradient(#141210, #141210);
-  background-size: 11px 1px, 1px 11px;
-  background-position: center, center;
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2032%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%20stroke%3D%22%23181514%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%223.1%22%2F%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.65%22%2F%3E%3C%2Fsvg%3E");
+  background-size: contain;
+  background-position: center;
   background-repeat: no-repeat;
-  box-shadow: 0 1px 3px rgba(20, 18, 16, .16);
-  opacity: 0;
-  transform: translateY(6px) scale(.86);
-  transition: opacity 240ms var(--ease), transform 420ms var(--ease);
-}
-
-.gallery-item:hover::after,
-.gallery-item:focus-within::after { opacity: 1; transform: translateY(0) scale(1); }
-
-/* On a white drawing sheet the light badge disappears, so the pair inverts. */
-.case-drawings .gallery-item::after {
-  background-color: #141210;
-  background-image: linear-gradient(#f8f6f1, #f8f6f1), linear-gradient(#f8f6f1, #f8f6f1);
   box-shadow: none;
+  opacity: 1;
+  transform-origin: center;
+  animation: uid-lens-breathe 4.2s ease-in-out infinite;
 }
-
-@media (hover: none) {
-  .gallery-item::after { opacity: 1; transform: none; }
+/* White drawing sheets use the same optical mark with reversed contrast. */
+.case-drawings .gallery-item::after {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2032%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%223.1%22%2F%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%20stroke%3D%22%23181514%22%20stroke-width%3D%221.65%22%2F%3E%3C%2Fsvg%3E");
+}
+body[data-page="wave"] .case-drawings .gallery-item::after,
+body[data-page="masaa"] .case-drawings .gallery-item::after {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2032%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%20stroke%3D%22%23181514%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%223.1%22%2F%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.65%22%2F%3E%3C%2Fsvg%3E");
+}
+.gallery-row:nth-of-type(even) .gallery-item::after { animation-delay: -1.4s; }
+.gallery-item:nth-child(2)::after { animation-delay: -2.1s; }
+.gallery-item:nth-child(3)::after { animation-delay: -.7s; }
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item:hover::after,
+  .gallery-item:focus-within::after { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item::after { animation: none; transform: none; }
 }
 
 .credit-note { grid-column: 1 / -1; margin: 8px 0 0; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
@@ -1665,7 +1672,16 @@ body[data-page="mobiliyum"] .uid-ff-and-e__caption h3 { margin: 0; }
   }
 }
 .project-drawing > .gallery-item { overflow: visible; }
-.project-drawing > .gallery-item::after { top: -32px; right: 0; }
+/* Transparent project drawings follow the existing project ink color. */
+.project-drawing > .gallery-item::after { top: 6px; right: 6px; }
+@supports ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+  .project-drawing > .gallery-item::after {
+    background-image: none;
+    background-color: var(--ink);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2032%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2032%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  }
+}
 
 /* Datça House — preserve the edges and transparent weave of the samples. */
 body[data-page="datca"] .uid-materials__item img {
@@ -1693,43 +1709,3 @@ body[data-page="iiff"] .uid-ff-and-e__media img[src$="/pablo.webp"] { padding: 3
 }
 
 
-/* POW — Interrupted Lens study: narrow, open optical form without a badge.
-   Only POW, both languages. Previous Scale Transition remains available as an older preview. */
-@keyframes uid-pow-lens-breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.07); }
-}
-body[data-page="pow"] .gallery-item::after {
-  width: 20px;
-  height: 20px;
-  border-radius: 0;
-  background-color: transparent;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2032%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%20stroke%3D%22%23181514%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%223.1%22%2F%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.65%22%2F%3E%3C%2Fsvg%3E");
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  box-shadow: none;
-  opacity: 1;
-  transform: none;
-  transform-origin: center;
-  transition: none;
-  animation: uid-pow-lens-breathe 4.2s ease-in-out infinite;
-}
-body[data-page="pow"] .project-drawing > .gallery-item::after {
-  top: 6px;
-  right: 6px;
-  background-image: none;
-  background-color: var(--ink);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2032%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2032%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M25%2020A11%2011%200%201%201%2014%203%20M25%2020L32%2027%20M20%206H30%20M25%201V11%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
-}
-body[data-page="pow"] .gallery-row:nth-of-type(even) .gallery-item::after { animation-delay: -1.4s; }
-body[data-page="pow"] .gallery-item:nth-child(2)::after { animation-delay: -2.1s; }
-body[data-page="pow"] .gallery-item:nth-child(3)::after { animation-delay: -.7s; }
-@media (hover: hover) and (pointer: fine) {
-  body[data-page="pow"] .gallery-item:hover::after,
-  body[data-page="pow"] .gallery-item:focus-within::after { animation-play-state: paused; }
-}
-@media (prefers-reduced-motion: reduce) {
-  body[data-page="pow"] .gallery-item::after { animation: none; transform: none; }
-}
