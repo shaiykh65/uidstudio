@@ -1632,18 +1632,11 @@ body[data-page="iiff"] .uid-materials__title{scroll-margin-block-start:24px}
   align-content: start;
 }
 body[data-page="pow"] .uid-materials__grid { grid-template-columns: repeat(5, minmax(0,1fr)); }
-body[data-page="mobiliyum"] :is(.uid-materials, .uid-ff-and-e) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
-  align-items: start;
-  gap: clamp(28px, 5vw, 84px);
-}
-body[data-page="mobiliyum"] .uid-materials__head { grid-template-columns: 1fr; gap: 22px; margin: 0; }
-body[data-page="mobiliyum"] .uid-materials__grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
-body[data-page="mobiliyum"] .uid-ff-and-e__media img { padding: 10%; }
+body[data-page="mobiliyum"] .uid-ff-and-e__media img { padding: 12%; }
+body[data-page="mobiliyum"] .uid-ff-and-e__media img:is([src$="/cubic.webp"], [src$="/icona.webp"], [src$="/ark.webp"], [src$="/lava.webp"]) { padding: 2%; }
+body[data-page="mobiliyum"] .uid-ff-and-e__media img[src$="/cushion.webp"] { padding: 18%; }
 body[data-page="mobiliyum"] .uid-ff-and-e__caption h3 { margin: 0; }
 @media(max-width:960px){
-  body[data-page="mobiliyum"] :is(.uid-materials, .uid-ff-and-e) { grid-template-columns: minmax(0,1fr); }
   body[data-page="pow"] .uid-materials__grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
   body[data-page="pow"] .uid-materials__item { grid-column: span 2; }
   body[data-page="pow"] .uid-materials__item:nth-child(4) { grid-column: 2 / span 2; }

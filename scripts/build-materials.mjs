@@ -24,8 +24,11 @@ const specs={
   "pow-grid": { "src": "project:POW" },
   "pow-diffused-light": { "src": "project:POW" },
   "mobiliyum-teal": { "src": "project:Mobiliyum" },
-  "mobiliyum-stone": { "src": "project:Mobiliyum" },
   "mobiliyum-wood": { "src": "project:Mobiliyum" },
+  "mobiliyum-fiugi-230001": { "src": "project:Mobiliyum" },
+  "mobiliyum-lendum-880": { "src": "project:Mobiliyum" },
+  "mobiliyum-miura-299": { "src": "project:Mobiliyum" },
+  "mobiliyum-burgundy": { "src": "project:Mobiliyum" },
   "datca-jute": { "src": "project:Datca" },
   "datca-rattan": { "src": "project:Datca" },
   "datca-oak": { "src": "project:Datca" },
@@ -273,6 +276,6 @@ if(!test){
 await fs.mkdir(out,{recursive:true});
 const names=Object.keys(specs);
 for(let i=0;i<names.length;i+=5)await Promise.all(names.slice(i,i+5).map(n=>sample(n,specs[n])));
-if(names.length!==42)throw Error('Expected all 42 independent swatches');
+if(names.length!==45)throw Error('Expected all 45 independent swatches');
 await fs.writeFile(path.join(out,'sources.json'),JSON.stringify({note:'IIFF, POW, Mobiliyum and Datça use supplied project samples. Other swatches are indicative colour studies.',licenses:{polyhaven:'https://polyhaven.com/license',ambientcg:'https://docs.ambientcg.com/license/'},samples:specs},null,2));
 console.log('MATERIALS_READY',names.length);
