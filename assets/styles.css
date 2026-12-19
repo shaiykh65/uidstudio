@@ -1726,3 +1726,23 @@ body[data-page="pow"] .project-drawing > .gallery-item::after {
   body[data-page="pow"] .gallery-item:hover::after,
   body[data-page="pow"] .gallery-item:focus-within::after { transform: none; }
 }
+
+/* POW — breathing Scale Transition study. The icon moves; the photo and full-image button do not. */
+@keyframes uid-pow-icon-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+body[data-page="pow"] .gallery-item::after {
+  transform-origin: center;
+  animation: uid-pow-icon-breathe 4.2s ease-in-out infinite;
+}
+body[data-page="pow"] .gallery-row:nth-of-type(even) .gallery-item::after { animation-delay: -1.4s; }
+body[data-page="pow"] .gallery-item:nth-child(2)::after { animation-delay: -2.1s; }
+body[data-page="pow"] .gallery-item:nth-child(3)::after { animation-delay: -.7s; }
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="pow"] .gallery-item:hover::after,
+  body[data-page="pow"] .gallery-item:focus-within::after { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="pow"] .gallery-item::after { animation: none; transform: none; }
+}
