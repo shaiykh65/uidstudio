@@ -26,35 +26,12 @@ const specs={
   "mobiliyum-teal": { "src": "project:Mobiliyum" },
   "mobiliyum-stone": { "src": "project:Mobiliyum" },
   "mobiliyum-wood": { "src": "project:Mobiliyum" },
-  "datca-woven": {
-    "src": "local:datca-woven",
-    "crop": [
-      0.15,
-      0.15,
-      0.85,
-      0.85
-    ]
-  },
-  "datca-timber": {
-    "src": "local:datca-timber"
-  },
-  "datca-mineral": {
-    "src": "local:datca-mineral"
-  },
-  "datca-cane": {
-    "src": "local:datca-cane"
-  },
-  "datca-rug": {
-    "src": "local:datca-rug"
-  },
-  "datca-paint": {
-    "src": "ac:PaintedPlaster017",
-    "gain": 0.16,
-    "offset": [
-      0.28,
-      0.18
-    ]
-  },
+  "datca-jute": { "src": "project:Datca" },
+  "datca-rattan": { "src": "project:Datca" },
+  "datca-oak": { "src": "project:Datca" },
+  "datca-plaster": { "src": "project:Datca" },
+  "datca-burnished": { "src": "project:Datca" },
+  "datca-linen": { "src": "project:Datca" },
   "manisa-marble": {
     "src": "local:manisa-marble"
   },
@@ -297,5 +274,5 @@ await fs.mkdir(out,{recursive:true});
 const names=Object.keys(specs);
 for(let i=0;i<names.length;i+=5)await Promise.all(names.slice(i,i+5).map(n=>sample(n,specs[n])));
 if(names.length!==42)throw Error('Expected all 42 independent swatches');
-await fs.writeFile(path.join(out,'sources.json'),JSON.stringify({note:'IIFF, POW and Mobiliyum use supplied project samples. Other swatches are indicative colour studies.',licenses:{polyhaven:'https://polyhaven.com/license',ambientcg:'https://docs.ambientcg.com/license/'},samples:specs},null,2));
+await fs.writeFile(path.join(out,'sources.json'),JSON.stringify({note:'IIFF, POW, Mobiliyum and Datça use supplied project samples. Other swatches are indicative colour studies.',licenses:{polyhaven:'https://polyhaven.com/license',ambientcg:'https://docs.ambientcg.com/license/'},samples:specs},null,2));
 console.log('MATERIALS_READY',names.length);

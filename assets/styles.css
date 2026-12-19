@@ -1676,3 +1676,20 @@ body[data-page="mobiliyum"] .uid-ff-and-e__caption h3 { margin: 0; }
 }
 .project-drawing > .gallery-item { overflow: visible; }
 .project-drawing > .gallery-item::after { top: -32px; right: 0; }
+
+/* Datça House — preserve the edges and transparent weave of the samples. */
+body[data-page="datca"] .uid-materials__item img {
+  background: transparent;
+  object-fit: contain;
+}
+body[data-page="datca"] .uid-materials__caption {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+body[data-page="datca"] .uid-ff-and-e__media img { padding: 10%; }
+body[data-page="datca"] .uid-ff-and-e__media img[src$="/chaise-sofa.webp"] { padding: 0; }
+body[data-page="datca"] .uid-ff-and-e__media img[src$="/coffee-table.webp"] { padding: 6%; }
+body[data-page="datca"] .uid-ff-and-e__media img[src$="/cushions.webp"],
+body[data-page="datca"] .uid-ff-and-e__media img[src$="/lanterns.webp"] { padding: 17%; }
+body[data-page="datca"] .uid-ff-and-e__media img[src$="/coastal-relief.webp"] { padding: 6%; }
