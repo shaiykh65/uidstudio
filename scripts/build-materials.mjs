@@ -11,44 +11,13 @@ const dist=test?'/tmp/uid-photo-output':path.join(root,'dist');
 const out=test?dist:path.join(dist,'assets/images/materials/photo');
 const W=840,H=1200;
 const specs={
-  "iiff-timber": {
-    "src": "ph:oak_veneer_01",
-    "gain": 1.2,
-    "zoom": 0.83,
-    "offset": [
-      0.08,
-      0.04
-    ]
-  },
-  "iiff-stone": {
-    "src": "local:iiff-stone",
-    "crop": [
-      0.04,
-      0.04,
-      0.96,
-      0.96
-    ]
-  },
-  "iiff-figured-wood": {
-    "src": "local:iiff-figured-wood"
-  },
-  "iiff-paisley": {
-    "src": "local:iiff-paisley"
-  },
-  "iiff-upholstery": {
-    "src": "ac:Fabric030",
-    "target": "#b1a294",
-    "gain": 1.45,
-    "zoom": 0.36,
-    "offset": [
-      0.25,
-      0.19
-    ]
-  },
-  "iiff-paint": {
-    "src": "ac:PaintedPlaster017",
-    "gain": 0.16
-  },
+  // The IIFF catalogue uses the supplied finishes directly, with framing handled by CSS.
+  "iiff-picasso": { "src": "project:IIFF" },
+  "iiff-gold-travertine": { "src": "project:IIFF" },
+  "iiff-sottsass-grey": { "src": "project:IIFF" },
+  "iiff-pablo-paisley": { "src": "project:IIFF" },
+  "iiff-orion-yanki": { "src": "project:IIFF" },
+  "iiff-s4005-y20r": { "src": "project:IIFF" },
   "pow-red-glass": {
     "src": "local:pow-red-glass",
     "crop": [
@@ -373,6 +342,15 @@ async function framed(b,o={}){
  return sharp(buf).resize(W,H,{fit:'cover',position:'centre',kernel:'lanczos3'}).removeAlpha().toColourspace('srgb').raw().toBuffer();
 }
 async function sample(n,o){
+ if(o.src==='project:IIFF'){
+  const src=path.join(local,'photo',n+'.webp');
+  const file=path.join(out,n+'.webp');
+  if(test)await fs.copyFile(src,file);
+  const m=await sharp(file).metadata();
+  if(!m.width||!m.height)throw Error('Invalid IIFF sample '+n);
+  console.log(n,m.width,m.height);
+  return;
+ }
  let source=await framed(await load(o.src),o),avg=mean(source),target=null;
  if(o.target)target=hex(o.target);
  else if(!o.src.startsWith('local:')&&o.gain!=null){target=mean(await framed(await load('local:'+n)));}
@@ -407,5 +385,5 @@ await fs.mkdir(out,{recursive:true});
 const names=Object.keys(specs);
 for(let i=0;i<names.length;i+=5)await Promise.all(names.slice(i,i+5).map(n=>sample(n,specs[n])));
 if(names.length!==46)throw Error('Expected all 46 independent swatches');
-await fs.writeFile(path.join(out,'sources.json'),JSON.stringify({note:'Indicative colour-matched studies; not verified manufacturer product specifications.',licenses:{polyhaven:'https://polyhaven.com/license',ambientcg:'https://docs.ambientcg.com/license/'},samples:specs},null,2));
+await fs.writeFile(path.join(out,'sources.json'),JSON.stringify({note:'IIFF uses supplied project samples. Other swatches are indicative colour studies.',licenses:{polyhaven:'https://polyhaven.com/license',ambientcg:'https://docs.ambientcg.com/license/'},samples:specs},null,2));
 console.log('MATERIALS_READY',names.length);
