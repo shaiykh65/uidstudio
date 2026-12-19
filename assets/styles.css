@@ -1600,8 +1600,6 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 .uid-ff-and-e__media{position:relative;width:100%;aspect-ratio:1 / 1;min-width:0;min-height:0;overflow:hidden;background:transparent}
 .uid-ff-and-e__media img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;aspect-ratio:1 / 1;padding:5%}
 .uid-ff-and-e__media img[src$="/orion.webp"],.uid-ff-and-e__media img[src$="/pera.webp"]{padding:1.5%}
-.uid-ff-and-e__media img[src$="/pendant.webp"]{padding:12%}
-.uid-ff-and-e__media img[src$="/gama-open.webp"],.uid-ff-and-e__media img[src$="/gama-closed.webp"]{padding:10%}
 .uid-ff-and-e__caption{padding-top:15px;border-top:1px solid var(--line)}
 .uid-ff-and-e__caption h3{font-size:clamp(14px,1.3vw,19px);font-weight:520;line-height:1.35;letter-spacing:-.01em;margin:0 0 5px;overflow-wrap:anywhere}
 .uid-ff-and-e__caption p{font-size:12px;color:var(--muted);line-height:1.4;margin:0;overflow-wrap:anywhere}
@@ -1610,7 +1608,6 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 /* IIFF sample labels and catalogue cutouts */
 body[data-page="iiff"] .uid-materials__caption{display:grid;gap:4px}
 body[data-page="iiff"] .uid-materials__title{scroll-margin-block-start:24px}
-.uid-ff-and-e__media img[src$="/pendant.webp"]{clip-path:polygon(0 0,78% 0,78% 31%,100% 31%,100% 100%,0 100%);transform:translateX(2%)}
 
 /* POW and Mobiliyum drawings use the page colour through their alpha channel. */
 .project-drawing {
