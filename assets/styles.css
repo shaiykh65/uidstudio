@@ -1757,3 +1757,10 @@ body[data-page="masaa"] .case-drawings__grid > .masaa-technical-plate { backgrou
   body[data-page="masaa"] .case-drawings__grid > .masaa-technical-plate { max-width: 100%; }
   .masaa-technical-plate::after { top: 0; right: 0; }
 }
+
+/* Sketch-only breathing room: retain the original gallery frame and full-size lightbox. */
+:is(.gallery-item--sketch, #eskiz-01 > .gallery-item, #masaa-sketch-01 > .gallery-item, #masaa-sketch-02 > .gallery-item) > img, 
+:is(.gallery-item--sketch, #eskiz-01 > .gallery-item, #masaa-sketch-01 > .gallery-item, #masaa-sketch-02 > .gallery-item):hover > img {
+  transform: scale(.85);
+  transform-origin: center;
+}
