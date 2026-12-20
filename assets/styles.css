@@ -1764,3 +1764,12 @@ body[data-page="masaa"] .case-drawings__grid > .masaa-technical-plate { backgrou
   transform: scale(.85);
   transform-origin: center;
 }
+
+/* Floor-plan plates follow the same centered 7.5% inset as concept sketches. */
+#showroom-plan > .gallery-item > img,
+#showroom-plan > .gallery-item:hover > img,
+body[data-page="renders"] .gallery-item > img:is([src$="/portfolio-p140.webp"], [src$="/portfolio-p141.webp"]),
+body[data-page="renders"] .gallery-item:hover > img:is([src$="/portfolio-p140.webp"], [src$="/portfolio-p141.webp"]) {
+  transform: scale(.85);
+  transform-origin: center;
+}
