@@ -1352,10 +1352,10 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
   stroke-linejoin: round;
   transition: opacity 260ms ease, transform 420ms var(--ease);
 }
-.theme-toggle__sun { opacity: 1; transform: rotate(0) scale(1); }
-.theme-toggle__moon { opacity: 0; transform: rotate(-32deg) scale(.75); }
-[data-theme="night"] .theme-toggle__sun { opacity: 0; transform: rotate(32deg) scale(.75); }
-[data-theme="night"] .theme-toggle__moon { opacity: 1; transform: rotate(0) scale(1); }
+.theme-toggle__sun { opacity: 0; transform: rotate(32deg) scale(.75); }
+.theme-toggle__moon { opacity: 1; transform: rotate(0) scale(1); }
+[data-theme="night"] .theme-toggle__sun { opacity: 1; transform: rotate(0) scale(1); }
+[data-theme="night"] .theme-toggle__moon { opacity: 0; transform: rotate(-32deg) scale(.75); }
 .theme-toggle:hover { color: var(--muted); }
 .theme-toggle:focus-visible { outline-offset: -2px; }
 
@@ -1742,4 +1742,18 @@ body[data-page="masaa"] .case-drawings[aria-labelledby="drawings-title"] {
 /* Balance the two visible gaps around the language/theme divider on phones. */
 @media (max-width: 900px) {
   .header-tail { gap: calc((44px - 19px) / 2); }
+}
+
+
+/* Masaa technical plate: transparent white linework, with its original geometry. */
+body[data-page="masaa"] .case-drawings__grid > .masaa-technical-plate { background: transparent; max-width: 1180px; margin-inline: auto; }
+.masaa-technical-plate:hover img { transform: none; }
+.lightbox img[src$="/masaa-drawing-transparent.png"] { max-width: calc(100vw - 2 * clamp(8px,2vw,26px) - 120px); }
+@media (orientation: portrait) {
+  .lightbox img[src$="/masaa-drawing-transparent.png"] { max-width: 96vw; max-height: calc(100svh - 210px); }
+  .lightbox:has(img[src$="/masaa-drawing-transparent.png"]) .lightbox__nav { top: auto; bottom: 45px; transform: none; }
+}
+@media(max-width:720px) {
+  body[data-page="masaa"] .case-drawings__grid > .masaa-technical-plate { max-width: 100%; }
+  .masaa-technical-plate::after { top: 0; right: 0; }
 }

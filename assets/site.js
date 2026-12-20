@@ -67,10 +67,9 @@
     }
     themeRoot.dataset.theme = theme;
     const night = theme === 'night';
-    const label = LANG === 'tr' ? 'Gece modu' : 'Night mode';
+    const label = LANG === 'tr' ? (night ? 'Gündüz moduna geç' : 'Gece moduna geç') : (night ? 'Switch to day mode' : 'Switch to night mode');
     themeButton.setAttribute('aria-label', label);
-    themeButton.setAttribute('aria-pressed', String(night));
-    themeButton.title = LANG === 'tr' ? (night ? 'Gündüz moduna geç' : 'Gece moduna geç') : (night ? 'Switch to day mode' : 'Switch to night mode');
+    themeButton.title = label;
     const meta = doc.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = getComputedStyle(body).getPropertyValue('--paper').trim();
   };
@@ -412,7 +411,7 @@
       const source = target.querySelector('img') || target.closest('.gallery-item, .render-card')?.querySelector('img');
       if (!source) return;
       current = index;
-      image.src = source.currentSrc || source.src;
+      image.src = source.dataset.zoomSrc || source.currentSrc || source.src;
       image.alt = source.alt;
       caption.textContent = source.dataset.caption || source.alt;
     };
@@ -741,3 +740,4 @@
   document.addEventListener('visibilitychange',refresh);
   if(motion.addEventListener)motion.addEventListener('change',refresh);else if(motion.addListener)motion.addListener(refresh);
 })();
+
