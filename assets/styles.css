@@ -1318,13 +1318,18 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 }
 
 /* A discreet architectural line icon, separated from the language selector. */
-.header-tail { gap: clamp(8px, 1.2vw, 18px); }
+.header-tail {
+  --theme-control-size: 44px;
+  --theme-icon-size: 19px;
+  /* The divider starts at the control edge; mirror the icon's centered inset. */
+  gap: calc((var(--theme-control-size) - var(--theme-icon-size)) / 2);
+}
 .theme-toggle {
   position: relative;
   display: grid;
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
+  flex: 0 0 var(--theme-control-size);
+  width: var(--theme-control-size);
+  height: var(--theme-control-size);
   padding: 0;
   place-items: center;
   border: 0;
@@ -1343,8 +1348,8 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 }
 .theme-toggle__icon {
   grid-area: 1 / 1;
-  width: 19px;
-  height: 19px;
+  width: var(--theme-icon-size);
+  height: var(--theme-icon-size);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.35;
@@ -1371,10 +1376,8 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 @media (min-width: 901px) and (max-width: 1150px) {
   .site-header { column-gap: 14px; }
   .site-nav { gap: 18px; }
-  .header-tail { gap: 6px; }
 }
 @media (max-width: 900px) {
-  .header-tail { gap: 4px; }
   :root.is-theme-changing .site-nav {
     transition: opacity 280ms ease, transform 380ms var(--ease), visibility 0s linear 380ms, background-color 440ms ease;
   }
@@ -1385,7 +1388,6 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 @media (max-width: 400px) {
   .site-header { padding-inline: 10px; column-gap: 4px; }
   .site-header .brand { gap: 7px; font-size: 11px; letter-spacing: .10em; white-space: nowrap; }
-  .header-tail { gap: 2px; }
   .lang-switch { gap: 4px; letter-spacing: .04em; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1740,10 +1742,6 @@ body[data-page="masaa"] .case-drawings[aria-labelledby="drawings-title"] {
   #masaa-working-positions > .gallery-item,
   #masaa-packaging-cutout > .gallery-item { max-width: 100%; }
   #masaa-sketch-02 > .gallery-item { max-width: min(88%, 340px); }
-}
-/* Balance the two visible gaps around the language/theme divider on phones. */
-@media (max-width: 900px) {
-  .header-tail { gap: calc((44px - 19px) / 2); }
 }
 
 
