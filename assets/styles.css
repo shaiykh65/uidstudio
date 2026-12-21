@@ -647,7 +647,7 @@ figure { margin: 0; }
 .project-row__copy p {
   max-width: min(100%, 390px);
   margin: 0;
-  align-self: center;
+  align-self: start;
   color: var(--muted);
   font-size: clamp(14px, 1.2vw, 16px);
   line-height: 1.48;
