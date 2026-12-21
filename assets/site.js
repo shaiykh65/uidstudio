@@ -349,6 +349,69 @@
     node.innerHTML = text.split(/\s+/).map((word) => `<span class="word" aria-hidden="true"><span>${word}</span></span>`).join(' ');
   });
 
+  // Use the real available column width, not just viewport breakpoints.
+  // A word that is wider than a headline's column reduces the headline size
+  // before wrapping. Keep the author's original scale whenever it fits.
+  const editorialTitles = Array.from(doc.querySelectorAll(
+    'h1, h2, h3, .case-intro__lead, .studio-lead, .statement__text'
+  ));
+  const originalTitleSizes = new Map(editorialTitles.map(node => [node, node.style.fontSize]));
+  const measureContext = doc.createElement('canvas').getContext('2d');
+  const fitEditorialTitles = () => {
+    if (!measureContext) return;
+    for (const node of editorialTitles) {
+      node.style.fontSize = originalTitleSizes.get(node);
+      const width = node.clientWidth;
+      if (!width || !node.getClientRects().length) continue;
+      const style = getComputedStyle(node);
+      const size = parseFloat(style.fontSize);
+      if (!size) continue;
+      measureContext.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+      const spacing = parseFloat(style.letterSpacing) || 0;
+      let content = node.getAttribute('aria-label') || node.textContent;
+      if (style.textTransform === 'uppercase') content = content.toLocaleUpperCase(LANG);
+      if (style.textTransform === 'lowercase') content = content.toLocaleLowerCase(LANG);
+      const widths = content.trim().split(/\s+/).map(word =>
+        measureContext.measureText(word).width + Math.max(0, spacing) * word.length
+      );
+      const longest = Math.max(0, ...widths);
+      // A small safety margin allows for font rounding and italic overhang.
+      if (longest > width - 4) {
+        const minimum = Math.min(size, 16);
+        node.style.fontSize = Math.max(minimum, Math.floor(size * Math.max(1, width - 4) / longest)) + 'px';
+      }
+    }
+  };
+  let titleFitFrame = 0;
+  const scheduleTitleFit = () => {
+    if (titleFitFrame) return;
+    titleFitFrame = requestAnimationFrame(() => {
+      titleFitFrame = 0;
+      fitEditorialTitles();
+    });
+  };
+  fitEditorialTitles();
+  window.addEventListener('resize', scheduleTitleFit, { passive: true });
+  window.addEventListener('pageshow', scheduleTitleFit);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(scheduleTitleFit);
+  // Refit when a grid column changes size without resizing the window.
+  // Only width changes trigger a fit, so line-height changes cannot loop.
+  if ('ResizeObserver' in window) {
+    const observedWidths = new WeakMap();
+    const titleObserver = new ResizeObserver(entries => {
+      let changed = false;
+      for (const entry of entries) {
+        const width = entry.contentRect.width;
+        if (observedWidths.get(entry.target) !== width) {
+          observedWidths.set(entry.target, width);
+          changed = true;
+        }
+      }
+      if (changed) scheduleTitleFit();
+    });
+    editorialTitles.forEach(node => titleObserver.observe(node));
+  }
+
   const reveals = doc.querySelectorAll('[data-reveal], .teaser, .project-row, .gallery-item, .render-card');
   // Reveal anything already on screen, without touching what is still below the
   // fold (so the scroll-in effect is preserved). Used as a safety net because
@@ -859,4 +922,5 @@
   document.addEventListener('visibilitychange',refresh);
   if(motion.addEventListener)motion.addEventListener('change',refresh);else if(motion.addListener)motion.addListener(refresh);
 })();
+
 
