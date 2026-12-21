@@ -1844,20 +1844,13 @@ body[data-page="iiff"] .uid-ff-and-e__media img[src$="/pablo.webp"] { padding: 3
 
 /* Wave — each transparent plate occupies a centered gallery row. */
 #wave-positions {
-  padding-block: clamp(12px, 2vw, 32px) clamp(16px, 3vw, 44px);
+  /* 65% of the actual plate height: width × 275/1641 × .65. */
+  padding-block: min(10.8927%, 117.64px);
 }
 #wave-positions > .gallery-item { max-width: min(100%, 1080px); }
-#wave-workstation-cutout {
-  padding-block: clamp(18px, 3vw, 44px) clamp(28px, 4vw, 60px);
-}
-#wave-workstation-cutout > .gallery-item { max-width: min(86%, 760px); }
 img[src$="/wave-icon.png"] {
   filter: brightness(0) invert(1);
 }
-@media (max-width: 720px) {
-  #wave-workstation-cutout > .gallery-item { max-width: 100%; }
-}
-
 /* Masaa: the hand-drawn studies and product packaging share the project ground. */
 #masaa-sketch-01 > .gallery-item { max-width: min(92%, 580px); }
 #masaa-sketch-02 > .gallery-item { max-width: min(86%, 410px); }
@@ -2005,3 +1998,25 @@ body.is-settled .split-text .word { overflow: visible; }
   -webkit-hyphens: auto;
   hyphens: auto;
 }
+
+/* Transparent cutaways use the current project ground in either appearance. */
+.gallery-item.gallery-item--transparent { background: transparent; }
+.gallery-item.gallery-item--transparent:hover img { transform: none; }
+
+/* The technical plate retains its full-resolution zoom; inset the on-page PNG. */
+.masaa-technical-plate picture > img,
+.masaa-technical-plate:hover picture > img {
+  transform: scale(.85);
+  transform-origin: center;
+}
+
+/* Day/night counterparts stay side by side, including narrow touch screens. */
+.gallery-row.gallery-row--comparison {
+  flex-direction: row;
+  width: 100%;
+  margin-inline: auto;
+  gap: clamp(10px, 2vw, 24px);
+}
+.gallery-row--comparison > .gallery-item { flex: 1 1 0%; width: auto; min-width: 0; }
+.gallery-row--render-pair { max-width: 1080px; }
+.gallery-row--plan-pair { max-width: 820px; }
