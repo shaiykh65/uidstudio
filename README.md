@@ -1,8 +1,8 @@
 # UID Studio
 
 Portfolio site for UID Studio — interior architecture, retail and showroom design,
-and architectural CGI by Umut İdil. Static HTML, one stylesheet, one script; no
-build step, no dependencies.
+and architectural CGI by Umut İdil. Static HTML, one stylesheet, one runtime script; the production build copies
+and validates locally versioned assets without generating textures.
 
 ## Pages
 
@@ -79,7 +79,13 @@ host: `/work` serves `work.html` and `/tr/project-manisa` serves
 
 ## Publishing
 
-Upload the HTML files, `tr/`, `assets/` and `sitemap.xml`. The inquiry form validates the fields and opens a localized email draft through `mailto:`. The visitor reviews and sends it in their email application. No form backend is required.
+Run `npm run build` to create the `dist/` publish directory. Netlify (`netlify.toml`)
+and Vercel (`vercel.json`) use the same offline asset-copy and validation step.
+All production images, including photo material swatches, are committed under
+`assets/images/`. The optional `npm run build:materials` command regenerates
+material studies from their original sources in `dist/`; only reviewed outputs
+should be copied into the source assets and committed. The normal production
+build makes no network requests for material images. The inquiry form validates the fields and opens a localized email draft through `mailto:`. The visitor reviews and sends it in their email application. No form backend is required.
 
 The Powered by Netlify badge is a hosting setting, not part of these source
 files. It can be disabled in **Project configuration → General → Powered by
