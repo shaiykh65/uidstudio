@@ -17,6 +17,18 @@ for (const entry of entries) {
   }
 }
 
+// Keep the published Netlify rug sample unchanged until the studio approves
+// a replacement. The Vercel preview can still show the reference-inspired PNG.
+if (process.env.UID_MANISA_RUG === 'legacy') {
+  const temporary = 'src="/assets/images/materials/photo/manisa-rug-reference.png" width="1049" height="1499"';
+  const approved = 'src="/assets/images/materials/photo/manisa-rug.webp" width="840" height="1200"';
+  for (const page of ['project-manisa.html', 'tr/project-manisa.html']) {
+    const file = path.join(dist, page);
+    const source = await fs.readFile(file, 'utf8');
+    if (source.includes(temporary)) await fs.writeFile(file, source.replace(temporary, approved));
+  }
+}
+
 const origin = 'https://uid.invalid';
 const referenced = new Set();
 function register(value, page) {

@@ -924,3 +924,151 @@
 })();
 
 
+
+/* UID Studio — quiet motion. Native pointers and native touch/keyboard scrolling
+   remain authoritative; this layer only enriches fine mouse interaction. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const body = document.body;
+  const media = matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const cursor = document.createElement('span');
+  cursor.className = 'uid-cursor-mark';
+  cursor.setAttribute('aria-hidden', 'true');
+  body.appendChild(cursor);
+
+  const blocked = () => root.classList.contains('is-menu-open') ||
+    root.classList.contains('is-lightbox-open') || body.classList.contains('is-leaving');
+  const inputTarget = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), iframe, video[controls]';
+  const interactive = 'a[href], button, [role="button"], [data-zoom], summary, label[for]';
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+  // Keep the cross beside (never in place of) the true pointer. The bounded
+  // lag makes the mark feel alive while keeping its position legible.
+  let cursorFrame = 0, cursorTime = 0, visible = false;
+  let mx = 0, my = 0, cx = 0, cy = 0, angle = 0, scale = 1, desiredScale = 1;
+  const hideCursor = () => {
+    visible = false;
+    cursor.classList.remove('is-visible');
+    cancelAnimationFrame(cursorFrame);
+    cursorFrame = 0;
+    cursorTime = 0;
+  };
+  const drawCursor = (now) => {
+    cursorFrame = 0;
+    if (!visible || !media.matches || blocked() || document.hidden) { hideCursor(); return; }
+    const dt = cursorTime ? clamp(now - cursorTime, 1, 40) : 16.7;
+    cursorTime = now;
+    const a = 1 - Math.exp(-dt / 54);
+    const dx = mx - cx, dy = my - cy;
+    cx = mx - clamp(dx * (1 - a), -7, 7);
+    cy = my - clamp(dy * (1 - a), -7, 7);
+    angle += (clamp(dx * .8, -8, 8) - angle) * a;
+    scale += (desiredScale - scale) * a;
+    const left = mx > innerWidth - 38 ? -23 : 14;
+    const top = my > innerHeight - 38 ? -23 : 15;
+    cursor.style.transform = 'translate3d(' + (cx + left).toFixed(2) + 'px,' +
+      (cy + top).toFixed(2) + 'px,0) rotate(' + angle.toFixed(2) +
+      'deg) scale(' + scale.toFixed(3) + ')';
+    if (Math.abs(mx - cx) + Math.abs(my - cy) > .1 ||
+        Math.abs(angle) > .04 || Math.abs(desiredScale - scale) > .003) {
+      cursorFrame = requestAnimationFrame(drawCursor);
+    } else {
+      cx = mx; cy = my; angle = 0; scale = desiredScale;
+      cursor.style.transform = 'translate3d(' + (cx + left) + 'px,' +
+        (cy + top) + 'px,0) scale(' + scale + ')';
+      cursorTime = 0;
+    }
+  };
+  document.addEventListener('pointermove', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!media.matches || event.pointerType !== 'mouse' || blocked() || document.hidden ||
+        !target || target.closest(inputTarget) || event.buttons) { hideCursor(); return; }
+    mx = event.clientX; my = event.clientY;
+    desiredScale = target.closest(interactive) ? 1.12 : 1;
+    if (!visible) {
+      cx = mx; cy = my; angle = 0; scale = 1;
+      cursor.style.transform = 'translate3d(' + (mx + (mx > innerWidth - 38 ? -23 : 14)) + 'px,' +
+        (my + (my > innerHeight - 38 ? -23 : 15)) + 'px,0)';
+      cursor.classList.add('is-visible');
+      visible = true;
+    }
+    if (!cursorFrame) cursorFrame = requestAnimationFrame(drawCursor);
+  }, { passive: true });
+  document.addEventListener('pointerout', (event) => { if (!event.relatedTarget) hideCursor(); }, { passive: true });
+  root.addEventListener('pointerleave', hideCursor);
+
+  // Ease physical wheel steps with an approximately 100 ms time constant.
+  // Precision trackpads already supply inertia. Unrecognised, horizontal and
+  // modifier-wheel events are passed through so zoom and OS gestures are native.
+  let scrollFrame = 0, scrollTime = 0, goal = 0, lastWrite = 0;
+  const maxY = () => Math.max(0, (document.scrollingElement || root).scrollHeight - innerHeight);
+  const stopGlide = () => {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+    scrollTime = 0;
+    root.classList.remove('uid-wheel-glide');
+  };
+  const glide = (now) => {
+    if (!media.matches || blocked() || document.hidden) { stopGlide(); return; }
+    const dt = scrollTime ? clamp(now - scrollTime, 1, 40) : 16.7;
+    scrollTime = now;
+    const current = window.scrollY;
+    goal = clamp(goal, 0, maxY());
+    const remaining = goal - current;
+    const end = Math.abs(remaining) <= 1;
+    // A whole-pixel minimum on the tail avoids subpixel rounding stalls.
+    const step = Math.sign(remaining) * Math.min(Math.abs(remaining),
+      Math.max(1, Math.abs(remaining) * (1 - Math.exp(-dt / 105))));
+    lastWrite = end ? goal : current + step;
+    window.scrollTo(0, lastWrite);
+    if (end) stopGlide();
+    else scrollFrame = requestAnimationFrame(glide);
+  };
+  const nestedScroll = (target) => {
+    for (let node = target; node && node !== body && node !== root; node = node.parentElement) {
+      if (node.scrollHeight > node.clientHeight + 2 &&
+          /^(auto|scroll|overlay)$/.test(getComputedStyle(node).overflowY)) return true;
+    }
+    return false;
+  };
+  document.addEventListener('wheel', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const delta = Math.abs(event.deltaY);
+    const discrete = event.deltaMode === 1 ||
+      (event.deltaMode === 0 && delta >= 80 && (delta % 100 === 0 || delta % 120 === 0));
+    if (!media.matches || blocked() || document.hidden || !event.cancelable || event.defaultPrevented ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.deltaX ||
+        !delta || !discrete || !target || target.closest(inputTarget) || nestedScroll(target)) {
+      if (scrollFrame) stopGlide();
+      return;
+    }
+    const max = maxY();
+    const from = scrollFrame ? goal : window.scrollY;
+    const amount = event.deltaMode === 1 ? event.deltaY * 24 : event.deltaY;
+    const next = clamp(from + amount, 0, max);
+    if (!max || (Math.abs(next - from) < .5 && !scrollFrame)) return;
+    event.preventDefault();
+    goal = next;
+    if (!scrollFrame) {
+      lastWrite = window.scrollY;
+      root.classList.add('uid-wheel-glide');
+      scrollFrame = requestAnimationFrame(glide);
+    }
+  }, { passive: false });
+  // Native scroll actions and focus movement always win over the glide.
+  window.addEventListener('scroll', () => {
+    if (scrollFrame && Math.abs(window.scrollY - lastWrite) > 3) stopGlide();
+  }, { passive: true });
+  document.addEventListener('pointerdown', () => { stopGlide(); hideCursor(); }, { passive: true });
+  document.addEventListener('keydown', () => { stopGlide(); hideCursor(); });
+  document.addEventListener('focusin', stopGlide);
+  window.addEventListener('hashchange', stopGlide);
+  window.addEventListener('resize', () => { stopGlide(); hideCursor(); }, { passive: true });
+  const suspend = () => { stopGlide(); hideCursor(); };
+  window.addEventListener('blur', suspend);
+  window.addEventListener('pagehide', suspend);
+  document.addEventListener('visibilitychange', suspend);
+  if (media.addEventListener) media.addEventListener('change', suspend);
+  else if (media.addListener) media.addListener(suspend);
+})();

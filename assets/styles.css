@@ -2078,3 +2078,33 @@ body[data-page="renders"] .gallery-row--plan-pair > .gallery-item:hover > img {
   transform: translate(-50%, -50%) scale(.85);
   transform-origin: center;
 }
+
+/* Quiet pointer signature: scaled from the 12 px / 2.25 px wordmark.
+   The native pointer remains visible; this purely decorative cross never
+   intercepts interaction and is absent when motion is reduced. */
+.uid-cursor-mark {
+  position: fixed;
+  z-index: 2147483000;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat,
+              linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  color: var(--ink);
+  filter: drop-shadow(0 0 1px var(--paper));
+  transform: translate3d(-100px, -100px, 0);
+  transform-origin: center;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  display: none;
+}
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .uid-cursor-mark { display: block; transition: opacity 160ms ease; }
+  .uid-cursor-mark.is-visible { opacity: .78; }
+  html.is-menu-open .uid-cursor-mark,
+  html.is-lightbox-open .uid-cursor-mark,
+  body.is-leaving .uid-cursor-mark { opacity: 0; }
+  html.uid-wheel-glide { scroll-behavior: auto; }
+}
