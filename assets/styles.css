@@ -150,7 +150,7 @@ figure { margin: 0; }
   gap: 16px;
   font-size: 16px;
   line-height: 1.15;
-  font-weight: 720;
+  font-weight: 612;
   letter-spacing: 1.68px;
   text-transform: uppercase;
   white-space: nowrap;
@@ -161,6 +161,8 @@ figure { margin: 0; }
    the uppercase letters in the actual system font. The 12px fallback
    retains the original proportions in browsers without cap units. */
 .brand__mark {
+  /* Keep the selected mark geometry and its cap-based size unchanged. */
+  font-weight: 720;
   --mark-half-stroke: 1.125px;
   --mark-start: calc(50% - var(--mark-half-stroke));
   --mark-end: calc(50% + var(--mark-half-stroke));
@@ -761,6 +763,7 @@ figure { margin: 0; }
 body[data-page="wave"] .case-drawings__grid > .gallery-item,
 body[data-page="wave"] .gallery-item--sketch { background: var(--paper); }
 body[data-page="wave"] .case-drawings__grid .gallery-item img { mix-blend-mode: normal; }
+body[data-page="wave"] .case-drawings__grid > .wave-technical-plate { background: transparent; }
 body[data-page="wave"] .gallery-item--sketch img { filter: none; }
 body[data-page="masaa"] .case-drawings__grid > .gallery-item { background: var(--paper); }
 body[data-page="masaa"] .case-drawings__grid .gallery-item img { mix-blend-mode: normal; }
