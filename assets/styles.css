@@ -2018,8 +2018,12 @@ body.is-settled .split-text .word { overflow: visible; }
   gap: clamp(10px, 2vw, 24px);
 }
 .gallery-row--comparison > .gallery-item { flex: 1 1 0%; width: auto; min-width: 0; }
-.gallery-row--render-pair { max-width: 1080px; }
-.gallery-row--plan-pair { max-width: 820px; }
+/* Comparison rows use the same full gallery measure as every other row. */
+body[data-page="renders"] .case-gallery > .gallery-row {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
 
 /* Masaa working-position study: 15% visual inset, without reducing zoom resolution. */
 #masaa-working-positions > .gallery-item > img,
@@ -2038,4 +2042,39 @@ body[data-page="renders"] .gallery-row--plan-pair > .gallery-item {
 body[data-page="renders"] :is(.gallery-row--plan-pair, .lightbox) img:is([src$="/portfolio-p140.webp"], [src$="/portfolio-p141.webp"]) {
   -webkit-clip-path: polygon(22.75% 15.40%, 73.80% 15.40%, 73.80% 33.48%, 82.60% 33.48%, 82.60% 83.90%, 22.75% 83.90%);
   clip-path: polygon(22.75% 15.40%, 73.80% 15.40%, 73.80% 33.48%, 82.60% 33.48%, 82.60% 83.90%, 22.75% 83.90%);
+}
+
+/* Selected Renders: a common left/right gallery grid at every viewport size. */
+body[data-page="renders"] .gallery-row.gallery-row--comparison {
+  gap: clamp(16px, 2vw, 32px);
+}
+@media (max-width: 640px) {
+  body[data-page="renders"] .gallery-row.gallery-row--comparison {
+    gap: clamp(14px, 3vw, 20px);
+  }
+}
+/* Equal editorial portrait frames on larger screens. The original image
+   sources, dimensions and lightbox remain untouched. */
+@media (min-width: 641px) {
+  body[data-page="renders"] .gallery-row--render-pair > .gallery-item > img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+/* Trim only empty transparent canvas in the plan row. Keep the cut-out plan
+   proportional and its established 15% inset, including in the mobile pair. */
+body[data-page="renders"] .gallery-row--plan-pair > .gallery-item {
+  aspect-ratio: 1 / 1.42;
+  overflow: hidden;
+}
+body[data-page="renders"] .gallery-row--plan-pair > .gallery-item > img,
+body[data-page="renders"] .gallery-row--plan-pair > .gallery-item:hover > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: auto;
+  transform: translate(-50%, -50%) scale(.85);
+  transform-origin: center;
 }
