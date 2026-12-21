@@ -390,11 +390,9 @@ figure { margin: 0; }
 }
 
 .home-hero__top { top: 28px; }
-.home-hero__bottom { bottom: clamp(28px, 5vw, 70px); align-items: flex-end; }
-.home-hero__bottom .display { max-width: 850px; font-size: clamp(68px, 9.3vw, 150px); }
-.home-hero__summary { flex: 0 1 360px; min-width: 280px; }
-.home-hero__intro { max-width: 360px; margin: 0; font-size: 16px; line-height: 1.55; }
-.home-hero__actions { display: flex; flex-wrap: wrap; gap: 18px 26px; margin-top: 22px; }
+.home-hero__bottom { bottom: clamp(28px, 5vw, 70px); }
+.home-hero__intro { margin: 0; }
+.home-hero__actions { display: flex; flex-wrap: wrap; }
 .home-hero__actions .text-link { font-size: 11px; letter-spacing: .06em; }
 .home-hero__actions .text-link:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 
@@ -1199,11 +1197,6 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 @media (max-width: 640px) {
   :root { --header-h: 64px; }
   .home-hero__top { top: 20px; }
-  .home-hero__bottom { display: block; }
-  .home-hero__summary { min-width: 0; margin-top: 26px; }
-  .home-hero__intro { max-width: 340px; font-size: 15px; }
-  .home-hero__actions { margin-top: 18px; }
-  .home-hero__bottom .display { font-size: clamp(52px, 16vw, 92px); }
   .display { font-size: clamp(54px, 19vw, 92px); }
   .display--page, .display--case { font-size: clamp(52px, 17vw, 84px); }
   .project-teasers { display: block; }
@@ -1255,14 +1248,12 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 }
 
 /* Keep longer Turkish headlines in proportion on desktop and mobile. */
-.home-hero__bottom:lang(tr) .display { font-size: clamp(42px, 8vw, 120px); }
 .display--page:lang(tr), .display--case:lang(tr) { font-size: clamp(43px, 7vw, 108px); }
 .work-page-hero:lang(tr) .display { font-size: clamp(38px, 5.4vw, 74px); }
 .contact-copy:lang(tr) h1 { font-size: clamp(40px, 5.7vw, 86px); }
 .statement__text:lang(tr) { font-size: clamp(28px, 3.2vw, 50px); }
 
 @media (max-width: 640px) {
-  .home-hero__bottom:lang(tr) .display,
   .display--page:lang(tr), .display--case:lang(tr) { font-size: clamp(42px, 13vw, 72px); }
   .statement__text:lang(tr) { font-size: clamp(26px, 7.6vw, 36px); }
 }
@@ -1608,33 +1599,69 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion:reduce) { .work-register__table tbody tr { transition:none; } }
 
-/* Home hero: image-first composition. The headline sits low and never consumes the central frame. */
-.home-hero__bottom .display { flex:0 1 64%; max-width:min(680px,64%); font-size:clamp(42px,5.3vw,88px); line-height:1.08; }
-.home-hero__bottom:lang(tr) .display { max-width:min(640px,64%); font-size:clamp(36px,4.6vw,76px); line-height:1.12; }
-.home-hero__bottom { gap:clamp(24px,4vw,64px); }
-.home-hero__summary { flex:0 1 360px; min-width:0; }
+/* Home hero: a shared editorial grid, with independent fluid type scales for
+   the English and Turkish headlines. Keep the opening image as the main focus. */
+.home-hero__bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, clamp(265px, 31vw, 440px));
+  align-items: center;
+  gap: clamp(24px, 5vw, 88px);
+}
+.home-hero__bottom .display {
+  max-width: 100%;
+  font-size: clamp(42px, 5.3vw, 88px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.home-hero__bottom:lang(tr) .display {
+  font-size: clamp(36px, 4.6vw, 76px);
+  line-height: 1.12;
+}
+.home-hero__summary { width: 100%; min-width: 0; }
+.home-hero__intro {
+  max-width: 46ch;
+  font-size: clamp(15px, 1.22vw, 19px);
+  line-height: 1.55;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.home-hero__actions {
+  gap: clamp(12px, 1.5vw, 20px) clamp(16px, 2vw, 28px);
+  margin-top: clamp(15px, 1.7vw, 24px);
+}
 .home-hero__top { align-items:flex-start; }
 .home-hero__top-meta { display:flex; align-items:center; justify-content:flex-end; gap:12px; flex:0 0 auto; }
 .home-hero__pause { flex:0 0 36px; width:36px; height:36px; margin:-9px 0; display:inline-grid; place-items:center; border:1px solid rgba(255,255,255,.55); border-radius:50%; color:inherit; background:rgba(0,0,0,.16); }
 .home-hero__pause svg { width:13px; height:13px; fill:currentColor; pointer-events:none; }
 .home-hero.is-rotation-paused .uid-motion-still,.home-hero.is-rotation-paused .uid-light-sweep::before { animation-play-state:paused!important; }
 .uid-visually-hidden { position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
-@media(max-width:900px) {
- .home-hero__bottom .display { max-width:60%; font-size:clamp(36px,5.5vw,57px); }
- .home-hero__bottom:lang(tr) .display { max-width:60%; font-size:clamp(32px,5vw,52px); }
- .home-hero__summary { flex:0 1 320px; }
+@media (max-width: 900px) {
+  .home-hero__bottom { gap: clamp(24px, 4vw, 36px); }
+  .home-hero__bottom .display { font-size: clamp(36px, 5.5vw, 57px); }
+  .home-hero__bottom:lang(tr) .display { font-size: clamp(32px, 5vw, 52px); }
+}
+@media (max-width: 720px) {
+  .home-hero__bottom { grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 3vw, 23px); align-items: start; }
+  .home-hero__bottom .display { font-size: clamp(34px, 8.2vw, 54px); line-height: 1.12; }
+  .home-hero__bottom:lang(tr) .display { font-size: clamp(32px, 7.4vw, 50px); line-height: 1.12; }
+  .home-hero__summary { max-width: 420px; justify-self: end; }
+  .home-hero__intro { max-width: none; font-size: 15px; }
+  .home-hero__actions { margin-top: 16px; }
+}
+@media (max-width: 480px) {
+  .home-hero__summary { max-width: none; justify-self: stretch; }
 }
 @media(max-width:640px) {
- .home-hero__bottom .display,.home-hero__bottom:lang(tr) .display { max-width:min(100%,460px); font-size:clamp(30px,7.5vw,46px); line-height:1.14; }
- .home-hero__summary { margin-top:18px; }
  .home-hero__top { gap:10px; }
  .home-hero__top-meta { flex:0 1 auto; gap:8px; }
  .home-hero__top-meta .micro { text-align:right; }
  .home-hero__pause { flex-basis:34px; width:34px; height:34px; }
 }
-@media(max-height:500px) and (min-width:641px) {
+@media(max-height:500px) and (min-width:721px) {
  .home-hero { padding-block:20px 24px; gap:24px; }
  .home-hero__bottom .display,.home-hero__bottom:lang(tr) .display { font-size:clamp(30px,4.2vw,55px); }
+ .home-hero__intro { font-size: 15px; line-height: 1.48; }
+ .home-hero__actions { margin-top: 12px; }
 }
 @media(any-pointer:coarse) { .home-hero__pause { flex-basis:44px; width:44px; height:44px; } }
 
