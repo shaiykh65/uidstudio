@@ -97,7 +97,8 @@
   });
 
 
-  const portraitCovers = window.matchMedia('(max-width: 900px) and (orientation: portrait)');
+  const portraitCoverLimit = body.dataset.page === 'work' ? 960 : 900;
+  const portraitCovers = window.matchMedia(`(max-width: ${portraitCoverLimit}px) and (orientation: portrait)`);
   const updateCoverDescriptions = () => {
     doc.querySelectorAll('.cover-picture img').forEach((image) => {
       const description = portraitCovers.matches ? image.dataset.portraitAlt : image.dataset.wideAlt;
