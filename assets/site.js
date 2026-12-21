@@ -219,6 +219,124 @@
     window.addEventListener('resize', closeOnDesktop, { passive: true });
   }
 
+  // Desktop edge-reveal header. Keep one real navigation and reserve its
+  // exact original height when it becomes fixed; no content jumps or clones.
+  const edgeHeader = doc.querySelector('.site-header');
+  if (edgeHeader) {
+    const root = doc.documentElement;
+    const edgeMedia = window.matchMedia('(min-width: 901px) and (any-hover: hover) and (any-pointer: fine)');
+    const spacer = doc.createElement('div');
+    spacer.className = 'uid-header-spacer';
+    spacer.setAttribute('aria-hidden', 'true');
+    edgeHeader.before(spacer);
+
+    const EDGE = 12;
+    const HIDE_DELAY = 700;
+    let floating = false;
+    let pointerInside = false;
+    let height = 0;
+    let hideTimer = 0;
+    let scrollFrame = 0;
+    let animationGeneration = 0;
+
+    const blocked = () => root.classList.contains('is-lightbox-open') ||
+      root.classList.contains('is-menu-open') || body.classList.contains('is-leaving');
+    const keyboardInside = () => {
+      const active = doc.activeElement;
+      if (!active || !edgeHeader.contains(active)) return false;
+      try { return active.matches(':focus-visible'); } catch (_) { return true; }
+    };
+    const cancelHide = () => {
+      if (hideTimer) window.clearTimeout(hideTimer);
+      hideTimer = 0;
+    };
+    const conceal = () => {
+      cancelHide();
+      root.classList.remove('uid-header-visible');
+    };
+    const reveal = () => {
+      if (!floating || !edgeMedia.matches || blocked()) return;
+      cancelHide();
+      root.classList.add('uid-header-visible');
+    };
+    const scheduleHide = () => {
+      if (!floating || pointerInside || keyboardInside() || hideTimer ||
+          !root.classList.contains('uid-header-visible')) return;
+      hideTimer = window.setTimeout(() => {
+        hideTimer = 0;
+        if (!pointerInside && !keyboardInside()) conceal();
+      }, HIDE_DELAY);
+    };
+
+    const syncHeader = () => {
+      const measured = edgeHeader.getBoundingClientRect().height;
+      if (measured > 0 && measured !== height) {
+        height = measured;
+        spacer.style.height = height + 'px';
+      }
+      const shouldFloat = edgeMedia.matches && height > 0 && window.scrollY > height + 2;
+      if (shouldFloat !== floating) {
+        floating = shouldFloat;
+        pointerInside = false;
+        conceal();
+        root.classList.remove('uid-header-animate');
+        root.classList.toggle('uid-header-floating', floating);
+        const generation = ++animationGeneration;
+        if (floating) {
+          // Wait until the initial off-screen position has painted before
+          // enabling transitions. The normal header must not flash back in.
+          window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+            if (floating && generation === animationGeneration) root.classList.add('uid-header-animate');
+          }));
+          if (keyboardInside()) reveal();
+        }
+      }
+      if (blocked()) { pointerInside = false; conceal(); }
+    };
+    const onHeaderScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        syncHeader();
+      });
+    };
+    doc.addEventListener('pointermove', (event) => {
+      if (!floating || (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return;
+      if (blocked()) { pointerInside = false; conceal(); return; }
+      const atEdge = event.clientY >= 0 && event.clientY <= EDGE;
+      const visible = root.classList.contains('uid-header-visible');
+      if (atEdge || (visible && event.clientY >= 0 && event.clientY <= height)) {
+        pointerInside = true;
+        reveal();
+      } else {
+        pointerInside = false;
+        scheduleHide();
+      }
+    }, { passive: true });
+    root.addEventListener('pointerleave', () => {
+      pointerInside = false;
+      scheduleHide();
+    });
+    window.addEventListener('blur', () => {
+      pointerInside = false;
+      scheduleHide();
+    });
+    edgeHeader.addEventListener('focusin', reveal);
+    edgeHeader.addEventListener('focusout', () => window.requestAnimationFrame(scheduleHide));
+    window.addEventListener('scroll', onHeaderScroll, { passive: true });
+    window.addEventListener('resize', syncHeader, { passive: true });
+    window.addEventListener('pageshow', () => {
+      pointerInside = false;
+      conceal();
+      syncHeader();
+      if (keyboardInside()) reveal();
+    });
+    if (edgeMedia.addEventListener) edgeMedia.addEventListener('change', syncHeader);
+    else if (edgeMedia.addListener) edgeMedia.addListener(syncHeader);
+    if ('ResizeObserver' in window) new ResizeObserver(syncHeader).observe(edgeHeader);
+    syncHeader();
+  }
+
   doc.querySelectorAll('[data-year]').forEach((node) => {
     node.textContent = new Date().getFullYear();
   });

@@ -102,6 +102,31 @@ figure { margin: 0; }
   border-bottom: 1px solid var(--line);
 }
 
+/* On pointer-equipped desktop screens the header returns from the top edge
+   only when requested. The inert spacer preserves the document's geometry. */
+.uid-header-spacer { display: none; overflow-anchor: none; }
+@media (min-width: 901px) and (any-hover: hover) and (any-pointer: fine) {
+  .uid-header-floating .uid-header-spacer { display: block; }
+  .uid-header-floating .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    transform: translate3d(0, calc(-100% - 2px), 0);
+    pointer-events: none;
+  }
+  .uid-header-floating.uid-header-animate .site-header {
+    transition: transform 280ms var(--ease);
+  }
+  .uid-header-floating.uid-header-visible .site-header {
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+  :root.is-lightbox-open.uid-header-floating .site-header,
+  :root.uid-header-floating body.is-leaving .site-header {
+    transform: translate3d(0, calc(-100% - 2px), 0);
+    pointer-events: none;
+  }
+}
+
 /* The frosted band is painted by a pseudo-element rather than by the header
    itself: an element carrying a backdrop-filter becomes the containing block of
    its position: fixed descendants, which used to trap the phone menu inside the
