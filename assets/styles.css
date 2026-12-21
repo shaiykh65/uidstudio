@@ -2020,3 +2020,22 @@ body.is-settled .split-text .word { overflow: visible; }
 .gallery-row--comparison > .gallery-item { flex: 1 1 0%; width: auto; min-width: 0; }
 .gallery-row--render-pair { max-width: 1080px; }
 .gallery-row--plan-pair { max-width: 820px; }
+
+/* Masaa working-position study: 15% visual inset, without reducing zoom resolution. */
+#masaa-working-positions > .gallery-item > img,
+#masaa-working-positions > .gallery-item:hover > img {
+  transform: scale(.85);
+  transform-origin: center;
+}
+
+/* Selected Renders: both lighting studies share the same stepped exterior wall.
+   Clip precisely inside the outer boundary, preserving every original interior pixel.
+   The original image files and proportions remain intact; the gallery and zoom
+   reveal the active project ground through the cutout in both appearance modes. */
+body[data-page="renders"] .gallery-row--plan-pair > .gallery-item {
+  background: transparent;
+}
+body[data-page="renders"] :is(.gallery-row--plan-pair, .lightbox) img:is([src$="/portfolio-p140.webp"], [src$="/portfolio-p141.webp"]) {
+  -webkit-clip-path: polygon(22.75% 15.40%, 73.80% 15.40%, 73.80% 33.48%, 82.60% 33.48%, 82.60% 83.90%, 22.75% 83.90%);
+  clip-path: polygon(22.75% 15.40%, 73.80% 15.40%, 73.80% 33.48%, 82.60% 33.48%, 82.60% 83.90%, 22.75% 83.90%);
+}
