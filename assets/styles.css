@@ -121,40 +121,54 @@ figure { margin: 0; }
 .brand {
   display: inline-flex;
   width: fit-content;
-  align-items: center;
+  align-items: baseline;
   gap: 16px;
-  font-size: 12px;
+  font-size: 16px;
+  line-height: 1.15;
   font-weight: 720;
-  letter-spacing: .14em;
+  letter-spacing: 1.68px;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
-/* The mark is the logo on its own: no ring, just a plus drawn by two hairlines,
-   sized at one em so it is exactly as tall as the wordmark beside it. On hover
-   it only turns, a quarter step and a little more, so the plus lands as an x;
-   the mark never grows. The slight overshoot in the curve gives the turn a
-   pulse and keeps it inside the header band. */
+/* The selected 2.25px cross is one square, non-shrinking geometric form.
+   Its bottom sits on the wordmark baseline; cap units match its height to
+   the uppercase letters in the actual system font. The 12px fallback
+   retains the original proportions in browsers without cap units. */
 .brand__mark {
-  position: relative;
-  top: -1px;
-  width: 1em;
-  height: 1em;
+  --mark-half-stroke: 1.125px;
+  --mark-start: calc(50% - var(--mark-half-stroke));
+  --mark-end: calc(50% + var(--mark-half-stroke));
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  aspect-ratio: 1;
+  background: linear-gradient(currentColor, currentColor) center / 2.25px 100% no-repeat,
+              linear-gradient(currentColor, currentColor) center / 100% 2.25px no-repeat;
   transition: transform 820ms cubic-bezier(.22, 1.14, .3, 1);
   transform-origin: 50% 50%;
+  transform-box: border-box;
+}
+@supports (width: 1cap) {
+  .brand__mark { width: 1cap; height: 1cap; flex-basis: 1cap; }
+}
+@supports (clip-path: polygon(0 0, 100% 0, 0 100%)) {
+  .brand__mark {
+    background: currentColor;
+    clip-path: polygon(
+      var(--mark-start) 0, var(--mark-end) 0,
+      var(--mark-end) var(--mark-start), 100% var(--mark-start),
+      100% var(--mark-end), var(--mark-end) var(--mark-end),
+      var(--mark-end) 100%, var(--mark-start) 100%,
+      var(--mark-start) var(--mark-end), 0 var(--mark-end),
+      0 var(--mark-start), var(--mark-start) var(--mark-start)
+    );
+  }
 }
 
 .brand:hover .brand__mark,
 .brand:focus-visible .brand__mark { transform: rotate(135deg); }
-
-.brand__mark::before,
-.brand__mark::after {
-  position: absolute;
-  content: "";
-  background: currentColor;
-}
-
-.brand__mark::before { top: 0; bottom: 0; left: 50%; width: 1px; margin-left: -.5px; }
-.brand__mark::after { top: 50%; right: 0; left: 0; height: 1px; margin-top: -.5px; }
 
 .site-nav { display: flex; gap: clamp(18px, 3vw, 42px); align-items: center; }
 
@@ -1387,7 +1401,7 @@ h1, h2, h3, .case-intro__lead, .studio-lead { overflow-wrap: anywhere; }
 }
 @media (max-width: 400px) {
   .site-header { padding-inline: 10px; column-gap: 4px; }
-  .site-header .brand { gap: 7px; font-size: 11px; letter-spacing: .10em; white-space: nowrap; }
+  .site-header .brand { gap: 7px; letter-spacing: 1.1px; }
   .lang-switch { gap: 4px; letter-spacing: .04em; }
 }
 @media (prefers-reduced-motion: reduce) {
