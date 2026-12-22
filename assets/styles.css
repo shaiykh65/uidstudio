@@ -2204,3 +2204,12 @@ body[data-page="renders"] .gallery-row--plan-pair > .gallery-item:hover > img {
   width: 75%;
   max-width: 75%;
 }
+
+/* POW photorealistic axonometric: project-specific 20% inset. */
+#pow-axonometric > .gallery-item {
+  flex: 0 0 auto;
+  width: 80%;
+  max-width: 80%;
+}
+#pow-axonometric > .gallery-item img,
+#pow-axonometric > .gallery-item:hover img { transform: none; }
