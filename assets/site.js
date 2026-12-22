@@ -220,28 +220,30 @@
     window.addEventListener('resize', closeOnDesktop, { passive: true });
   }
 
-  // Desktop edge-reveal header. Keep one real navigation and reserve its
-  // exact original height when it becomes fixed; no content jumps or clones.
+  // Direction-aware header: upward scrolling on wheel, touch and keyboard,
+  // plus desktop edge hover. Keep one real nav and its original layout height.
   const edgeHeader = doc.querySelector('.site-header');
   if (edgeHeader) {
     const root = doc.documentElement;
-    const edgeMedia = window.matchMedia('(min-width: 901px) and (any-hover: hover) and (any-pointer: fine)');
     const spacer = doc.createElement('div');
     spacer.className = 'uid-header-spacer';
     spacer.setAttribute('aria-hidden', 'true');
     edgeHeader.before(spacer);
 
     const EDGE = 12;
-    const HIDE_DELAY = 700;
+    const HIDE_DELAY = 1350;
+    const SCROLL_THRESHOLD = 6;
     let floating = false;
     let pointerInside = false;
     let height = 0;
     let hideTimer = 0;
     let scrollFrame = 0;
     let animationGeneration = 0;
+    let lastY = Math.max(0, window.scrollY);
+    let directionTravel = 0;
 
-    const blocked = () => root.classList.contains('is-lightbox-open') ||
-      root.classList.contains('is-menu-open') || body.classList.contains('is-leaving');
+    const menuOpen = () => root.classList.contains('is-menu-open');
+    const blocked = () => root.classList.contains('is-lightbox-open') || body.classList.contains('is-leaving');
     const keyboardInside = () => {
       const active = doc.activeElement;
       if (!active || !edgeHeader.contains(active)) return false;
@@ -256,16 +258,16 @@
       root.classList.remove('uid-header-visible');
     };
     const reveal = () => {
-      if (!floating || !edgeMedia.matches || blocked()) return;
+      if (!floating || blocked()) return;
       cancelHide();
       root.classList.add('uid-header-visible');
     };
     const scheduleHide = () => {
-      if (!floating || pointerInside || keyboardInside() || hideTimer ||
+      if (!floating || pointerInside || keyboardInside() || menuOpen() || hideTimer ||
           !root.classList.contains('uid-header-visible')) return;
       hideTimer = window.setTimeout(() => {
         hideTimer = 0;
-        if (!pointerInside && !keyboardInside()) conceal();
+        if (!pointerInside && !keyboardInside() && !menuOpen()) conceal();
       }, HIDE_DELAY);
     };
 
@@ -275,7 +277,7 @@
         height = measured;
         spacer.style.height = height + 'px';
       }
-      const shouldFloat = edgeMedia.matches && height > 0 && window.scrollY > height + 2;
+      const shouldFloat = height > 0 && Math.max(0, window.scrollY) > height + 2;
       if (shouldFloat !== floating) {
         floating = shouldFloat;
         pointerInside = false;
@@ -293,12 +295,33 @@
         }
       }
       if (blocked()) { pointerInside = false; conceal(); }
+      else if (menuOpen()) reveal();
     };
     const onHeaderScroll = () => {
       if (scrollFrame) return;
       scrollFrame = window.requestAnimationFrame(() => {
         scrollFrame = 0;
+        const y = Math.max(0, window.scrollY);
+        const delta = y - lastY;
+        lastY = y;
         syncHeader();
+        if (!floating || blocked() || menuOpen()) {
+          directionTravel = 0;
+          return;
+        }
+        if (!delta) return;
+        // Accumulate tiny trackpad, touch and eased wheel scroll steps rather
+        // than treating every fractional frame as a direction change.
+        if (directionTravel && Math.sign(delta) !== Math.sign(directionTravel)) directionTravel = 0;
+        directionTravel += delta;
+        if (directionTravel <= -SCROLL_THRESHOLD) {
+          directionTravel = 0;
+          reveal();
+          scheduleHide();
+        } else if (directionTravel >= SCROLL_THRESHOLD) {
+          directionTravel = 0;
+          if (!pointerInside && !keyboardInside()) conceal();
+        }
       });
     };
     doc.addEventListener('pointermove', (event) => {
@@ -322,18 +345,24 @@
       pointerInside = false;
       scheduleHide();
     });
-    edgeHeader.addEventListener('focusin', reveal);
+    edgeHeader.addEventListener('focusin', () => { reveal(); scheduleHide(); });
     edgeHeader.addEventListener('focusout', () => window.requestAnimationFrame(scheduleHide));
+    // The mobile menu must remain fully accessible while open. After closing
+    // the sheet, start the same brief grace period as an upward scroll.
+    edgeHeader.addEventListener('click', () => window.requestAnimationFrame(() => {
+      syncHeader();
+      scheduleHide();
+    }));
     window.addEventListener('scroll', onHeaderScroll, { passive: true });
     window.addEventListener('resize', syncHeader, { passive: true });
     window.addEventListener('pageshow', () => {
       pointerInside = false;
+      lastY = Math.max(0, window.scrollY);
+      directionTravel = 0;
       conceal();
       syncHeader();
       if (keyboardInside()) reveal();
     });
-    if (edgeMedia.addEventListener) edgeMedia.addEventListener('change', syncHeader);
-    else if (edgeMedia.addListener) edgeMedia.addListener(syncHeader);
     if ('ResizeObserver' in window) new ResizeObserver(syncHeader).observe(edgeHeader);
     syncHeader();
   }

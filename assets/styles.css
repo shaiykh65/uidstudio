@@ -104,29 +104,37 @@ figure { margin: 0; }
   border-bottom: 1px solid var(--line);
 }
 
-/* On pointer-equipped desktop screens the header returns from the top edge
-   only when requested. The inert spacer preserves the document's geometry. */
+/* One shared header: edge hover on pointer screens, scroll direction on all
+   screens. The inert spacer keeps the document's geometry unchanged. */
 .uid-header-spacer { display: none; overflow-anchor: none; }
-@media (min-width: 901px) and (any-hover: hover) and (any-pointer: fine) {
-  .uid-header-floating .uid-header-spacer { display: block; }
-  .uid-header-floating .site-header {
-    position: fixed;
-    inset: 0 0 auto;
-    transform: translate3d(0, calc(-100% - 2px), 0);
-    pointer-events: none;
-  }
-  .uid-header-floating.uid-header-animate .site-header {
-    transition: transform 392ms var(--ease);
-  }
-  .uid-header-floating.uid-header-visible .site-header {
-    transform: translate3d(0, 0, 0);
-    pointer-events: auto;
-  }
-  :root.is-lightbox-open.uid-header-floating .site-header,
-  :root.uid-header-floating body.is-leaving .site-header {
-    transform: translate3d(0, calc(-100% - 2px), 0);
-    pointer-events: none;
-  }
+.uid-header-floating .uid-header-spacer { display: block; }
+.uid-header-floating .site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  transform: translate3d(0, calc(-100% - 2px), 0);
+  pointer-events: none;
+}
+.uid-header-floating.uid-header-animate .site-header {
+  transition: transform 392ms var(--ease);
+}
+.uid-header-floating.uid-header-visible .site-header {
+  transform: none;
+  pointer-events: auto;
+}
+/* A fixed mobile sheet must be based on the viewport, not a transformed
+   header. It also must not disappear while the menu is in use. */
+:root.is-menu-open.uid-header-floating .site-header {
+  transform: none;
+  transition: none;
+  pointer-events: auto;
+}
+:root.is-lightbox-open.uid-header-floating .site-header,
+:root.uid-header-floating body.is-leaving .site-header {
+  transform: translate3d(0, calc(-100% - 2px), 0);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .uid-header-floating.uid-header-animate .site-header { transition: none; }
 }
 
 /* The frosted band is painted by a pseudo-element rather than by the header
@@ -1178,10 +1186,8 @@ body.is-settled .split-text .word > span { transition: none; transform: translat
 .project-progress { position: fixed; z-index: 300; top: 0; left: 0; width: var(--progress, 0%); height: 2px; background: currentColor; }
 
 @media (max-width: 900px) {
-  /* The phone header stays put, so the menu is always one tap away. The bar
-     reads logo · languages · menu, so the switch can be reached without
-     opening the sheet. */
-  .site-header { position: sticky; top: 0; grid-template-columns: 1fr auto auto; column-gap: 8px; }
+  /* The phone bar follows the shared scroll-direction behavior. */
+  .site-header { position: relative; grid-template-columns: 1fr auto auto; column-gap: 8px; }
   .site-header > .brand, .site-header > .menu-toggle, .site-header > .header-tail { grid-row: 1; }
   /* Anchored jumps (the skip link) must clear the sticky band. */
   html { scroll-padding-top: var(--header-h); }
@@ -1791,15 +1797,15 @@ body[data-page="mobiliyum"] .uid-ff-and-e__caption h3 { margin: 0; }
 }
 
 /* Keep navigation clear of the entrance, stair and handwritten notes. */
-.lightbox img:is([src$="/pow-eskiz-01.webp"],[src$="/saloni-mobiliyum-showroom-plan.webp"],[src$="/pow-concept-plan.png"],[src*="/pow-display-islands-"]) {
+.lightbox img:is([src$="/pow-eskiz-01.webp"],[src$="/saloni-mobiliyum-showroom-plan.webp"],[src*="/pow-concept-plan"],[src*="/pow-display-islands-"]) {
   max-width: calc(100vw - 2 * clamp(8px,2vw,26px) - 120px);
 }
 @media (orientation: portrait) {
-  .lightbox img:is([src$="/pow-eskiz-01.webp"],[src$="/saloni-mobiliyum-showroom-plan.webp"],[src$="/pow-concept-plan.png"],[src*="/pow-display-islands-"]) {
+  .lightbox img:is([src$="/pow-eskiz-01.webp"],[src$="/saloni-mobiliyum-showroom-plan.webp"],[src*="/pow-concept-plan"],[src*="/pow-display-islands-"]) {
     max-width: 94vw;
     max-height: calc(100svh - 210px);
   }
-  .lightbox:has(img:is([src$="/pow-eskiz-01.webp"],[src$="/saloni-mobiliyum-showroom-plan.webp"],[src$="/pow-concept-plan.png"],[src*="/pow-display-islands-"])) .lightbox__nav {
+  .lightbox:has(img:is([src$="/pow-eskiz-01.webp"],[src$="/saloni-mobiliyum-showroom-plan.webp"],[src*="/pow-concept-plan"],[src*="/pow-display-islands-"])) .lightbox__nav {
     top: auto;
     bottom: 45px;
     transform: none;
@@ -1827,11 +1833,11 @@ body[data-page="datca"] .uid-ff-and-e__media img[src$="/coastal-relief.webp"] { 
 
 /* Scale single seats inside the existing square frames. */
 body[data-page="mobiliyum"] .uid-ff-and-e__media img:is([src$="/boboli.webp"], [src$="/soho.webp"]) { padding: 27%; }
-body[data-page="iiff"] .uid-ff-and-e__media img[src$="/pablo.webp"] { padding: 20%; }
+body[data-page="iiff"] .uid-ff-and-e__media img[src$="/pablo.webp"] { padding: 26%; }
 body[data-page="iiff"] .uid-ff-and-e__media img[src$="/floor-lamp.webp"] { padding: 16%; }
 @media (max-width: 720px) {
   body[data-page="mobiliyum"] .uid-ff-and-e__media img:is([src$="/boboli.webp"], [src$="/soho.webp"]) { padding: 24%; }
-  body[data-page="iiff"] .uid-ff-and-e__media img[src$="/pablo.webp"] { padding: 18%; }
+  body[data-page="iiff"] .uid-ff-and-e__media img[src$="/pablo.webp"] { padding: 24.4%; }
 }
 
 /* Wave — each transparent plate occupies a centered gallery row. */
@@ -2106,11 +2112,15 @@ body[data-page="renders"] .gallery-row--plan-pair > .gallery-item:hover > img {
 #pow-concept-plan > .gallery-item {
   flex: 0 0 auto;
   width: 75%;
-  max-width: none;
+  max-width: 75%;
 }
-#pow-concept-plan > .gallery-item { max-width: 75%; }
 #pow-concept-plan > .gallery-item img,
 #pow-concept-plan > .gallery-item:hover img { transform: none; }
+.pow-plan-mobile-key { display: none; }
+@media (max-width: 640px) {
+  #pow-concept-plan { gap: 12px; }
+  .pow-plan-mobile-key { display: block; margin: 0; width: 75%; color: var(--muted); font-size: 12px; line-height: 1.55; text-align: center; }
+}
 .pow-islands {
   width: 100%;
   padding-block: clamp(32px, 5vw, 76px);
