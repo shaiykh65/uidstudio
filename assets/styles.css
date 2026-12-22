@@ -2111,15 +2111,15 @@ body[data-page="renders"] .gallery-row--plan-pair > .gallery-item:hover > img {
 /* POW — concept plan and integrated, transparent drawing presentation. */
 #pow-concept-plan > .gallery-item {
   flex: 0 0 auto;
-  width: 75%;
-  max-width: 75%;
+  width: 80%;
+  max-width: 80%;
 }
 #pow-concept-plan > .gallery-item img,
 #pow-concept-plan > .gallery-item:hover img { transform: none; }
 .pow-plan-mobile-key { display: none; }
 @media (max-width: 640px) {
   #pow-concept-plan { gap: 12px; }
-  .pow-plan-mobile-key { display: block; margin: 0; width: 75%; color: var(--muted); font-size: 12px; line-height: 1.55; text-align: center; }
+  .pow-plan-mobile-key { display: block; margin: 0; width: 80%; color: var(--muted); font-size: 12px; line-height: 1.55; text-align: center; }
 }
 .pow-islands {
   width: 100%;
