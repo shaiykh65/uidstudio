@@ -78,10 +78,14 @@
       "src": "local:manisa-marble"
     },
     "manisa-travertine": {
-      "src": "local:manisa-travertine"
+      "src": "generated:reference-matched-20261222",
+      "reference": "local:manisa-travertine",
+      "note": "Photorealistic indicative texture recreated from prior project swatch; not a manufacturer-certified sample."
     },
     "manisa-mdf": {
-      "src": "local:manisa-mdf"
+      "src": "generated:reference-matched-20261222",
+      "reference": "local:manisa-mdf",
+      "note": "Photorealistic indicative texture recreated from prior project swatch; not a manufacturer-certified sample."
     },
     "manisa-paint": {
       "src": "ac:PaintedPlaster017",
@@ -92,13 +96,9 @@
       ]
     },
     "manisa-rose-gold": {
-      "src": "local:manisa-rose-gold",
-      "crop": [
-        0.08,
-        0.08,
-        0.92,
-        0.92
-      ]
+      "src": "generated:reference-matched-20261222",
+      "reference": "local:manisa-rose-gold",
+      "note": "Photorealistic indicative texture recreated from prior project swatch; not a manufacturer-certified sample."
     },
     "manisa-rug": {
       "src": "local:manisa-rug"

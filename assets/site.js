@@ -878,8 +878,9 @@
     if (url.origin !== window.location.origin || url.protocol === 'mailto:' || url.protocol === 'tel:') return;
     if (url.pathname === window.location.pathname && url.hash) return;
     event.preventDefault();
+    if (body.classList.contains('is-leaving')) return;
     body.classList.add('is-leaving');
-    window.setTimeout(() => { window.location.href = url.href; }, 1120);
+    window.setTimeout(() => { window.location.href = url.href; }, 315);
   });
 })();
 
@@ -1045,7 +1046,9 @@
     }
     const max = maxY();
     const from = scrollFrame ? goal : window.scrollY;
-    const amount = event.deltaMode === 1 ? event.deltaY * 24 : event.deltaY;
+    // Two physical wheel detents now cover one former detent distance.
+    // Trackpads and touch scrolling still use native inertia.
+    const amount = (event.deltaMode === 1 ? event.deltaY * 24 : event.deltaY) * .5;
     const next = clamp(from + amount, 0, max);
     if (!max || (Math.abs(next - from) < .5 && !scrollFrame)) return;
     event.preventDefault();
