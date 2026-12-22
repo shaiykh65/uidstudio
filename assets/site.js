@@ -63,7 +63,7 @@
     if (animate && !reducedMotion) {
       clearTimeout(themeTimer);
       themeRoot.classList.add('is-theme-changing');
-      themeTimer = setTimeout(() => themeRoot.classList.remove('is-theme-changing'), 480);
+      themeTimer = setTimeout(() => themeRoot.classList.remove('is-theme-changing'), 672);
     }
     themeRoot.dataset.theme = theme;
     const night = theme === 'night';
@@ -143,7 +143,7 @@
   window.setTimeout(markReady, 2500);
   // Last-resort guarantee: if the transition never advanced (a suspended render
   // loop), snap the headline to its final position so it can never stay hidden.
-  window.setTimeout(() => body.classList.add('is-settled'), 4000);
+  window.setTimeout(() => body.classList.add('is-settled'), 4500);
 
   // A document restored from the back/forward cache still carries whatever
   // state it had when it was left: the leaving class would keep the opaque
@@ -444,7 +444,7 @@
   const heroMedia = doc.querySelector('[data-hero-slides]');
   const heroSlides = heroMedia ? Array.from(heroMedia.querySelectorAll('.home-hero__slide')) : [];
   if (heroSlides.length > 1) {
-    const HERO_INTERVAL = 3000;
+    const HERO_INTERVAL = 4200;
     const key = slide => (slide.parentElement.querySelector('source')?.getAttribute('srcset') || slide.parentElement.querySelector('source')?.getAttribute('data-srcset') || '').match(/\/([a-z]+)-portrait-cover\.(?:webp|jpe?g)/)?.[1];
     const furniture = slide => ['wave','masaa'].includes(key(slide));
     const shuffle = array => {for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array;};
@@ -800,7 +800,7 @@
       renderTimer = window.setTimeout(() => {
         apply();
         workList.classList.remove('is-shuffling');
-      }, 190);
+      }, 266);
     };
 
     typeChips.forEach((chip) => {
@@ -879,7 +879,7 @@
     if (url.pathname === window.location.pathname && url.hash) return;
     event.preventDefault();
     body.classList.add('is-leaving');
-    window.setTimeout(() => { window.location.href = url.href; }, 760);
+    window.setTimeout(() => { window.location.href = url.href; }, 1120);
   });
 })();
 
@@ -895,7 +895,7 @@
     clearTimeout(i.exitTimer);
     i.light.classList.toggle('is-motion-running',active);
     if(active){i.image.classList.add('is-motion-running');}
-    else if(i.hero&&!i.image.classList.contains('is-active')){i.exitTimer=setTimeout(()=>{if(!i.image.classList.contains('is-active'))i.image.classList.remove('is-motion-running');},600);}
+    else if(i.hero&&!i.image.classList.contains('is-active')){i.exitTimer=setTimeout(()=>{if(!i.image.classList.contains('is-active'))i.image.classList.remove('is-motion-running');},840);}
     else i.image.classList.remove('is-motion-running');
   };
   const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
@@ -959,14 +959,14 @@
     if (!visible || !media.matches || blocked() || document.hidden) { hideCursor(); return; }
     const dt = cursorTime ? clamp(now - cursorTime, 1, 40) : 16.7;
     cursorTime = now;
-    const a = 1 - Math.exp(-dt / 54);
+    const a = 1 - Math.exp(-dt / 75.6);
     const dx = mx - cx, dy = my - cy;
     cx = mx - clamp(dx * (1 - a), -7, 7);
     cy = my - clamp(dy * (1 - a), -7, 7);
     angle += (clamp(dx * .8, -8, 8) - angle) * a;
     scale += (desiredScale - scale) * a;
-    const left = mx > innerWidth - 38 ? -23 : 14;
-    const top = my > innerHeight - 38 ? -23 : 15;
+    const left = mx > innerWidth - 50 ? -36 : 14;
+    const top = my > innerHeight - 50 ? -36 : 15;
     cursor.style.transform = 'translate3d(' + (cx + left).toFixed(2) + 'px,' +
       (cy + top).toFixed(2) + 'px,0) rotate(' + angle.toFixed(2) +
       'deg) scale(' + scale.toFixed(3) + ')';
@@ -988,8 +988,8 @@
     desiredScale = target.closest(interactive) ? 1.12 : 1;
     if (!visible) {
       cx = mx; cy = my; angle = 0; scale = 1;
-      cursor.style.transform = 'translate3d(' + (mx + (mx > innerWidth - 38 ? -23 : 14)) + 'px,' +
-        (my + (my > innerHeight - 38 ? -23 : 15)) + 'px,0)';
+      cursor.style.transform = 'translate3d(' + (mx + (mx > innerWidth - 50 ? -36 : 14)) + 'px,' +
+        (my + (my > innerHeight - 50 ? -36 : 15)) + 'px,0)';
       cursor.classList.add('is-visible');
       visible = true;
     }
@@ -998,7 +998,7 @@
   document.addEventListener('pointerout', (event) => { if (!event.relatedTarget) hideCursor(); }, { passive: true });
   root.addEventListener('pointerleave', hideCursor);
 
-  // Ease physical wheel steps with an approximately 100 ms time constant.
+  // Ease physical wheel steps with an approximately 147 ms time constant.
   // Precision trackpads already supply inertia. Unrecognised, horizontal and
   // modifier-wheel events are passed through so zoom and OS gestures are native.
   let scrollFrame = 0, scrollTime = 0, goal = 0, lastWrite = 0;
@@ -1019,7 +1019,7 @@
     const end = Math.abs(remaining) <= 1;
     // A whole-pixel minimum on the tail avoids subpixel rounding stalls.
     const step = Math.sign(remaining) * Math.min(Math.abs(remaining),
-      Math.max(1, Math.abs(remaining) * (1 - Math.exp(-dt / 105))));
+      Math.max(1, Math.abs(remaining) * (1 - Math.exp(-dt / 147))));
     lastWrite = end ? goal : current + step;
     window.scrollTo(0, lastWrite);
     if (end) stopGlide();
@@ -1072,3 +1072,4 @@
   if (media.addEventListener) media.addEventListener('change', suspend);
   else if (media.addListener) media.addListener(suspend);
 })();
+
