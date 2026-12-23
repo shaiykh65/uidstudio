@@ -58,11 +58,11 @@ body[data-page="topkapi"] {
   align-self: center;
 }
 .tpm-symbol-row .gallery-item {
-  background: #EEEEEE;
+  background: #CCCADD;
 }
 .tpm-symbol-row .gallery-item img {
-  width: 76%;
-  margin: 12%;
+  width: 56%;
+  margin: 22%;
 }
 .tpm-pattern-row .gallery-item {
   background: #EEEEEE;
@@ -139,3 +139,5 @@ body[data-page="topkapi"] {
 .tpm-pattern-row .gallery-item::before { content: ""; position: absolute; inset: 0; background-repeat: repeat; background-size: 11.111111% 20%; }
 .tpm-pattern-row .gallery-item:first-child::before { background-image: url("images/topkapi/logo-square.png"); }
 .tpm-pattern-row .gallery-item:nth-child(2)::before { background-image: url("images/topkapi/logo-outline.png"); opacity: .35; }
+
+:root[data-theme="day"] body[data-page="topkapi"] { --paper: #51445A; --paper-deep: #43374D; --ink: #F7F2F9; --muted: #E1DBE6; --line: rgba(247, 242, 249, .24); }
