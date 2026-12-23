@@ -122,3 +122,12 @@ body[data-page="topkapi"] .case-hero__copy .display--case { max-width: 18ch; }
 @media (orientation: portrait) {
   body[data-page="topkapi"] .case-hero__media img { object-position: 50% 44%; }
 }
+
+/* The landscape artwork already includes a large wordmark. Keep the shared
+   title treatment at the lower edge, clear of the original brand typography. */
+@media (orientation: landscape) {
+  body[data-page="topkapi"] .case-hero__copy { padding-block: clamp(16px, 2.2vh, 28px); }
+  body[data-page="topkapi"] .case-hero__copy .eyebrow { margin-bottom: 12px; }
+  body[data-page="topkapi"] .case-hero__copy .display--case { font-size: clamp(28px, 3.6vw, 58px); max-width: none; line-height: 1.05; }
+  body[data-page="topkapi"] .case-hero__media::after { background: linear-gradient(180deg, transparent 68%, rgba(0,0,0,.48) 100%); }
+}
