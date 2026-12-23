@@ -2197,12 +2197,28 @@ body[data-page="renders"] .gallery-row--plan-pair > .gallery-item:hover > img {
   .pow-islands__labels { font-size: 10px; }
 }
 
-/* Spatial axonometric pictures: proportional 25% inset, centered on the gallery. */
-.gallery-row:has(> .gallery-item > img[src*="-axonometric-"]) { justify-content: center; }
-.gallery-row > .gallery-item:has(> img[src*="-axonometric-"]) {
-  flex: 0 0 75%;
+/* Spatial axonometric pictures: a single 25% inset, centered on both axes.
+   Explicit row class supports older browsers; auto horizontal margins stay
+   centered even when mobile gallery rows switch to a vertical flex layout. */
+.gallery-row--axonometric {
+  justify-content: center;
+  align-items: center;
+}
+.gallery-row--axonometric > .gallery-item {
+  flex: 0 0 auto;
   width: 75%;
   max-width: 75%;
+  margin-inline: auto;
+}
+.gallery-row:has(> .gallery-item:only-child > img[src*="-axonometric-"]) {
+  justify-content: center;
+  align-items: center;
+}
+.gallery-row > .gallery-item:only-child:has(> img[src*="-axonometric-"]) {
+  flex: 0 0 auto;
+  width: 75%;
+  max-width: 75%;
+  margin-inline: auto;
 }
 
 /* POW photorealistic axonometric: project-specific 20% inset. */
@@ -2213,3 +2229,12 @@ body[data-page="renders"] .gallery-row--plan-pair > .gallery-item:hover > img {
 }
 #pow-axonometric > .gallery-item img,
 #pow-axonometric > .gallery-item:hover img { transform: none; }
+
+
+/* Wave technical sheet: 20% proportional inset, including mobile/tablet. */
+body[data-page="wave"] .case-drawings__grid > .wave-technical-plate {
+  flex: 0 0 auto;
+  width: 80%;
+  max-width: 80%;
+  margin-inline: auto;
+}
