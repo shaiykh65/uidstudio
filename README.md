@@ -9,7 +9,7 @@ and validates locally versioned assets without generating textures.
 | File | What it is |
 | --- | --- |
 | `index.html` | Overview: rotating hero and the eight selected projects |
-| `work.html` | Project index with type filters (`?type=`) and sorting (`?order=`) |
+| `work.html` | Project index with type filters (`?type=`) and optional URL sorting (`?order=`) |
 | `studio.html` | About, portrait and capabilities |
 | `process.html` | The five-step working process |
 | `contact.html` | Contact details, social links and the inquiry form |
@@ -67,7 +67,7 @@ host: `/work` serves `work.html` and `/tr/project-manisa` serves
   never cropped. Adding or removing a figure means rebalancing the row it lives in.
 - `data-year` is written by `site.js` with the current year; use `data-release` for
   a fixed project year on work rows.
-- The project sort menu includes curated order, newest, oldest, A–Z and Z–A.
+- The project index displays type filters; optional URL sorting supports curated order, newest, oldest, A–Z and Z–A.
   Known project months are stored in `data-month`; year-only entries follow
   month-dated entries within the same year in either date direction. Exact ties
   retain the curated order. Alphabetic sorting follows the page's language.

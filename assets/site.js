@@ -2,7 +2,6 @@
   // Mark that this script actually initialised. The inline <head> snippet drops
   // the `js` animation gate again if this never runs, so a missing or broken
   // site.js can never leave the page's content permanently hidden.
-  document.documentElement.setAttribute('data-uid-booted', '');
 
   const doc = document;
   const body = doc.body;
@@ -736,6 +735,16 @@
     });
     doc.addEventListener('keydown', (event) => {
       if (!isOpen()) return;
+      if (event.key === 'Tab') {
+        const buttons = [close, prev, next].filter(Boolean);
+        const first = buttons[0], last = buttons[buttons.length - 1];
+        if (event.shiftKey && (doc.activeElement === first || !lightbox.contains(doc.activeElement))) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && (doc.activeElement === last || !lightbox.contains(doc.activeElement))) {
+          event.preventDefault(); first.focus();
+        }
+        return;
+      }
       if (event.key === 'Escape') { closeLightbox(); return; }
       if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); return; }
       if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
@@ -914,6 +923,8 @@
     body.classList.add('is-leaving');
     window.setTimeout(() => { window.location.href = url.href; }, 315);
   });
+  // Only mark the page ready after its essential handlers have initialized.
+  document.documentElement.setAttribute('data-uid-booted', '');
 })();
 
 

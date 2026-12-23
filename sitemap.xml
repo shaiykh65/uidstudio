@@ -1,159 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://uidstudio.netlify.app/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/"/>
+    <loc>https://uidstudio.pages.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/"/>
+    <loc>https://uidstudio.pages.dev/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/work</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/work"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/work"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/work"/>
+    <loc>https://uidstudio.pages.dev/work</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/work"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/work"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/work"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/work</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/work"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/work"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/work"/>
+    <loc>https://uidstudio.pages.dev/tr/work</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/work"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/work"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/work"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/studio</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/studio"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/studio"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/studio"/>
+    <loc>https://uidstudio.pages.dev/studio</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/studio"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/studio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/studio"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/studio</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/studio"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/studio"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/studio"/>
+    <loc>https://uidstudio.pages.dev/tr/studio</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/studio"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/studio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/studio"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/process</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/process"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/process"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/process"/>
+    <loc>https://uidstudio.pages.dev/process</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/process"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/process"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/process"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/process</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/process"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/process"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/process"/>
+    <loc>https://uidstudio.pages.dev/tr/process</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/process"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/process"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/process"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/contact"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/contact"/>
+    <loc>https://uidstudio.pages.dev/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/contact"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/contact"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/contact"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/contact"/>
+    <loc>https://uidstudio.pages.dev/tr/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/contact"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/contact"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/project-iiff</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-iiff"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-iiff"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-iiff"/>
+    <loc>https://uidstudio.pages.dev/project-iiff</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-iiff"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-iiff"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-iiff"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/project-iiff</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-iiff"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-iiff"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-iiff"/>
+    <loc>https://uidstudio.pages.dev/tr/project-iiff</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-iiff"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-iiff"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-iiff"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/project-pow</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-pow"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-pow"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-pow"/>
+    <loc>https://uidstudio.pages.dev/project-pow</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-pow"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-pow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-pow"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/project-pow</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-pow"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-pow"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-pow"/>
+    <loc>https://uidstudio.pages.dev/tr/project-pow</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-pow"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-pow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-pow"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/project-mobiliyum</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-mobiliyum"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-mobiliyum"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-mobiliyum"/>
+    <loc>https://uidstudio.pages.dev/project-mobiliyum</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-mobiliyum"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-mobiliyum"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-mobiliyum"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/project-mobiliyum</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-mobiliyum"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-mobiliyum"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-mobiliyum"/>
+    <loc>https://uidstudio.pages.dev/tr/project-mobiliyum</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-mobiliyum"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-mobiliyum"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-mobiliyum"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/project-datca</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-datca"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-datca"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-datca"/>
+    <loc>https://uidstudio.pages.dev/project-datca</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-datca"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-datca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-datca"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/project-datca</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-datca"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-datca"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-datca"/>
+    <loc>https://uidstudio.pages.dev/tr/project-datca</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-datca"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-datca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-datca"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/project-manisa</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-manisa"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-manisa"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-manisa"/>
+    <loc>https://uidstudio.pages.dev/project-manisa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-manisa"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-manisa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-manisa"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/project-manisa</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-manisa"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-manisa"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-manisa"/>
+    <loc>https://uidstudio.pages.dev/tr/project-manisa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-manisa"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-manisa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-manisa"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/project-wave-ws</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-wave-ws"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-wave-ws"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-wave-ws"/>
+    <loc>https://uidstudio.pages.dev/project-wave-ws</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-wave-ws"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-wave-ws"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-wave-ws"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/project-wave-ws</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-wave-ws"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-wave-ws"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-wave-ws"/>
+    <loc>https://uidstudio.pages.dev/tr/project-wave-ws</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-wave-ws"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-wave-ws"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-wave-ws"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/project-masaa</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-masaa"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-masaa"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-masaa"/>
+    <loc>https://uidstudio.pages.dev/project-masaa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-masaa"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-masaa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-masaa"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/project-masaa</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/project-masaa"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/project-masaa"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/project-masaa"/>
+    <loc>https://uidstudio.pages.dev/tr/project-masaa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-masaa"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-masaa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-masaa"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/selected-renders</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/selected-renders"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/selected-renders"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/selected-renders"/>
+    <loc>https://uidstudio.pages.dev/selected-renders</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/selected-renders"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/selected-renders"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/selected-renders"/>
   </url>
   <url>
-    <loc>https://uidstudio.netlify.app/tr/selected-renders</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.netlify.app/selected-renders"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.netlify.app/tr/selected-renders"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.netlify.app/selected-renders"/>
+    <loc>https://uidstudio.pages.dev/tr/selected-renders</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/selected-renders"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/selected-renders"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/selected-renders"/>
+  </url>
+  <url>
+    <loc>https://uidstudio.pages.dev/project-topkapi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-topkapi"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-topkapi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-topkapi"/>
+  </url>
+  <url>
+    <loc>https://uidstudio.pages.dev/tr/project-topkapi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uidstudio.pages.dev/project-topkapi"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://uidstudio.pages.dev/tr/project-topkapi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uidstudio.pages.dev/project-topkapi"/>
   </url>
 </urlset>

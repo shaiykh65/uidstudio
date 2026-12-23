@@ -2268,3 +2268,15 @@ body[data-page="wave"] .case-drawings__grid > .wave-technical-plate {
 @media (orientation:portrait){
   .uid-motion-still[data-motion-key="topkapi"]{--ms0:1.01;--ms1:1.045;--my0:0%;--my1:0%;}
 }
+
+/* Fail-open navigation when JavaScript is disabled or cannot initialize. */
+@media (max-width: 900px) {
+  html:not(.js) .site-header { grid-template-columns: minmax(0, 1fr) auto; }
+  html:not(.js) .menu-toggle { display: none; }
+  html:not(.js) .site-nav {
+    grid-column: 1 / -1; grid-row: 2; position: static; visibility: visible;
+    opacity: 1; pointer-events: auto; transform: none; padding: 0 0 12px;
+    display: flex; flex-wrap: wrap; gap: 4px 18px; overflow: visible;
+  }
+  html:not(.js) .site-nav a { font-size: 12px; min-height: 44px; border: 0; }
+}
