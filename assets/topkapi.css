@@ -1,0 +1,141 @@
+/* Topkapı — keep the studio's shared layout and use the project palette. */
+body[data-page="topkapi"] {
+  --paper: #331F3A;
+  --paper-deep: #29182F;
+  --ink: #EEEEEE;
+  --muted: #CCCAD0;
+  --line: rgba(238, 238, 238, .25);
+}
+.tpm-hero .display--case {
+  max-width: 15ch;
+  font-size: clamp(46px, 7.2vw, 112px);
+  line-height: .98;
+}
+.tpm-gallery {
+  gap: clamp(60px, 8vw, 120px);
+}
+.tpm-gallery-section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2vw, 32px);
+}
+.tpm-section-head {
+  display: grid;
+  grid-template-columns: 1fr minmax(200px, .6fr);
+  align-items: end;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(21px, 3vw, 42px);
+  margin-bottom: clamp(5px, 1.5vw, 20px);
+}
+.tpm-section-head h2 {
+  font-family: inherit;
+  font-size: clamp(29px, 4vw, 56px);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0;
+}
+.tpm-section-head p {
+  max-width: 47ch;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.tpm-gallery .gallery-item img {
+  height: auto;
+  width: 100%;
+  object-fit: contain;
+}
+.tpm-reference-row {
+  max-width: none;
+  width: 100%;
+  margin-inline: auto;
+}
+.tpm-symbol-row {
+  max-width: none;
+  width: 100%;
+  align-self: center;
+}
+.tpm-symbol-row .gallery-item {
+  background: #EEEEEE;
+}
+.tpm-symbol-row .gallery-item img {
+  width: 76%;
+  margin: 12%;
+}
+.tpm-pattern-row .gallery-item {
+  background: #EEEEEE;
+}
+.tpm-pair {
+  max-width: none;
+  width: 100%;
+  align-self: center;
+}
+.tpm-palette {
+  padding: clamp(24px, 4vw, 56px) 0;
+}
+.tpm-palette h3 {
+  font-size: 12px;
+  font-weight: 500;
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+.tpm-colours {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 15px);
+}
+.tpm-colours span {
+  display: block;
+  aspect-ratio: 1.5;
+  border: 1px solid var(--line);
+}
+.tpm-colours small {
+  display: block;
+  font-size: clamp(9px, 1vw, 12px);
+  padding-top: 7px;
+  letter-spacing: .025em;
+}
+.tpm-disclosure {
+  max-width: 78ch;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .tpm-hero {
+    min-height: 0;
+    background: var(--paper);
+  }
+  .tpm-hero .case-hero__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+  }
+  .tpm-hero .case-hero__media img {
+    object-fit: contain;
+  }
+  .tpm-hero .case-hero__media::after { display: none; }
+  .tpm-hero .case-hero__copy {
+    position: relative;
+    inset: auto;
+    padding: 26px var(--gutter) 32px;
+  }
+  .tpm-hero .case-hero__copy .eyebrow { margin-bottom: 13px; }
+  .tpm-hero .display--case { font-size: clamp(38px, 9vw, 67px); }
+}
+@media (max-width: 700px) {
+  .tpm-section-head { grid-template-columns: 1fr; gap: 12px; }
+  .tpm-gallery { gap: 58px; }
+  .tpm-symbol-row { flex-direction: row; gap: 10px; }
+  .tpm-symbol-row > .gallery-item { flex: 1 1 0; width: auto; }
+}
+
+/* Clean modular pattern preview */
+.tpm-pattern-row .gallery-item { position: relative; overflow: hidden; }
+.tpm-pattern-row .gallery-item img { visibility: hidden; }
+.tpm-pattern-row .gallery-item::before { content: ""; position: absolute; inset: 0; background-repeat: repeat; background-size: 11.111111% 20%; }
+.tpm-pattern-row .gallery-item:first-child::before { background-image: url("images/topkapi/logo-square.png"); }
+.tpm-pattern-row .gallery-item:nth-child(2)::before { background-image: url("images/topkapi/logo-outline.png"); opacity: .35; }
