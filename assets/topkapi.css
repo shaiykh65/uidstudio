@@ -6,11 +6,6 @@ body[data-page="topkapi"] {
   --muted: #CCCAD0;
   --line: rgba(238, 238, 238, .25);
 }
-.tpm-hero .display--case {
-  max-width: 15ch;
-  font-size: clamp(46px, 7.2vw, 112px);
-  line-height: .98;
-}
 .tpm-gallery {
   gap: clamp(60px, 8vw, 120px);
 }
@@ -105,27 +100,6 @@ body[data-page="topkapi"] {
   color: var(--muted);
   margin: 0;
 }
-@media (max-width: 900px) and (orientation: portrait) {
-  .tpm-hero {
-    min-height: 0;
-    background: var(--paper);
-  }
-  .tpm-hero .case-hero__media {
-    position: relative;
-    aspect-ratio: 4 / 5;
-  }
-  .tpm-hero .case-hero__media img {
-    object-fit: contain;
-  }
-  .tpm-hero .case-hero__media::after { display: none; }
-  .tpm-hero .case-hero__copy {
-    position: relative;
-    inset: auto;
-    padding: 26px var(--gutter) 32px;
-  }
-  .tpm-hero .case-hero__copy .eyebrow { margin-bottom: 13px; }
-  .tpm-hero .display--case { font-size: clamp(38px, 9vw, 67px); }
-}
 @media (max-width: 700px) {
   .tpm-section-head { grid-template-columns: 1fr; gap: 12px; }
   .tpm-gallery { gap: 58px; }
@@ -141,3 +115,10 @@ body[data-page="topkapi"] {
 .tpm-pattern-row .gallery-item:nth-child(2)::before { background-image: url("images/topkapi/logo-outline.png"); opacity: .35; }
 
 :root[data-theme="day"] body[data-page="topkapi"] { --paper: #AAA0A5; --paper-deep: #988E93; --ink: #2D2430; --muted: #40363E; --line: rgba(45, 36, 48, .24); }
+
+/* Match the shared full-bleed case hero; focus remains on the exact artwork. */
+body[data-page="topkapi"] .case-hero__media img { object-fit: cover; object-position: 50% 60%; }
+body[data-page="topkapi"] .case-hero__copy .display--case { max-width: 18ch; }
+@media (orientation: portrait) {
+  body[data-page="topkapi"] .case-hero__media img { object-position: 50% 44%; }
+}

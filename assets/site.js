@@ -21,7 +21,7 @@
       prevImage: 'Previous image',
       nextImage: 'Next image',
       closeImage: 'Close image',
-      types: { all: 'All projects', retail: 'Retail', exhibition: 'Exhibition', workplace: 'Workplace', residential: 'Residential', cgi: 'CGI' },
+      types: { all: 'All projects', retail: 'Retail', exhibition: 'Exhibition', workplace: 'Workplace', residential: 'Residential', branding: 'Brand identity', cgi: 'CGI' },
       orders: { default: 'Curated order', newest: 'Newest first', oldest: 'Oldest first', az: 'Name (A–Z)', za: 'Name (Z–A)' },
       countOne: 'project',
       countMany: 'projects',
@@ -34,7 +34,7 @@
       prevImage: 'Önceki görsel',
       nextImage: 'Sonraki görsel',
       closeImage: 'Görseli kapat',
-      types: { all: 'Tüm projeler', retail: 'Mağaza ve showroom', exhibition: 'Fuar ve sergileme', workplace: 'Çalışma alanı', residential: 'Konut', cgi: '3B görselleştirme' },
+      types: { all: 'Tüm projeler', retail: 'Mağaza ve showroom', exhibition: 'Fuar ve sergileme', workplace: 'Çalışma alanı', residential: 'Konut', branding: 'Görsel kimlik', cgi: '3B görselleştirme' },
       orders: { default: 'Önerilen sıra', newest: 'Yeniden eskiye', oldest: 'Eskiden yeniye', az: 'Alfabetik (A–Z)', za: 'Alfabetik (Z–A)' },
       countOne: 'proje',
       countMany: 'proje',
@@ -101,7 +101,9 @@
   const portraitCovers = window.matchMedia(`(max-width: ${portraitCoverLimit}px) and (orientation: portrait)`);
   const updateCoverDescriptions = () => {
     doc.querySelectorAll('.cover-picture img').forEach((image) => {
-      const description = portraitCovers.matches ? image.dataset.portraitAlt : image.dataset.wideAlt;
+      const media = image.parentElement.querySelector('source')?.media;
+      const usePortrait = media ? window.matchMedia(media).matches : portraitCovers.matches;
+      const description = usePortrait ? image.dataset.portraitAlt : image.dataset.wideAlt;
       if (image.classList.contains('home-hero__slide')) {
         image.dataset.alt = description;
         image.alt = image.classList.contains('is-active') ? description : '';
@@ -111,6 +113,7 @@
     });
   };
   updateCoverDescriptions();
+  window.matchMedia('(orientation: portrait)').addEventListener?.('change', updateCoverDescriptions);
   if (portraitCovers.addEventListener) portraitCovers.addEventListener('change', updateCoverDescriptions);
   else if (portraitCovers.addListener) portraitCovers.addListener(updateCoverDescriptions);
 
@@ -474,7 +477,7 @@
   const heroSlides = heroMedia ? Array.from(heroMedia.querySelectorAll('.home-hero__slide')) : [];
   if (heroSlides.length > 1) {
     const HERO_INTERVAL = 4200;
-    const key = slide => (slide.parentElement.querySelector('source')?.getAttribute('srcset') || slide.parentElement.querySelector('source')?.getAttribute('data-srcset') || '').match(/\/([a-z]+)-portrait-cover\.(?:webp|jpe?g)/)?.[1];
+    const key = slide => slide.parentElement.dataset.motionKey || (slide.parentElement.querySelector('source')?.getAttribute('srcset') || slide.parentElement.querySelector('source')?.getAttribute('data-srcset') || '').match(/\/([a-z]+)-portrait-cover\.(?:webp|jpe?g)/)?.[1];
     const furniture = slide => ['wave','masaa'].includes(key(slide));
     const shuffle = array => {for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array;};
     const architecture=heroSlides.filter(s=>!furniture(s)), furnitureSlides=heroSlides.filter(furniture);
@@ -917,7 +920,7 @@
 /* UID optical motion — original high-resolution stills, no compressed video. */
 (()=>{
   'use strict';
-  const keys=new Set(['manisa','iiff','pow','datca','mobiliyum','renders','wave','masaa']);
+  const keys=new Set(['manisa','iiff','pow','datca','mobiliyum','renders','wave','masaa','topkapi']);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const items=[];
   const sync=i=>{
@@ -934,7 +937,7 @@
   document.querySelectorAll('picture.cover-picture').forEach(picture=>{
     const image=picture.querySelector('img'),source=picture.querySelector('source');
     if(!image||!source)return;
-    const key=(source.getAttribute('srcset')||source.getAttribute('data-srcset')||'').match(/\/([a-z]+)-portrait-cover\.(?:webp|jpe?g)/)?.[1];
+    const key=picture.dataset.motionKey || (source.getAttribute('srcset')||source.getAttribute('data-srcset')||'').match(/\/([a-z]+)-portrait-cover\.(?:webp|jpe?g)/)?.[1];
     if(!keys.has(key))return;
     const container=picture.closest('.home-hero__media,.case-hero__media,.teaser__media,.project-row__media');
     if(!container)return;
