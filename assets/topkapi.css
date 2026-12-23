@@ -58,11 +58,11 @@ body[data-page="topkapi"] {
   align-self: center;
 }
 .tpm-symbol-row .gallery-item {
-  background: #EEEEEE;
+  background: #CCCADD;
 }
 .tpm-symbol-row .gallery-item img {
-  width: 76%;
-  margin: 12%;
+  width: 56%;
+  margin: 22%;
 }
 .tpm-pattern-row .gallery-item {
   background: #EEEEEE;
