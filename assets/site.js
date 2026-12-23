@@ -670,9 +670,17 @@
       doc.documentElement.classList.add('is-lightbox-open');
       body.style.overflow = 'hidden';
       holdBackground();
-      // The dialog is still visibility:hidden in this frame, so focus has to
-      // wait for the next one, when it can actually take it.
-      window.requestAnimationFrame(() => close.focus({ preventScroll: true }));
+      // Wait for the visible frame; some touch browsers finish the click's
+      // default focus action after the first animation frame. Retry only
+      // if focus is still outside the dialog, without stealing user focus.
+      const focusDialog = () => {
+        if (isOpen() && !lightbox.contains(doc.activeElement)) close.focus({ preventScroll: true });
+      };
+      window.requestAnimationFrame(() => {
+        focusDialog();
+        window.requestAnimationFrame(focusDialog);
+        window.setTimeout(focusDialog, 70);
+      });
     };
 
     targets.forEach((target, index) => {
