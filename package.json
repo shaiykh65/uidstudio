@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-materials.mjs"
+    "build": "node scripts/publish.mjs",
+    "build:materials": "node scripts/build-materials.mjs"
   },
   "dependencies": {
     "sharp": "0.34.5"

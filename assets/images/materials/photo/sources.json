@@ -1,0 +1,289 @@
+{
+  "note": "IIFF, POW, Mobiliyum and Datça use supplied project samples. Other swatches are indicative colour studies.",
+  "licenses": {
+    "polyhaven": "https://polyhaven.com/license",
+    "ambientcg": "https://docs.ambientcg.com/license/"
+  },
+  "samples": {
+    "iiff-picasso": {
+      "src": "project:IIFF"
+    },
+    "iiff-gold-travertine": {
+      "src": "project:IIFF"
+    },
+    "iiff-sottsass-grey": {
+      "src": "project:IIFF"
+    },
+    "iiff-pablo-paisley": {
+      "src": "project:IIFF"
+    },
+    "iiff-orion-yanki": {
+      "src": "project:IIFF"
+    },
+    "iiff-s4005-y20r": {
+      "src": "project:IIFF"
+    },
+    "pow-steel": {
+      "src": "project:POW"
+    },
+    "pow-red-glass": {
+      "src": "project:POW"
+    },
+    "pow-floor": {
+      "src": "project:POW"
+    },
+    "pow-grid": {
+      "src": "project:POW"
+    },
+    "pow-diffused-light": {
+      "src": "project:POW"
+    },
+    "mobiliyum-teal": {
+      "src": "project:Mobiliyum"
+    },
+    "mobiliyum-wood": {
+      "src": "project:Mobiliyum"
+    },
+    "mobiliyum-fiugi-230001": {
+      "src": "project:Mobiliyum"
+    },
+    "mobiliyum-lendum-880": {
+      "src": "project:Mobiliyum"
+    },
+    "mobiliyum-miura-299": {
+      "src": "project:Mobiliyum"
+    },
+    "mobiliyum-burgundy": {
+      "src": "project:Mobiliyum"
+    },
+    "datca-jute": {
+      "src": "project:Datca"
+    },
+    "datca-rattan": {
+      "src": "project:Datca"
+    },
+    "datca-oak": {
+      "src": "project:Datca"
+    },
+    "datca-plaster": {
+      "src": "project:Datca"
+    },
+    "datca-burnished": {
+      "src": "project:Datca"
+    },
+    "datca-linen": {
+      "src": "project:Datca"
+    },
+    "manisa-marble": {
+      "src": "local:manisa-marble"
+    },
+    "manisa-travertine": {
+      "src": "generated:reference-matched-20261222",
+      "reference": "local:manisa-travertine",
+      "note": "Photorealistic indicative texture recreated from prior project swatch; not a manufacturer-certified sample."
+    },
+    "manisa-mdf": {
+      "src": "generated:reference-matched-20261222",
+      "reference": "local:manisa-mdf",
+      "note": "Photorealistic indicative texture recreated from prior project swatch; not a manufacturer-certified sample."
+    },
+    "manisa-paint": {
+      "src": "ac:PaintedPlaster017",
+      "gain": 0.09,
+      "offset": [
+        0.12,
+        0.13
+      ]
+    },
+    "manisa-rose-gold": {
+      "src": "generated:reference-matched-20261222",
+      "reference": "local:manisa-rose-gold",
+      "note": "Photorealistic indicative texture recreated from prior project swatch; not a manufacturer-certified sample."
+    },
+    "manisa-rug": {
+      "src": "local:manisa-rug"
+    },
+    "wave-oak": {
+      "src": "ph:oak_veneer_01",
+      "target": "#a58056",
+      "gain": 1.1,
+      "offset": [
+        0.08,
+        0.03
+      ]
+    },
+    "wave-metal": {
+      "src": "ac:Metal009",
+      "target": "#d7d6d0",
+      "gain": 0.68
+    },
+    "masaa-oak": {
+      "src": "ph:oak_veneer_01",
+      "target": "#bfa37e",
+      "gain": 1.15,
+      "offset": [
+        0.23,
+        0.22
+      ],
+      "zoom": 0.71
+    },
+    "masaa-perforated-steel": {
+      "src": "ac:SheetMetal001",
+      "target": "#d8d6ce",
+      "perforated": true
+    },
+    "renders01-marble": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "ac:Marble006"
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    },
+    "renders01-timber": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "ph:smoked_walnut_veneer",
+        "target": "#79543c",
+        "rotate": 90,
+        "gain": 0.93
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    },
+    "renders01-upholstery": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "ph:poly_wool_herringbone",
+        "target": "#a9a79a",
+        "gain": 1.35,
+        "zoom": 0.36,
+        "offset": [
+          0.26,
+          0.22
+        ]
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    },
+    "renders01-leather": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "ph:leather_white",
+        "target": "#b5aea0",
+        "gain": 1.22,
+        "zoom": 0.44,
+        "offset": [
+          0.18,
+          0.27
+        ]
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    },
+    "renders01-rug": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "ac:Carpet016",
+        "target": "#a99a84",
+        "gain": 1.4,
+        "zoom": 0.31,
+        "offset": [
+          0.16,
+          0.25
+        ]
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    },
+    "renders01-paint": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "ac:PaintedPlaster017",
+        "target": "#a69c8a",
+        "gain": 0.13,
+        "offset": [
+          0.36,
+          0.1
+        ]
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    },
+    "renders02-oak": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "ph:white_oak_veneer",
+        "target": "#b69a76",
+        "gain": 1.05
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    },
+    "renders02-upholstery": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "ph:rough_linen",
+        "target": "#d5cbbc",
+        "gain": 1.4,
+        "zoom": 0.32,
+        "offset": [
+          0.45,
+          0.34
+        ]
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    },
+    "renders02-chrome": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "local:pow-steel",
+        "target": "#b7b9ba",
+        "gain": 1.1,
+        "crop": [
+          0.14,
+          0.1,
+          0.87,
+          0.9
+        ]
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    },
+    "renders02-glass": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "local:pow-red-glass",
+        "target": "#b8c2bf",
+        "gain": 0.3,
+        "crop": [
+          0.19,
+          0.15,
+          0.83,
+          0.85
+        ],
+        "mono": true
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    },
+    "renders02-rug": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "ac:Carpet016",
+        "target": "#9c9587",
+        "gain": 1.35,
+        "zoom": 0.32,
+        "offset": [
+          0.57,
+          0.48
+        ]
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    },
+    "renders02-paint": {
+      "src": "generated:reference-matched-20261222",
+      "reference": {
+        "src": "ac:PaintedPlaster017",
+        "target": "#c1bbae",
+        "gain": 0.13,
+        "offset": [
+          0.08,
+          0.19
+        ]
+      },
+      "note": "Photorealistic indicative texture recreated from the previous swatch; not a manufacturer-certified sample."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+// Static, host-independent production build. Material swatches are versioned in Git.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dist = path.join(root, 'dist');
+await fs.rm(dist, { recursive: true, force: true });
+await fs.mkdir(dist, { recursive: true });
+
+const staticFiles = new Set(['sitemap.xml', 'robots.txt', '_redirects', '_headers', '404.html']);
+const entries = await fs.readdir(root, { withFileTypes: true });
+for (const entry of entries) {
+  if ((entry.isDirectory() && ['assets', 'tr'].includes(entry.name)) ||
+      (entry.isFile() && (entry.name.endsWith('.html') || staticFiles.has(entry.name)))) {
+    await fs.cp(path.join(root, entry.name), path.join(dist, entry.name), { recursive: true });
+  }
+}
+
+// Keep the published Netlify rug sample unchanged until the studio approves
+// a replacement. The Vercel preview can still show the reference-inspired PNG.
+if (process.env.UID_MANISA_RUG === 'legacy') {
+  const temporary = 'src="/assets/images/materials/photo/manisa-rug-reference.png" width="1049" height="1499"';
+  const approved = 'src="/assets/images/materials/photo/manisa-rug.webp" width="840" height="1200"';
+  for (const page of ['project-manisa.html', 'tr/project-manisa.html']) {
+    const file = path.join(dist, page);
+    const source = await fs.readFile(file, 'utf8');
+    if (source.includes(temporary)) await fs.writeFile(file, source.replace(temporary, approved));
+  }
+}
+
+const origin = 'https://uid.invalid';
+const referenced = new Set();
+function register(value, page) {
+  const candidate = value.trim();
+  if (!candidate) return;
+  let url;
+  try { url = new URL(candidate, origin + '/' + page); } catch { return; }
+  if (url.origin !== origin || !url.pathname.startsWith('/assets/')) return;
+  const asset = decodeURIComponent(url.pathname.slice(1));
+  referenced.add(asset);
+}
+async function walk(dir) {
+  const result = [];
+  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) result.push(...await walk(file));
+    else if (entry.isFile() && /\.(html|css)$/i.test(entry.name)) result.push(file);
+  }
+  return result;
+}
+const pages = await walk(dist);
+for (const file of pages) {
+  const page = path.relative(dist, file).split(path.sep).join('/');
+  const source = await fs.readFile(file, 'utf8');
+  if (file.endsWith('.html')) {
+    for (const match of source.matchAll(/\s(src|srcset|poster|data-src|data-srcset|href)\s*=\s*["']([^"']+)["']/gi)) {
+      const [, attr, value] = match;
+      if (attr.toLowerCase().includes('srcset')) {
+        for (const item of value.split(',')) register(item.trim().split(/\s+/)[0], page);
+      } else register(value, page);
+    }
+  } else {
+    for (const match of source.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) register(match[1], page);
+  }
+}
+
+const missing = [];
+for (const asset of referenced) {
+  try {
+    const stat = await fs.stat(path.join(dist, asset));
+    if (!stat.isFile() || stat.size === 0) missing.push(asset);
+  } catch { missing.push(asset); }
+}
+if (missing.length) {
+  throw new Error('Missing published assets:\n' + missing.sort().join('\n'));
+}
+console.log('UID_STUDIO_READY: ' + referenced.size + ' local asset references verified');

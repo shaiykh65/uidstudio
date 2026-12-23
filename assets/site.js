@@ -63,7 +63,7 @@
     if (animate && !reducedMotion) {
       clearTimeout(themeTimer);
       themeRoot.classList.add('is-theme-changing');
-      themeTimer = setTimeout(() => themeRoot.classList.remove('is-theme-changing'), 480);
+      themeTimer = setTimeout(() => themeRoot.classList.remove('is-theme-changing'), 672);
     }
     themeRoot.dataset.theme = theme;
     const night = theme === 'night';
@@ -97,7 +97,8 @@
   });
 
 
-  const portraitCovers = window.matchMedia('(max-width: 900px) and (orientation: portrait)');
+  const portraitCoverLimit = body.dataset.page === 'work' ? 960 : 900;
+  const portraitCovers = window.matchMedia(`(max-width: ${portraitCoverLimit}px) and (orientation: portrait)`);
   const updateCoverDescriptions = () => {
     doc.querySelectorAll('.cover-picture img').forEach((image) => {
       const description = portraitCovers.matches ? image.dataset.portraitAlt : image.dataset.wideAlt;
@@ -142,7 +143,7 @@
   window.setTimeout(markReady, 2500);
   // Last-resort guarantee: if the transition never advanced (a suspended render
   // loop), snap the headline to its final position so it can never stay hidden.
-  window.setTimeout(() => body.classList.add('is-settled'), 4000);
+  window.setTimeout(() => body.classList.add('is-settled'), 4500);
 
   // A document restored from the back/forward cache still carries whatever
   // state it had when it was left: the leaving class would keep the opaque
@@ -219,6 +220,153 @@
     window.addEventListener('resize', closeOnDesktop, { passive: true });
   }
 
+  // Direction-aware header: upward scrolling on wheel, touch and keyboard,
+  // plus desktop edge hover. Keep one real nav and its original layout height.
+  const edgeHeader = doc.querySelector('.site-header');
+  if (edgeHeader) {
+    const root = doc.documentElement;
+    const spacer = doc.createElement('div');
+    spacer.className = 'uid-header-spacer';
+    spacer.setAttribute('aria-hidden', 'true');
+    edgeHeader.before(spacer);
+
+    const EDGE = 12;
+    const HIDE_DELAY = 1350;
+    const SCROLL_THRESHOLD = 6;
+    let floating = false;
+    let pointerInside = false;
+    let height = 0;
+    let hideTimer = 0;
+    let scrollFrame = 0;
+    let animationGeneration = 0;
+    let lastY = Math.max(0, window.scrollY);
+    let directionTravel = 0;
+
+    const menuOpen = () => root.classList.contains('is-menu-open');
+    const blocked = () => root.classList.contains('is-lightbox-open') || body.classList.contains('is-leaving');
+    const keyboardInside = () => {
+      const active = doc.activeElement;
+      if (!active || !edgeHeader.contains(active)) return false;
+      try { return active.matches(':focus-visible'); } catch (_) { return true; }
+    };
+    const cancelHide = () => {
+      if (hideTimer) window.clearTimeout(hideTimer);
+      hideTimer = 0;
+    };
+    const conceal = () => {
+      cancelHide();
+      root.classList.remove('uid-header-visible');
+    };
+    const reveal = () => {
+      if (!floating || blocked()) return;
+      cancelHide();
+      root.classList.add('uid-header-visible');
+    };
+    const scheduleHide = () => {
+      if (!floating || pointerInside || keyboardInside() || menuOpen() || hideTimer ||
+          !root.classList.contains('uid-header-visible')) return;
+      hideTimer = window.setTimeout(() => {
+        hideTimer = 0;
+        if (!pointerInside && !keyboardInside() && !menuOpen()) conceal();
+      }, HIDE_DELAY);
+    };
+
+    const syncHeader = () => {
+      const measured = edgeHeader.getBoundingClientRect().height;
+      if (measured > 0 && measured !== height) {
+        height = measured;
+        spacer.style.height = height + 'px';
+      }
+      const shouldFloat = height > 0 && Math.max(0, window.scrollY) > height + 2;
+      if (shouldFloat !== floating) {
+        floating = shouldFloat;
+        pointerInside = false;
+        conceal();
+        root.classList.remove('uid-header-animate');
+        root.classList.toggle('uid-header-floating', floating);
+        const generation = ++animationGeneration;
+        if (floating) {
+          // Wait until the initial off-screen position has painted before
+          // enabling transitions. The normal header must not flash back in.
+          window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+            if (floating && generation === animationGeneration) root.classList.add('uid-header-animate');
+          }));
+          if (keyboardInside()) reveal();
+        }
+      }
+      if (blocked()) { pointerInside = false; conceal(); }
+      else if (menuOpen()) reveal();
+    };
+    const onHeaderScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        const y = Math.max(0, window.scrollY);
+        const delta = y - lastY;
+        lastY = y;
+        syncHeader();
+        if (!floating || blocked() || menuOpen()) {
+          directionTravel = 0;
+          return;
+        }
+        if (!delta) return;
+        // Accumulate tiny trackpad, touch and eased wheel scroll steps rather
+        // than treating every fractional frame as a direction change.
+        if (directionTravel && Math.sign(delta) !== Math.sign(directionTravel)) directionTravel = 0;
+        directionTravel += delta;
+        if (directionTravel <= -SCROLL_THRESHOLD) {
+          directionTravel = 0;
+          reveal();
+          scheduleHide();
+        } else if (directionTravel >= SCROLL_THRESHOLD) {
+          directionTravel = 0;
+          if (!pointerInside && !keyboardInside()) conceal();
+        }
+      });
+    };
+    doc.addEventListener('pointermove', (event) => {
+      if (!floating || (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return;
+      if (blocked()) { pointerInside = false; conceal(); return; }
+      const atEdge = event.clientY >= 0 && event.clientY <= EDGE;
+      const visible = root.classList.contains('uid-header-visible');
+      if (atEdge || (visible && event.clientY >= 0 && event.clientY <= height)) {
+        pointerInside = true;
+        reveal();
+      } else {
+        pointerInside = false;
+        scheduleHide();
+      }
+    }, { passive: true });
+    root.addEventListener('pointerleave', () => {
+      pointerInside = false;
+      scheduleHide();
+    });
+    window.addEventListener('blur', () => {
+      pointerInside = false;
+      scheduleHide();
+    });
+    edgeHeader.addEventListener('focusin', () => { reveal(); scheduleHide(); });
+    edgeHeader.addEventListener('focusout', () => window.requestAnimationFrame(scheduleHide));
+    // The mobile menu must remain fully accessible while open. After closing
+    // the sheet, start the same brief grace period as an upward scroll.
+    edgeHeader.addEventListener('click', () => window.requestAnimationFrame(() => {
+      syncHeader();
+      scheduleHide();
+    }));
+    window.addEventListener('scroll', onHeaderScroll, { passive: true });
+    window.addEventListener('resize', syncHeader, { passive: true });
+    window.addEventListener('pageshow', () => {
+      pointerInside = false;
+      lastY = Math.max(0, window.scrollY);
+      directionTravel = 0;
+      conceal();
+      syncHeader();
+      if (keyboardInside()) reveal();
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(syncHeader).observe(edgeHeader);
+    syncHeader();
+  }
+
   doc.querySelectorAll('[data-year]').forEach((node) => {
     node.textContent = new Date().getFullYear();
   });
@@ -229,6 +377,69 @@
     node.classList.add('split-text');
     node.innerHTML = text.split(/\s+/).map((word) => `<span class="word" aria-hidden="true"><span>${word}</span></span>`).join(' ');
   });
+
+  // Use the real available column width, not just viewport breakpoints.
+  // A word that is wider than a headline's column reduces the headline size
+  // before wrapping. Keep the author's original scale whenever it fits.
+  const editorialTitles = Array.from(doc.querySelectorAll(
+    'h1, h2, h3, .case-intro__lead, .studio-lead, .statement__text'
+  ));
+  const originalTitleSizes = new Map(editorialTitles.map(node => [node, node.style.fontSize]));
+  const measureContext = doc.createElement('canvas').getContext('2d');
+  const fitEditorialTitles = () => {
+    if (!measureContext) return;
+    for (const node of editorialTitles) {
+      node.style.fontSize = originalTitleSizes.get(node);
+      const width = node.clientWidth;
+      if (!width || !node.getClientRects().length) continue;
+      const style = getComputedStyle(node);
+      const size = parseFloat(style.fontSize);
+      if (!size) continue;
+      measureContext.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+      const spacing = parseFloat(style.letterSpacing) || 0;
+      let content = node.getAttribute('aria-label') || node.textContent;
+      if (style.textTransform === 'uppercase') content = content.toLocaleUpperCase(LANG);
+      if (style.textTransform === 'lowercase') content = content.toLocaleLowerCase(LANG);
+      const widths = content.trim().split(/\s+/).map(word =>
+        measureContext.measureText(word).width + Math.max(0, spacing) * word.length
+      );
+      const longest = Math.max(0, ...widths);
+      // A small safety margin allows for font rounding and italic overhang.
+      if (longest > width - 4) {
+        const minimum = Math.min(size, 16);
+        node.style.fontSize = Math.max(minimum, Math.floor(size * Math.max(1, width - 4) / longest)) + 'px';
+      }
+    }
+  };
+  let titleFitFrame = 0;
+  const scheduleTitleFit = () => {
+    if (titleFitFrame) return;
+    titleFitFrame = requestAnimationFrame(() => {
+      titleFitFrame = 0;
+      fitEditorialTitles();
+    });
+  };
+  fitEditorialTitles();
+  window.addEventListener('resize', scheduleTitleFit, { passive: true });
+  window.addEventListener('pageshow', scheduleTitleFit);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(scheduleTitleFit);
+  // Refit when a grid column changes size without resizing the window.
+  // Only width changes trigger a fit, so line-height changes cannot loop.
+  if ('ResizeObserver' in window) {
+    const observedWidths = new WeakMap();
+    const titleObserver = new ResizeObserver(entries => {
+      let changed = false;
+      for (const entry of entries) {
+        const width = entry.contentRect.width;
+        if (observedWidths.get(entry.target) !== width) {
+          observedWidths.set(entry.target, width);
+          changed = true;
+        }
+      }
+      if (changed) scheduleTitleFit();
+    });
+    editorialTitles.forEach(node => titleObserver.observe(node));
+  }
 
   const reveals = doc.querySelectorAll('[data-reveal], .teaser, .project-row, .gallery-item, .render-card');
   // Reveal anything already on screen, without touching what is still below the
@@ -262,7 +473,7 @@
   const heroMedia = doc.querySelector('[data-hero-slides]');
   const heroSlides = heroMedia ? Array.from(heroMedia.querySelectorAll('.home-hero__slide')) : [];
   if (heroSlides.length > 1) {
-    const HERO_INTERVAL = 3000;
+    const HERO_INTERVAL = 4200;
     const key = slide => (slide.parentElement.querySelector('source')?.getAttribute('srcset') || slide.parentElement.querySelector('source')?.getAttribute('data-srcset') || '').match(/\/([a-z]+)-portrait-cover\.(?:webp|jpe?g)/)?.[1];
     const furniture = slide => ['wave','masaa'].includes(key(slide));
     const shuffle = array => {for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array;};
@@ -618,7 +829,7 @@
       renderTimer = window.setTimeout(() => {
         apply();
         workList.classList.remove('is-shuffling');
-      }, 190);
+      }, 266);
     };
 
     typeChips.forEach((chip) => {
@@ -696,8 +907,9 @@
     if (url.origin !== window.location.origin || url.protocol === 'mailto:' || url.protocol === 'tel:') return;
     if (url.pathname === window.location.pathname && url.hash) return;
     event.preventDefault();
+    if (body.classList.contains('is-leaving')) return;
     body.classList.add('is-leaving');
-    window.setTimeout(() => { window.location.href = url.href; }, 760);
+    window.setTimeout(() => { window.location.href = url.href; }, 315);
   });
 })();
 
@@ -713,7 +925,7 @@
     clearTimeout(i.exitTimer);
     i.light.classList.toggle('is-motion-running',active);
     if(active){i.image.classList.add('is-motion-running');}
-    else if(i.hero&&!i.image.classList.contains('is-active')){i.exitTimer=setTimeout(()=>{if(!i.image.classList.contains('is-active'))i.image.classList.remove('is-motion-running');},600);}
+    else if(i.hero&&!i.image.classList.contains('is-active')){i.exitTimer=setTimeout(()=>{if(!i.image.classList.contains('is-active'))i.image.classList.remove('is-motion-running');},840);}
     else i.image.classList.remove('is-motion-running');
   };
   const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
@@ -739,5 +951,157 @@
   const refresh=()=>items.forEach(sync);
   document.addEventListener('visibilitychange',refresh);
   if(motion.addEventListener)motion.addEventListener('change',refresh);else if(motion.addListener)motion.addListener(refresh);
+})();
+
+
+
+/* UID Studio — quiet motion. Native pointers and native touch/keyboard scrolling
+   remain authoritative; this layer only enriches fine mouse interaction. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const body = document.body;
+  const media = matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const cursor = document.createElement('span');
+  cursor.className = 'uid-cursor-mark';
+  cursor.setAttribute('aria-hidden', 'true');
+  body.appendChild(cursor);
+
+  const blocked = () => root.classList.contains('is-menu-open') ||
+    root.classList.contains('is-lightbox-open') || body.classList.contains('is-leaving');
+  const inputTarget = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), iframe, video[controls]';
+  const interactive = 'a[href], button, [role="button"], [data-zoom], summary, label[for]';
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+  // Keep the cross beside (never in place of) the true pointer. The bounded
+  // lag makes the mark feel alive while keeping its position legible.
+  let cursorFrame = 0, cursorTime = 0, visible = false;
+  let mx = 0, my = 0, cx = 0, cy = 0, angle = 0, scale = 1, desiredScale = 1;
+  const hideCursor = () => {
+    visible = false;
+    cursor.classList.remove('is-visible');
+    cancelAnimationFrame(cursorFrame);
+    cursorFrame = 0;
+    cursorTime = 0;
+  };
+  const drawCursor = (now) => {
+    cursorFrame = 0;
+    if (!visible || !media.matches || blocked() || document.hidden) { hideCursor(); return; }
+    const dt = cursorTime ? clamp(now - cursorTime, 1, 40) : 16.7;
+    cursorTime = now;
+    const a = 1 - Math.exp(-dt / 75.6);
+    const dx = mx - cx, dy = my - cy;
+    cx = mx - clamp(dx * (1 - a), -7, 7);
+    cy = my - clamp(dy * (1 - a), -7, 7);
+    angle += (clamp(dx * .8, -8, 8) - angle) * a;
+    scale += (desiredScale - scale) * a;
+    const left = mx > innerWidth - 50 ? -36 : 14;
+    const top = my > innerHeight - 50 ? -36 : 15;
+    cursor.style.transform = 'translate3d(' + (cx + left).toFixed(2) + 'px,' +
+      (cy + top).toFixed(2) + 'px,0) rotate(' + angle.toFixed(2) +
+      'deg) scale(' + scale.toFixed(3) + ')';
+    if (Math.abs(mx - cx) + Math.abs(my - cy) > .1 ||
+        Math.abs(angle) > .04 || Math.abs(desiredScale - scale) > .003) {
+      cursorFrame = requestAnimationFrame(drawCursor);
+    } else {
+      cx = mx; cy = my; angle = 0; scale = desiredScale;
+      cursor.style.transform = 'translate3d(' + (cx + left) + 'px,' +
+        (cy + top) + 'px,0) scale(' + scale + ')';
+      cursorTime = 0;
+    }
+  };
+  document.addEventListener('pointermove', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!media.matches || event.pointerType !== 'mouse' || blocked() || document.hidden ||
+        !target || target.closest(inputTarget) || event.buttons) { hideCursor(); return; }
+    mx = event.clientX; my = event.clientY;
+    desiredScale = target.closest(interactive) ? 1.12 : 1;
+    if (!visible) {
+      cx = mx; cy = my; angle = 0; scale = 1;
+      cursor.style.transform = 'translate3d(' + (mx + (mx > innerWidth - 50 ? -36 : 14)) + 'px,' +
+        (my + (my > innerHeight - 50 ? -36 : 15)) + 'px,0)';
+      cursor.classList.add('is-visible');
+      visible = true;
+    }
+    if (!cursorFrame) cursorFrame = requestAnimationFrame(drawCursor);
+  }, { passive: true });
+  document.addEventListener('pointerout', (event) => { if (!event.relatedTarget) hideCursor(); }, { passive: true });
+  root.addEventListener('pointerleave', hideCursor);
+
+  // Ease physical wheel steps with an approximately 147 ms time constant.
+  // Precision trackpads already supply inertia. Unrecognised, horizontal and
+  // modifier-wheel events are passed through so zoom and OS gestures are native.
+  let scrollFrame = 0, scrollTime = 0, goal = 0, lastWrite = 0;
+  const maxY = () => Math.max(0, (document.scrollingElement || root).scrollHeight - innerHeight);
+  const stopGlide = () => {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+    scrollTime = 0;
+    root.classList.remove('uid-wheel-glide');
+  };
+  const glide = (now) => {
+    if (!media.matches || blocked() || document.hidden) { stopGlide(); return; }
+    const dt = scrollTime ? clamp(now - scrollTime, 1, 40) : 16.7;
+    scrollTime = now;
+    const current = window.scrollY;
+    goal = clamp(goal, 0, maxY());
+    const remaining = goal - current;
+    const end = Math.abs(remaining) <= 1;
+    // A whole-pixel minimum on the tail avoids subpixel rounding stalls.
+    const step = Math.sign(remaining) * Math.min(Math.abs(remaining),
+      Math.max(1, Math.abs(remaining) * (1 - Math.exp(-dt / 147))));
+    lastWrite = end ? goal : current + step;
+    window.scrollTo(0, lastWrite);
+    if (end) stopGlide();
+    else scrollFrame = requestAnimationFrame(glide);
+  };
+  const nestedScroll = (target) => {
+    for (let node = target; node && node !== body && node !== root; node = node.parentElement) {
+      if (node.scrollHeight > node.clientHeight + 2 &&
+          /^(auto|scroll|overlay)$/.test(getComputedStyle(node).overflowY)) return true;
+    }
+    return false;
+  };
+  document.addEventListener('wheel', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const delta = Math.abs(event.deltaY);
+    const discrete = event.deltaMode === 1 ||
+      (event.deltaMode === 0 && delta >= 80 && (delta % 100 === 0 || delta % 120 === 0));
+    if (!media.matches || blocked() || document.hidden || !event.cancelable || event.defaultPrevented ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.deltaX ||
+        !delta || !discrete || !target || target.closest(inputTarget) || nestedScroll(target)) {
+      if (scrollFrame) stopGlide();
+      return;
+    }
+    const max = maxY();
+    const from = scrollFrame ? goal : window.scrollY;
+    // Two physical wheel detents now cover one former detent distance.
+    // Trackpads and touch scrolling still use native inertia.
+    const amount = (event.deltaMode === 1 ? event.deltaY * 24 : event.deltaY) * .5;
+    const next = clamp(from + amount, 0, max);
+    if (!max || (Math.abs(next - from) < .5 && !scrollFrame)) return;
+    event.preventDefault();
+    goal = next;
+    if (!scrollFrame) {
+      lastWrite = window.scrollY;
+      root.classList.add('uid-wheel-glide');
+      scrollFrame = requestAnimationFrame(glide);
+    }
+  }, { passive: false });
+  // Native scroll actions and focus movement always win over the glide.
+  window.addEventListener('scroll', () => {
+    if (scrollFrame && Math.abs(window.scrollY - lastWrite) > 3) stopGlide();
+  }, { passive: true });
+  document.addEventListener('pointerdown', () => { stopGlide(); hideCursor(); }, { passive: true });
+  document.addEventListener('keydown', () => { stopGlide(); hideCursor(); });
+  document.addEventListener('focusin', stopGlide);
+  window.addEventListener('hashchange', stopGlide);
+  window.addEventListener('resize', () => { stopGlide(); hideCursor(); }, { passive: true });
+  const suspend = () => { stopGlide(); hideCursor(); };
+  window.addEventListener('blur', suspend);
+  window.addEventListener('pagehide', suspend);
+  document.addEventListener('visibilitychange', suspend);
+  if (media.addEventListener) media.addEventListener('change', suspend);
+  else if (media.addListener) media.addListener(suspend);
 })();
 
